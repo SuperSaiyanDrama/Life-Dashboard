@@ -52,8 +52,25 @@
       <div>
         <span class="inline-block text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-subtle text-muted">Cloud Sync</span>
         <h1 class="text-2xl font-bold tracking-tight mt-3">Life Dashboard</h1>
-        <p class="text-sm text-muted mt-1">Sign in with your Firebase account so your calendar, budget, and workouts sync across devices.</p>
+        <p class="text-sm text-muted mt-1">Sign in with Google or email so your calendar, budget, and workouts sync across devices.</p>
       </div>
+
+      <button type="button" id="google-login-btn" class="w-full flex items-center justify-center gap-2.5 rounded-xl border border-line bg-surface hover:bg-subtle py-2.5 px-4 text-sm font-semibold transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.77z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.1C3.23 21.3 7.28 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.28 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.62H1.26A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.26 5.38l4.02-3.1z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.28 0 3.23 2.7 1.26 6.62l4.02 3.1c.95-2.85 3.6-4.97 6.72-4.97z"/>
+        </svg>
+        Continue with Google
+      </button>
+
+      <div class="relative flex items-center">
+        <div class="flex-grow border-t border-line"></div>
+        <span class="px-3 text-xs uppercase tracking-wider text-muted">or</span>
+        <div class="flex-grow border-t border-line"></div>
+      </div>
+
       <form id="login-form" class="space-y-4">
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Email</label>
@@ -64,7 +81,7 @@
           <input id="login-password" type="password" required placeholder="••••••••" class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm focus:outline-none focus:border-ink" />
         </div>
         <p id="auth-error" class="text-xs text-red-600 hidden"></p>
-        <button type="submit" id="login-btn" class="w-full rounded-xl bg-ink text-white py-2.5 text-sm font-semibold hover:opacity-90 transition">Sign In</button>
+        <button type="submit" id="login-btn" class="w-full rounded-xl bg-ink text-white py-2.5 text-sm font-semibold hover:opacity-90 transition">Sign In with Email</button>
       </form>
     </div>
   </div>
@@ -237,7 +254,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { getAuth, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect, getRedirectResult, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -253,6 +270,7 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
 
     const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
     const DEFAULT_STATE = {
@@ -299,6 +317,21 @@
     const authScreen = document.getElementById('auth-screen');
     const appScreen = document.getElementById('app-screen');
     const syncStatus = document.getElementById('sync-status');
+    const authErrorEl = document.getElementById('auth-error');
+
+    function showAuthError(msg) {
+      authErrorEl.textContent = msg;
+      authErrorEl.classList.remove('hidden');
+    }
+
+    function clearAuthError() {
+      authErrorEl.textContent = '';
+      authErrorEl.classList.add('hidden');
+    }
+
+    getRedirectResult(auth).catch((err) => {
+      if (err?.message) showAuthError(err.message);
+    });
 
     function userDocRef(uid) {
       return doc(db, 'users', uid, 'dashboard', 'main');
@@ -316,17 +349,32 @@
       }
     }
 
+    document.getElementById('google-login-btn').addEventListener('click', async () => {
+      clearAuthError();
+      try {
+        await signInWithPopup(auth, googleProvider);
+      } catch (err) {
+        if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') {
+          try {
+            await signInWithRedirect(auth, googleProvider);
+          } catch (redirectErr) {
+            showAuthError(redirectErr.message);
+          }
+        } else if (err.code !== 'auth/popup-closed-by-user') {
+          showAuthError(err.message);
+        }
+      }
+    });
+
     document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const errEl = document.getElementById('auth-error');
-      errEl.classList.add('hidden');
+      clearAuthError();
       const email = document.getElementById('login-email').value.trim();
       const password = document.getElementById('login-password').value;
       try {
         await signInWithEmailAndPassword(auth, email, password);
       } catch (err) {
-        errEl.textContent = err.message;
-        errEl.classList.remove('hidden');
+        showAuthError(err.message);
       }
     });
 
@@ -344,6 +392,7 @@
         appScreen.classList.add('hidden');
         return;
       }
+      clearAuthError();
       authScreen.classList.add('hidden');
       appScreen.classList.remove('hidden');
 
@@ -356,7 +405,7 @@
           await saveState();
         }
         renderAll();
-        syncStatus.textContent = `Signed in as ${user.email}`;
+        syncStatus.textContent = `Signed in as ${user.email || user.displayName || 'User'}`;
       });
     });
 
