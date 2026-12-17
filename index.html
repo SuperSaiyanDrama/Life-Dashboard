@@ -196,22 +196,17 @@
           <div id="todo-list" class="divide-y divide-line"></div>
         </div>
 
-        <!-- Upcoming & Training Snapshot -->
+        <!-- Upcoming & Bills Snapshot -->
         <div class="panel p-5 sm:p-6 space-y-5">
           <div>
-            <h2 class="text-sm font-bold uppercase tracking-wider text-muted">Today's Training</h2>
-            <p id="today-workout-title" class="text-lg font-bold mt-2">—</p>
-            <p id="today-workout-notes" class="text-sm text-muted mt-1">—</p>
-          </div>
-          <div class="pt-4 border-t border-line">
             <h2 class="text-sm font-bold uppercase tracking-wider text-muted mb-2">Bills Unpaid</h2>
-            <div id="today-unpaid-bills" class="space-y-2 text-sm max-h-48 overflow-y-auto"></div>
+            <div id="today-unpaid-bills" class="space-y-2 text-sm max-h-60 overflow-y-auto"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CALENDAR VIEW (Full Month Grid + Google Calendar Two-Way Sync + View-Only Shared Calendar) -->
+    <!-- CALENDAR VIEW -->
     <section id="tab-calendar" class="tab-panel hidden space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
@@ -244,10 +239,9 @@
       </div>
     </section>
 
-    <!-- DAY TIMELINE POPUP MODAL (Single Unified Column with Overlapping Events) -->
+    <!-- DAY TIMELINE POPUP MODAL -->
     <div id="day-timeline-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-6">
       <div class="panel w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
-        <!-- Modal Header -->
         <div class="flex items-center justify-between gap-2 sm:gap-3 px-3.5 sm:px-5 py-3.5 sm:py-4 border-b border-line shrink-0">
           <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
             <button type="button" id="timeline-prev-day" class="w-7 h-7 sm:w-8 sm:h-8 shrink-0 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-xs font-semibold" title="Previous day">&lt;</button>
@@ -266,20 +260,18 @@
           </div>
         </div>
 
-        <!-- All-Day Row -->
         <div id="timeline-allday-row" class="grid grid-cols-[50px_1fr] sm:grid-cols-[58px_1fr] border-b border-line bg-canvas/70 text-[11px] shrink-0">
           <div class="p-1.5 sm:p-2 text-center text-muted font-medium border-r border-line flex items-center justify-center">All day</div>
           <div id="timeline-allday-all" class="p-1.5 sm:p-2 space-y-1 min-h-[38px]"></div>
         </div>
 
-        <!-- Scrollable Single-Column Hourly Timeline Body (5 AM to 10 PM = 18 hours * 48px = 864px) -->
         <div id="timeline-scroll-area" class="overflow-y-auto flex-1 bg-canvas/40">
           <div id="timeline-hours-container" class="relative grid grid-cols-[50px_1fr] sm:grid-cols-[58px_1fr]" style="height: 864px;"></div>
         </div>
       </div>
     </div>
 
-    <!-- ADD EVENT MODAL (Mobile-friendly stacked fields, side-by-side on desktop) -->
+    <!-- ADD EVENT MODAL -->
     <div id="event-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="panel w-full max-w-sm p-5 sm:p-6 space-y-4 overflow-hidden">
         <div class="flex items-center justify-between">
@@ -324,7 +316,6 @@
 
     <!-- MONEY VIEW -->
     <section id="tab-money" class="tab-panel hidden space-y-5">
-      <!-- Month Switcher Header -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
           <button id="money-prev-month" class="w-8 h-8 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-sm font-semibold transition" title="Previous month">&lt;</button>
@@ -337,16 +328,13 @@
         </div>
       </div>
 
-      <!-- Top Row: Left This Month + Income/Bills/Spending Cards + Stacked Colored Bar -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <!-- Left This Month Hero Card -->
         <div class="panel p-5 sm:p-6 lg:col-span-4 flex flex-col justify-center">
           <span class="text-xs font-semibold text-muted">Left this month</span>
           <p id="money-left" class="text-3xl sm:text-4xl font-bold tracking-tight mt-2">$0.00</p>
           <p id="money-left-meta" class="text-xs text-muted mt-2">Income $0.00 − spent $0.00</p>
         </div>
 
-        <!-- 3 Summary Cards + Colored Stacked Category Bar -->
         <div class="panel p-5 sm:p-6 lg:col-span-8 flex flex-col justify-between gap-4">
           <div class="grid grid-cols-3 gap-3">
             <div class="rounded-xl bg-canvas border border-line p-3.5">
@@ -370,9 +358,7 @@
         </div>
       </div>
 
-      <!-- Main 3-Column Grid: Col 1 = Monthly Bills | Col 2 = Savings & Card Debt + Income | Col 3 = Debt Left Over + Spending -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <!-- Column 1: Monthly Bills Card -->
         <div class="panel p-5 sm:p-6 lg:col-span-4 space-y-4">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -401,9 +387,7 @@
           <div id="money-bills-list" class="divide-y divide-line"></div>
         </div>
 
-        <!-- Column 2: Savings & Card Debt Summary + Income -->
         <div class="lg:col-span-4 space-y-4">
-          <!-- Savings & Credit Card Balances Summary Card -->
           <div class="panel p-5 sm:p-6 space-y-3.5">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-base font-bold">Savings &amp; Card Debt</h3>
@@ -442,7 +426,6 @@
             </div>
           </div>
 
-          <!-- Income Card -->
           <div class="panel p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-base font-bold">Income</h3>
@@ -462,9 +445,7 @@
           </div>
         </div>
 
-        <!-- Column 3: Debt Left Over + Spending Card -->
         <div class="lg:col-span-4 space-y-4">
-          <!-- Debt Left Over From Previous Month Card -->
           <div class="panel p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-base font-bold">Debt Left Over</h3>
@@ -482,7 +463,6 @@
             </div>
           </div>
 
-          <!-- Spending Card -->
           <div class="panel p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between">
               <h3 class="text-base font-bold">Spending</h3>
@@ -496,13 +476,11 @@
               </div>
               <input id="exp-date" type="date" required class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-accent" />
 
-              <!-- Excel Category Pills -->
               <div class="space-y-1.5">
                 <span class="block text-[11px] font-semibold uppercase tracking-wider text-muted">Category</span>
                 <div id="category-pills" class="flex flex-wrap gap-1.5"></div>
               </div>
 
-              <!-- Payment Method Pills -->
               <div class="space-y-1.5">
                 <span class="block text-[11px] font-semibold uppercase tracking-wider text-muted">Payment Method</span>
                 <div id="payment-pills" class="flex flex-wrap gap-1.5"></div>
@@ -514,7 +492,6 @@
         </div>
       </div>
 
-      <!-- Account Balances Card -->
       <div class="panel p-5 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <h3 class="text-base font-bold">Account Balances</h3>
@@ -571,7 +548,6 @@
         </div>
       </div>
 
-      <!-- Side-by-Side Row: Savings & Card Payments + Expenses This Month -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         <div class="panel p-5 sm:p-6 lg:col-span-6 space-y-3">
           <div class="flex items-center justify-between">
@@ -597,35 +573,91 @@
       </div>
     </section>
 
-    <!-- TRAINING VIEW -->
-    <section id="tab-training" class="tab-panel hidden space-y-6">
-      <div class="panel p-5 sm:p-6 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="text-base font-bold">Weekly Training Split</h2>
-            <p class="text-xs text-muted">Select a day to view or edit your workout plan and log sets.</p>
+    <!-- TRAINING VIEW (Kinora-Inspired Active Workout) -->
+    <section id="tab-training" class="tab-panel hidden space-y-5">
+      <!-- Top Row: Workout Card + Day Switcher + Routine JSON Updater Toggle -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="panel p-5 sm:p-6 lg:col-span-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-accent/20 text-sky-300 border border-accent/30">Active Workout</span>
+            <h2 id="workout-card-title" class="text-2xl sm:text-3xl font-bold tracking-tight">Push Day</h2>
+            <p id="workout-card-meta" class="text-sm text-muted">0 movements • 0/0 sets done</p>
           </div>
-          <div id="day-selector" class="flex flex-wrap gap-1.5"></div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Session Focus</label>
-            <input id="workout-focus" type="text" class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2 text-sm font-semibold focus:outline-none focus:border-accent" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Target / Schedule</label>
-            <input id="workout-target" type="text" class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2 text-sm focus:outline-none focus:border-accent" />
+          <div class="flex items-center gap-2 flex-wrap">
+            <div id="workout-day-pills" class="flex items-center gap-1.5 flex-wrap"></div>
+            <button type="button" id="toggle-routine-json-btn" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-surface hover:bg-subtle transition">Import Routine</button>
           </div>
         </div>
 
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Workout Log &amp; Notes</label>
-          <textarea id="workout-notes" rows="5" class="w-full rounded-xl border border-line bg-canvas p-3.5 text-sm focus:outline-none focus:border-accent" placeholder="Exercises, weights, reps, cardio..."></textarea>
+        <div class="panel p-5 sm:p-6 lg:col-span-4 flex flex-col justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-muted">Session Progress</span>
+          <div class="flex items-baseline justify-between">
+            <p id="workout-progress-count" class="text-2xl font-bold">0 / 0</p>
+            <span id="workout-progress-pct" class="text-xs font-semibold text-muted">0% completed</span>
+          </div>
+          <div class="h-2.5 w-full rounded-full bg-subtle overflow-hidden">
+            <div id="workout-progress-bar" class="h-full bg-gradient-to-r from-accent to-sky-300 transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional Routine JSON Drawer (For pasting AI-programmed routines into Firestore) -->
+      <div id="routine-json-panel" class="panel p-5 sm:p-6 space-y-3 hidden">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-muted">Sync AI-Programmed Routine</h3>
+            <p class="text-xs text-muted">Paste JSON for the active day (or full <code>trainingProgram</code>) and save to Firestore.</p>
+          </div>
+          <button type="button" id="close-routine-json-btn" class="text-xs text-muted hover:text-ink">Close</button>
+        </div>
+        <textarea id="routine-json-input" rows="7" class="w-full rounded-xl border border-line bg-canvas p-3 text-xs font-mono focus:outline-none focus:border-accent" placeholder='{"title":"Push Day","focus":"Chest, Shoulders, Triceps","movements":[{"name":"Incline DB Press","muscle":"Upper Chest","sets":[{"weight":70,"reps":8,"target":"8-10 reps","done":false}]}]}'></textarea>
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <span id="routine-json-status" class="text-xs text-muted"></span>
+          <button type="button" id="apply-routine-json-btn" class="rounded-xl bg-ink text-white px-4 py-2 text-xs font-semibold hover:opacity-90">Save Routine to Cloud</button>
+        </div>
+      </div>
+
+      <!-- Main Grid: Current Exercise Card (Interactive) + Workout Queue Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Current Exercise Card -->
+        <div class="panel p-5 sm:p-6 lg:col-span-8 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-line">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-muted">Current Exercise</span>
+              <h3 id="current-exercise-name" class="text-xl sm:text-2xl font-bold tracking-tight mt-1">No exercises loaded</h3>
+              <p id="current-exercise-muscle" class="text-xs text-muted mt-0.5">—</p>
+            </div>
+            <button type="button" id="finish-workout-btn" class="rounded-xl bg-ink text-white px-4 py-2.5 text-xs sm:text-sm font-semibold hover:opacity-90 transition shrink-0">
+              Finish Workout
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[460px]">
+              <thead>
+                <tr class="border-b border-line text-[11px] uppercase tracking-wider text-muted">
+                  <th class="py-2 pr-2 w-14">Set</th>
+                  <th class="py-2 px-2">Target</th>
+                  <th class="py-2 px-2 w-28">Weight (lbs)</th>
+                  <th class="py-2 px-2 w-24">Reps</th>
+                  <th class="py-2 pl-2 w-16 text-center">Done</th>
+                </tr>
+              </thead>
+              <tbody id="current-exercise-sets" class="divide-y divide-line"></tbody>
+            </table>
+          </div>
         </div>
 
-        <div class="flex justify-end">
-          <button id="save-workout-btn" class="rounded-xl bg-ink text-white px-5 py-2 text-sm font-semibold hover:opacity-90">Save Day Plan</button>
+        <!-- Workout Queue Card -->
+        <div class="panel p-5 sm:p-6 lg:col-span-4 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold">Workout Queue</h3>
+              <p id="queue-next-label" class="text-xs text-muted">Up next: —</p>
+            </div>
+            <span id="queue-completed-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-surface border border-line">0 completed</span>
+          </div>
+          <div id="workout-queue-list" class="space-y-2"></div>
         </div>
       </div>
     </section>
@@ -648,9 +680,9 @@
     };
 
     const FIANCEE_CAL_ID = 'briannagphotography@gmail.com';
-    const TIMELINE_START_HOUR = 5;  // 5 AM
-    const TIMELINE_END_HOUR = 23;   // through 10 PM row (18 hours: 5..22)
-    const HOUR_ROW_HEIGHT = 48;     // px per hour
+    const TIMELINE_START_HOUR = 5;
+    const TIMELINE_END_HOUR = 23;
+    const HOUR_ROW_HEIGHT = 48;
 
     const app = initializeApp(firebaseConfig);
     try { getAnalytics(app); } catch (_) {}
@@ -660,8 +692,6 @@
     const googleProvider = new GoogleAuthProvider();
     googleProvider.addScope('https://www.googleapis.com/auth/calendar.events');
     googleProvider.addScope('https://www.googleapis.com/auth/calendar.readonly');
-
-    const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
     const EXCEL_CATEGORIES = [
       { key: 'Grocery', label: 'Grocery', color: '#22C55E' },
@@ -697,6 +727,21 @@
       };
     }
 
+    function emptyTrainingProgram() {
+      return {
+        activeDayKey: 'session_1',
+        days: {
+          session_1: {
+            title: 'Push Day',
+            focus: 'Chest, Shoulders, Triceps',
+            currentIndex: 0,
+            completedSessions: [],
+            movements: []
+          }
+        }
+      };
+    }
+
     const DEFAULT_STATE = {
       focusToday: 'Finish dashboard setup & hit today’s training session',
       todos: [
@@ -704,15 +749,7 @@
         { id: 't2', text: 'Meal prep high-protein lunches', done: false }
       ],
       moneyByMonth: {},
-      workouts: {
-        Monday: { focus: 'Push (Chest, Shoulders, Triceps)', target: '60 min • Gym', notes: 'Incline DB Press 3x8-10\nFlat Bench 3x6-8\nLateral Raises 4x12-15\nTricep Pushdowns 3x12' },
-        Tuesday: { focus: 'Cardio & Core', target: '40 min • Zone 2 / Tempo', notes: '30 min steady pace + hanging leg raises & planks.' },
-        Wednesday: { focus: 'Pull (Back, Biceps)', target: '60 min • Gym', notes: 'Lat Pulldown / Pull-ups 3x8-12\nChest-Supported Row 3x10\nFace Pulls 3x15\nHammer Curls 3x12' },
-        Thursday: { focus: 'Active Recovery', target: 'Mobility & Steps', notes: '8,000+ steps, stretching, light core.' },
-        Friday: { focus: 'Legs (Quads, Hamstrings, Calves)', target: '65 min • Gym', notes: 'Squat or Hack Squat 3x6-10\nRDL 3x8-10\nLeg Curl 3x12\nStanding Calf Raise 4x12' },
-        Saturday: { focus: 'Upper Accessories & Conditioning', target: '45 min', notes: 'Light pump work + outdoor walk.' },
-        Sunday: { focus: 'Rest & Recovery', target: 'Full Rest', notes: 'Sleep well, prep for the week ahead.' }
-      }
+      trainingProgram: emptyTrainingProgram()
     };
 
     let currentUser = null;
@@ -723,7 +760,6 @@
     let moneyViewDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
     let selectedCategory = EXCEL_CATEGORIES[0].key;
     let selectedPayment = PAYMENT_METHODS[0];
-    let selectedWorkoutDay = DAYS[new Date().getDay() === 0 ? 6 : new Date().getDay() - 1];
     let state = structuredClone(DEFAULT_STATE);
     let unsubscribeDoc = null;
 
@@ -747,6 +783,41 @@
     document.getElementById('exp-date').value = todayIsoStr;
     document.getElementById('inc-date').value = todayIsoStr;
     document.getElementById('tr-date').value = todayIsoStr;
+
+    function normalizeTrainingProgram(raw) {
+      const base = emptyTrainingProgram();
+      if (!raw || typeof raw !== 'object' || !raw.days || typeof raw.days !== 'object') {
+        return base;
+      }
+      const days = {};
+      for (const [k, v] of Object.entries(raw.days)) {
+        const movements = Array.isArray(v?.movements) ? v.movements.map((m, idx) => ({
+          id: m.id || `mov_${idx}`,
+          name: String(m.name || 'Exercise'),
+          muscle: String(m.muscle || ''),
+          completed: Boolean(m.completed),
+          sets: Array.isArray(m.sets) ? m.sets.map((s) => ({
+            weight: s.weight ?? '',
+            reps: s.reps ?? '',
+            target: String(s.target || ''),
+            done: Boolean(s.done)
+          })) : []
+        })) : [];
+        days[k] = {
+          title: String(v?.title || k),
+          focus: String(v?.focus || ''),
+          currentIndex: Number.isFinite(Number(v?.currentIndex)) ? Number(v.currentIndex) : 0,
+          completedSessions: Array.isArray(v?.completedSessions) ? v.completedSessions : [],
+          movements
+        };
+      }
+      const dayKeys = Object.keys(days);
+      const activeDayKey = dayKeys.includes(raw.activeDayKey) ? raw.activeDayKey : (dayKeys[0] || 'session_1');
+      if (!days[activeDayKey]) {
+        days[activeDayKey] = base.days.session_1;
+      }
+      return { activeDayKey, days };
+    }
 
     function getMonthKey(d) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
@@ -843,8 +914,7 @@
       });
       renderDayTimelineContent();
       dayTimelineModal.classList.remove('hidden');
-      const scrollArea = document.getElementById('timeline-scroll-area');
-      scrollArea.scrollTop = 2 * HOUR_ROW_HEIGHT;
+      document.getElementById('timeline-scroll-area').scrollTop = 2 * HOUR_ROW_HEIGHT;
     }
 
     function closeDayTimeline() {
@@ -884,7 +954,7 @@
       const dayEvents = gcalEvents.filter((ev) => eventOccursOnIsoDate(ev, isoDate));
       const allDayEvents = dayEvents.filter((ev) => ev.start?.date && !ev.start?.dateTime);
 
-      const renderAllDayChip = (ev) => {
+      document.getElementById('timeline-allday-all').innerHTML = allDayEvents.map((ev) => {
         const isFiancee = ev._source === 'fiancee';
         return `
           <div class="flex items-center justify-between gap-1.5 rounded-md px-2 py-1 border ${isFiancee ? 'bg-purple-600/30 border-purple-400/50 text-purple-100' : 'bg-accent/25 border-accent/40 text-ink'}">
@@ -892,10 +962,7 @@
             ${isFiancee ? '' : `<button type="button" data-del-ev="${escapeHtml(ev.id)}" class="text-muted hover:text-ink shrink-0" title="Delete event">×</button>`}
           </div>
         `;
-      };
-
-      document.getElementById('timeline-allday-all').innerHTML =
-        allDayEvents.map(renderAllDayChip).join('') || `<span class="text-muted/60 italic">No all-day events</span>`;
+      }).join('') || `<span class="text-muted/60 italic">No all-day events</span>`;
 
       const totalHours = TIMELINE_END_HOUR - TIMELINE_START_HOUR;
       const container = document.getElementById('timeline-hours-container');
@@ -942,12 +1009,10 @@
 
         const topPx = (topHour - TIMELINE_START_HOUR) * HOUR_ROW_HEIGHT;
         const heightPx = Math.max(26, (bottomHour - topHour) * HOUR_ROW_HEIGHT - 2);
-
         const timeLabel = `${formatShortTime(rawStart)} – ${formatShortTime(rawEnd)}`;
         const blockClasses = isFiancee
           ? 'bg-purple-700/90 border-purple-300/50 text-white'
           : 'bg-[#0075FF]/90 border-sky-300/50 text-white';
-
         const leftInset = idx > 0 ? Math.min(20, idx * 8) : 0;
 
         html += `
@@ -1142,13 +1207,7 @@
       saveEventModalBtn.disabled = true;
       saveEventModalBtn.textContent = 'Saving...';
       try {
-        const ok = await createGoogleCalendarEvent({
-          isoDate,
-          title,
-          startTimeStr,
-          endTimeStr,
-          repeatVal
-        });
+        const ok = await createGoogleCalendarEvent({ isoDate, title, startTimeStr, endTimeStr, repeatVal });
         if (ok) {
           closeEventModal();
           if (activeTimelineIsoDate) renderDayTimelineContent();
@@ -1197,7 +1256,8 @@
           state = {
             ...structuredClone(DEFAULT_STATE),
             ...data,
-            moneyByMonth: data.moneyByMonth || {}
+            moneyByMonth: data.moneyByMonth || {},
+            trainingProgram: normalizeTrainingProgram(data.trainingProgram)
           };
         } else {
           state = structuredClone(DEFAULT_STATE);
@@ -1237,28 +1297,20 @@
       for (let i = 0; i < totalCells; i++) {
         const d = new Date(gridStart);
         d.setDate(gridStart.getDate() + i);
-        cells.push({
-          date: d,
-          isoDate: toLocalIsoDate(d),
-          inMonth: d.getMonth() === month
-        });
+        cells.push({ date: d, isoDate: toLocalIsoDate(d), inMonth: d.getMonth() === month });
       }
       return cells;
     }
 
     async function fetchSingleCalendar(calendarId, timeMin, timeMax, sourceTag) {
       const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events?singleEvents=true&orderBy=startTime&maxResults=250&timeMin=${encodeURIComponent(timeMin)}&timeMax=${encodeURIComponent(timeMax)}`;
-      const res = await fetch(url, {
-        headers: { Authorization: `Bearer ${googleAccessToken}` }
-      });
+      const res = await fetch(url, { headers: { Authorization: `Bearer ${googleAccessToken}` } });
       if (res.status === 401) {
         const err = new Error('UNAUTHORIZED');
         err.code = 401;
         throw err;
       }
-      if (!res.ok) {
-        throw new Error(`API error (${res.status})`);
-      }
+      if (!res.ok) throw new Error(`API error (${res.status})`);
       const data = await res.json();
       return (data.items || []).map((ev) => ({ ...ev, _source: sourceTag }));
     }
@@ -1314,14 +1366,7 @@
       return null;
     }
 
-    async function createGoogleCalendarEvent({
-      isoDate,
-      title,
-      startTimeStr = '',
-      endTimeStr = '',
-      repeatVal = 'never',
-      quiet = false
-    }) {
+    async function createGoogleCalendarEvent({ isoDate, title, startTimeStr = '', endTimeStr = '', repeatVal = 'never', quiet = false }) {
       if (!googleAccessToken) {
         if (!quiet) alert('Please click "Reconnect" first.');
         return false;
@@ -1337,9 +1382,7 @@
         if (endTimeStr) {
           const [eh, em] = endTimeStr.split(':').map(Number);
           endObj = new Date(year, month - 1, day, eh, em, 0);
-          if (endObj <= startObj) {
-            endObj.setDate(endObj.getDate() + 1);
-          }
+          if (endObj <= startObj) endObj.setDate(endObj.getDate() + 1);
         } else {
           endObj = new Date(startObj.getTime() + 60 * 60000);
         }
@@ -1361,17 +1404,12 @@
       }
 
       const recurrence = buildRecurrenceRule(repeatVal);
-      if (recurrence) {
-        bodyPayload.recurrence = recurrence;
-      }
+      if (recurrence) bodyPayload.recurrence = recurrence;
 
       try {
         const res = await fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events', {
           method: 'POST',
-          headers: {
-            Authorization: `Bearer ${googleAccessToken}`,
-            'Content-Type': 'application/json'
-          },
+          headers: { Authorization: `Bearer ${googleAccessToken}`, 'Content-Type': 'application/json' },
           body: JSON.stringify(bodyPayload)
         });
         if (res.status === 401) {
@@ -1408,7 +1446,6 @@
       }
     }
 
-    // Tabs
     document.querySelectorAll('.pill-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
@@ -1440,9 +1477,7 @@
       document.getElementById('today-budget-meta').textContent = `Income ${fmtMoney(inc)} − spent ${fmtMoney(totalOut)}`;
 
       const focusInput = document.getElementById('today-focus-input');
-      if (document.activeElement !== focusInput) {
-        focusInput.value = state.focusToday || '';
-      }
+      if (document.activeElement !== focusInput) focusInput.value = state.focusToday || '';
 
       const todoList = document.getElementById('todo-list');
       todoList.innerHTML = (state.todos || []).map((t) => `
@@ -1468,11 +1503,6 @@
         });
       });
 
-      const todayName = DAYS[new Date().getDay() === 0 ? 6 : new Date().getDay() - 1];
-      const w = (state.workouts && state.workouts[todayName]) || {};
-      document.getElementById('today-workout-title').textContent = `${todayName}: ${w.focus || 'Rest'}`;
-      document.getElementById('today-workout-notes').textContent = w.target || '';
-
       const unpaid = m.bills.filter((b) => !b.paid);
       document.getElementById('today-unpaid-bills').innerHTML = unpaid.length
         ? unpaid.map((b) => `<div class="flex justify-between"><span>${escapeHtml(b.name)}</span><span class="font-semibold">${fmtMoney(b.amount)}</span></div>`).join('')
@@ -1493,11 +1523,7 @@
       state.todos.unshift({ id: String(Date.now()), text, done: false });
       input.value = '';
       await saveState();
-      await createGoogleCalendarEvent({
-        isoDate: toLocalIsoDate(new Date()),
-        title: `Task: ${text}`,
-        quiet: true
-      });
+      await createGoogleCalendarEvent({ isoDate: toLocalIsoDate(new Date()), title: `Task: ${text}`, quiet: true });
     });
 
     function renderCalendar() {
@@ -1544,9 +1570,7 @@
       }).join('');
 
       grid.querySelectorAll('[data-open-day]').forEach((cell) => {
-        cell.addEventListener('click', () => {
-          openDayTimeline(cell.dataset.openDay);
-        });
+        cell.addEventListener('click', () => openDayTimeline(cell.dataset.openDay));
         cell.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
@@ -1556,23 +1580,18 @@
       });
 
       grid.querySelectorAll('[data-add-cal]').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          openEventModal(btn.dataset.addCal);
-        });
+        btn.addEventListener('click', (e) => { e.stopPropagation(); openEventModal(btn.dataset.addCal); });
       });
 
       grid.querySelectorAll('[data-del-ev]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
-          if (confirm('Delete this event from your Google Calendar?')) {
-            deleteGoogleCalendarEvent(btn.dataset.delEv);
-          }
+          if (confirm('Delete this event from your Google Calendar?')) deleteGoogleCalendarEvent(btn.dataset.delEv);
         });
       });
     }
 
-    // Money Month Switcher
+    // Money listeners
     document.getElementById('money-prev-month').addEventListener('click', () => {
       moneyViewDate = new Date(moneyViewDate.getFullYear(), moneyViewDate.getMonth() - 1, 1);
       getMoneyData(getMonthKey(moneyViewDate), true);
@@ -1590,16 +1609,9 @@
       renderMoney();
     });
 
-    // Toggle inline forms
-    document.getElementById('toggle-add-bill').addEventListener('click', () => {
-      document.getElementById('money-bill-form').classList.toggle('hidden');
-    });
-    document.getElementById('toggle-add-income').addEventListener('click', () => {
-      document.getElementById('money-income-form').classList.toggle('hidden');
-    });
-    document.getElementById('toggle-add-transfer').addEventListener('click', () => {
-      document.getElementById('money-transfer-form').classList.toggle('hidden');
-    });
+    document.getElementById('toggle-add-bill').addEventListener('click', () => document.getElementById('money-bill-form').classList.toggle('hidden'));
+    document.getElementById('toggle-add-income').addEventListener('click', () => document.getElementById('money-income-form').classList.toggle('hidden'));
+    document.getElementById('toggle-add-transfer').addEventListener('click', () => document.getElementById('money-transfer-form').classList.toggle('hidden'));
 
     function renderMoneyPills() {
       const catWrap = document.getElementById('category-pills');
@@ -1608,34 +1620,20 @@
           <span class="w-2 h-2 rounded-full" style="background:${c.color}"></span>${escapeHtml(c.label)}
         </button>
       `).join('');
-      catWrap.querySelectorAll('[data-cat-pill]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          selectedCategory = btn.dataset.catPill;
-          renderMoneyPills();
-        });
-      });
+      catWrap.querySelectorAll('[data-cat-pill]').forEach((btn) => btn.addEventListener('click', () => { selectedCategory = btn.dataset.catPill; renderMoneyPills(); }));
 
       const payWrap = document.getElementById('payment-pills');
       payWrap.innerHTML = PAYMENT_METHODS.map((p) => `
         <button type="button" data-pay-pill="${escapeHtml(p)}" class="pay-pill ${p === selectedPayment ? 'active' : ''} px-2.5 py-1 rounded-full border border-line bg-canvas text-[11px] font-semibold transition">${escapeHtml(p)}</button>
       `).join('');
-      payWrap.querySelectorAll('[data-pay-pill]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          selectedPayment = btn.dataset.payPill;
-          renderMoneyPills();
-        });
-      });
+      payWrap.querySelectorAll('[data-pay-pill]').forEach((btn) => btn.addEventListener('click', () => { selectedPayment = btn.dataset.payPill; renderMoneyPills(); }));
     }
 
     function styleCardBalanceEl(el, balance) {
       el.classList.remove('text-red-400', 'text-emerald-400', 'text-ink');
-      if (balance > 0.004) {
-        el.classList.add('text-red-400');
-      } else if (balance < -0.004) {
-        el.classList.add('text-emerald-400');
-      } else {
-        el.classList.add('text-ink');
-      }
+      if (balance > 0.004) el.classList.add('text-red-400');
+      else if (balance < -0.004) el.classList.add('text-emerald-400');
+      else el.classList.add('text-ink');
     }
 
     function renderMoney() {
@@ -1645,7 +1643,6 @@
 
       const dc = m.debtCarryover || { chase: 0, discover: 0 };
       const debtCarryoverTotal = Number(dc.chase || 0) + Number(dc.discover || 0);
-
       const incomeTotal = m.income.reduce((s, i) => s + Number(i.amount || 0), 0);
       const billsTotal = m.bills.reduce((s, b) => s + Number(b.amount || 0), 0);
       const billsPaidTotal = m.bills.filter((b) => b.paid).reduce((s, b) => s + Number(b.amount || 0), 0);
@@ -1655,21 +1652,13 @@
       const chasePaidTotal = m.transfers.filter((t) => t.type === 'Chase Payment').reduce((s, t) => s + Number(t.amount || 0), 0);
       const discoverPaidTotal = m.transfers.filter((t) => t.type === 'Discover Payment').reduce((s, t) => s + Number(t.amount || 0), 0);
       const transfersAllTotal = m.transfers.reduce((s, t) => s + Number(t.amount || 0), 0);
-
       const totalOut = billsTotal + spendingTotal + savingsTotal + debtCarryoverTotal;
       const left = incomeTotal - totalOut;
 
       const byCard = { Chase: 0, Discover: 0, Cash: 0 };
-      m.expenses.forEach((e) => {
-        const key = PAYMENT_METHODS.includes(e.payment) ? e.payment : 'Cash';
-        byCard[key] += Number(e.amount || 0);
-      });
-      m.bills.forEach((b) => {
-        const key = PAYMENT_METHODS.includes(b.payment) ? b.payment : 'Cash';
-        byCard[key] += Number(b.amount || 0);
-      });
-      document.getElementById('money-card-summary').textContent =
-        `Chase: ${fmtMoney(byCard.Chase)} • Discover: ${fmtMoney(byCard.Discover)} • Cash: ${fmtMoney(byCard.Cash)}`;
+      m.expenses.forEach((e) => { byCard[PAYMENT_METHODS.includes(e.payment) ? e.payment : 'Cash'] += Number(e.amount || 0); });
+      m.bills.forEach((b) => { byCard[PAYMENT_METHODS.includes(b.payment) ? b.payment : 'Cash'] += Number(b.amount || 0); });
+      document.getElementById('money-card-summary').textContent = `Chase: ${fmtMoney(byCard.Chase)} • Discover: ${fmtMoney(byCard.Discover)} • Cash: ${fmtMoney(byCard.Cash)}`;
 
       document.getElementById('money-left').textContent = fmtMoney(left);
       document.getElementById('money-left-meta').textContent = `Income ${fmtMoney(incomeTotal)} − spent ${fmtMoney(totalOut)} (Bills + Spending + Savings + Debt Carryover)`;
@@ -1691,50 +1680,34 @@
       const barEl = document.getElementById('money-stacked-bar');
       const legendEl = document.getElementById('money-stacked-legend');
       if (barBaseTotal > 0 && segments.length > 0) {
-        barEl.innerHTML = segments.map((seg) => {
-          const pct = (seg.amount / barBaseTotal) * 100;
-          return `<div title="${escapeHtml(seg.label)}: ${fmtMoney(seg.amount)} (${pct.toFixed(1)}%)" style="width:${pct}%; background:${seg.color}; height:100%;"></div>`;
-        }).join('');
-        legendEl.innerHTML = segments.map((seg) => {
-          const pct = ((seg.amount / barBaseTotal) * 100).toFixed(1);
-          return `<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:${seg.color}"></span><strong class="text-ink">${escapeHtml(seg.label)}</strong> ${fmtMoney(seg.amount)} (${pct}%)</span>`;
-        }).join('');
+        barEl.innerHTML = segments.map((seg) => `<div title="${escapeHtml(seg.label)}: ${fmtMoney(seg.amount)} (${((seg.amount / barBaseTotal) * 100).toFixed(1)}%)" style="width:${(seg.amount / barBaseTotal) * 100}%; background:${seg.color}; height:100%;"></div>`).join('');
+        legendEl.innerHTML = segments.map((seg) => `<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:${seg.color}"></span><strong class="text-ink">${escapeHtml(seg.label)}</strong> ${fmtMoney(seg.amount)} (${((seg.amount / barBaseTotal) * 100).toFixed(1)}%)</span>`).join('');
       } else {
         barEl.innerHTML = '';
         legendEl.innerHTML = `<span>Add bills or expenses to see the category breakdown bar.</span>`;
       }
 
-      const setMoneyVal = (id, v) => {
-        const el = document.getElementById(id);
-        if (el && document.activeElement !== el) el.value = fmtMoney(v ?? 0);
-      };
-
+      const setMoneyVal = (id, v) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = fmtMoney(v ?? 0); };
       setMoneyVal('debt-chase', dc.chase);
       setMoneyVal('debt-discover', dc.discover);
       document.getElementById('debt-carryover-total').textContent = fmtMoney(debtCarryoverTotal);
 
       const chaseCurrentDebt = (Number(dc.chase || 0) + byCard.Chase) - chasePaidTotal;
       const discoverCurrentDebt = (Number(dc.discover || 0) + byCard.Discover) - discoverPaidTotal;
-
       document.getElementById('summary-savings-total').textContent = fmtMoney(savingsTotal);
 
       const chaseDebtEl = document.getElementById('summary-chase-debt');
-      chaseDebtEl.textContent = chaseCurrentDebt < -0.004
-        ? `${fmtMoney(Math.abs(chaseCurrentDebt))} credit`
-        : fmtMoney(chaseCurrentDebt);
+      chaseDebtEl.textContent = chaseCurrentDebt < -0.004 ? `${fmtMoney(Math.abs(chaseCurrentDebt))} credit` : fmtMoney(chaseCurrentDebt);
       styleCardBalanceEl(chaseDebtEl, chaseCurrentDebt);
 
       const discoverDebtEl = document.getElementById('summary-discover-debt');
-      discoverDebtEl.textContent = discoverCurrentDebt < -0.004
-        ? `${fmtMoney(Math.abs(discoverCurrentDebt))} credit`
-        : fmtMoney(discoverCurrentDebt);
+      discoverDebtEl.textContent = discoverCurrentDebt < -0.004 ? `${fmtMoney(Math.abs(discoverCurrentDebt))} credit` : fmtMoney(discoverCurrentDebt);
       styleCardBalanceEl(discoverDebtEl, discoverCurrentDebt);
 
       const sortedBills = [...m.bills].sort((a, b) => {
         const diff = parseDueDay(a.due) - parseDueDay(b.due);
         return diff !== 0 ? diff : String(a.name || '').localeCompare(String(b.name || ''));
       });
-
       const billsList = document.getElementById('money-bills-list');
       billsList.innerHTML = sortedBills.map((b) => `
         <div class="py-2.5 flex items-center justify-between gap-2 text-xs">
@@ -1751,27 +1724,10 @@
           </div>
         </div>
       `).join('') || `<p class="text-xs text-muted py-3 text-center">Click + to add recurring monthly bills</p>`;
+      billsList.querySelectorAll('[data-bill-toggle]').forEach((el) => el.addEventListener('change', () => { const bill = m.bills.find((x) => x.id === el.dataset.billToggle); if (bill) { bill.paid = el.checked; saveState(); } }));
+      billsList.querySelectorAll('[data-bill-del]').forEach((el) => el.addEventListener('click', () => { m.bills = m.bills.filter((x) => x.id !== el.dataset.billDel); saveState(); }));
 
-      billsList.querySelectorAll('[data-bill-toggle]').forEach((el) => {
-        el.addEventListener('change', () => {
-          const bill = m.bills.find((x) => x.id === el.dataset.billToggle);
-          if (bill) { bill.paid = el.checked; saveState(); }
-        });
-      });
-      billsList.querySelectorAll('[data-bill-del]').forEach((el) => {
-        el.addEventListener('click', () => {
-          m.bills = m.bills.filter((x) => x.id !== el.dataset.billDel);
-          saveState();
-        });
-      });
-
-      const sortedIncome = [...m.income].sort((a, b) => {
-        const da = a.date || '9999-12-31';
-        const db = b.date || '9999-12-31';
-        if (da !== db) return da.localeCompare(db);
-        return String(a.label || '').localeCompare(String(b.label || ''));
-      });
-
+      const sortedIncome = [...m.income].sort((a, b) => (a.date || '9999-12-31').localeCompare(b.date || '9999-12-31'));
       const incList = document.getElementById('money-income-list');
       incList.innerHTML = sortedIncome.map((i) => `
         <div class="py-2.5 flex items-center justify-between gap-2 text-xs">
@@ -1785,13 +1741,7 @@
           </div>
         </div>
       `).join('') || `<p class="text-xs text-muted py-3 text-center">Click + to add paychecks or extra income</p>`;
-
-      incList.querySelectorAll('[data-inc-del]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          m.income = m.income.filter((x) => x.id !== btn.dataset.incDel);
-          saveState();
-        });
-      });
+      incList.querySelectorAll('[data-inc-del]').forEach((btn) => btn.addEventListener('click', () => { m.income = m.income.filter((x) => x.id !== btn.dataset.incDel); saveState(); }));
 
       const acc = m.accounts;
       setMoneyVal('acc-ccu-checking', acc.ccuChecking);
@@ -1805,27 +1755,12 @@
       setMoneyVal('acc-fidelity', acc.fidelity);
       setMoneyVal('acc-401k', acc.retirement401k);
 
-      const totalCash =
-        Number(acc.ccuChecking || 0) +
-        Number(acc.ccuFunds || 0) +
-        Number(acc.ccuMortgagePot || 0) +
-        Number(acc.ccuSavings || 0) +
-        Number(acc.chaseChecking || 0) +
-        Number(acc.papiDinero || 0) +
-        Number(acc.fidelity || 0);
-
+      const totalCash = Number(acc.ccuChecking || 0) + Number(acc.ccuFunds || 0) + Number(acc.ccuMortgagePot || 0) + Number(acc.ccuSavings || 0) + Number(acc.chaseChecking || 0) + Number(acc.papiDinero || 0) + Number(acc.fidelity || 0);
       const netWorth = totalCash + Number(acc.retirement401k || 0) - debtCarryoverTotal;
-
       document.getElementById('accounts-total-cash').textContent = fmtMoney(totalCash);
       document.getElementById('acc-networth-display').textContent = fmtMoney(netWorth);
 
-      const sortedExpenses = [...m.expenses].sort((a, b) => {
-        const da = a.date || '0000-00-00';
-        const db = b.date || '0000-00-00';
-        if (da !== db) return db.localeCompare(da);
-        return String(b.id || '').localeCompare(String(a.id || ''));
-      });
-
+      const sortedExpenses = [...m.expenses].sort((a, b) => (b.date || '0000-00-00').localeCompare(a.date || '0000-00-00') || String(b.id || '').localeCompare(String(a.id || '')));
       const expList = document.getElementById('money-expense-list');
       expList.innerHTML = sortedExpenses.map((e) => {
         const catObj = EXCEL_CATEGORIES.find((c) => c.key === e.category);
@@ -1845,22 +1780,10 @@
           </div>
         `;
       }).join('') || `<p class="text-xs text-muted py-4 text-center">No expenses logged this month yet.</p>`;
-
-      expList.querySelectorAll('[data-del-exp]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          m.expenses = m.expenses.filter((x) => x.id !== btn.dataset.delExp);
-          saveState();
-        });
-      });
+      expList.querySelectorAll('[data-del-exp]').forEach((btn) => btn.addEventListener('click', () => { m.expenses = m.expenses.filter((x) => x.id !== btn.dataset.delExp); saveState(); }));
 
       document.getElementById('transfers-table-total').textContent = fmtMoney(transfersAllTotal);
-      const sortedTransfers = [...m.transfers].sort((a, b) => {
-        const da = a.date || '0000-00-00';
-        const db = b.date || '0000-00-00';
-        if (da !== db) return db.localeCompare(da);
-        return String(b.id || '').localeCompare(String(a.id || ''));
-      });
-
+      const sortedTransfers = [...m.transfers].sort((a, b) => (b.date || '0000-00-00').localeCompare(a.date || '0000-00-00') || String(b.id || '').localeCompare(String(a.id || '')));
       const trList = document.getElementById('money-transfers-list');
       trList.innerHTML = sortedTransfers.map((t) => `
         <div class="py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm">
@@ -1875,13 +1798,7 @@
           </div>
         </div>
       `).join('') || `<p class="text-xs text-muted py-4 text-center">No savings or card payments logged this month yet.</p>`;
-
-      trList.querySelectorAll('[data-del-tr]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          m.transfers = m.transfers.filter((x) => x.id !== btn.dataset.delTr);
-          saveState();
-        });
-      });
+      trList.querySelectorAll('[data-del-tr]').forEach((btn) => btn.addEventListener('click', () => { m.transfers = m.transfers.filter((x) => x.id !== btn.dataset.delTr); saveState(); }));
     }
 
     document.getElementById('money-expense-form').addEventListener('submit', async (e) => {
@@ -1895,11 +1812,7 @@
       document.getElementById('exp-amount').value = '';
       document.getElementById('exp-desc').value = '';
       await saveState();
-      await createGoogleCalendarEvent({
-        isoDate: date || toLocalIsoDate(new Date()),
-        title: `Expense: ${desc || selectedCategory} (${fmtMoney(amount)})`,
-        quiet: true
-      });
+      await createGoogleCalendarEvent({ isoDate: date || toLocalIsoDate(new Date()), title: `Expense: ${desc || selectedCategory} (${fmtMoney(amount)})`, quiet: true });
     });
 
     document.getElementById('money-bill-form').addEventListener('submit', async (e) => {
@@ -1913,17 +1826,9 @@
       m.bills.push({ id: String(Date.now()), name, amount, due, payment, paid: false });
       e.target.reset();
       await saveState();
-
       const dueDayNum = parseDueDay(due);
-      const baseMonth = getMonthKey(moneyViewDate);
-      const targetIso = (dueDayNum >= 1 && dueDayNum <= 31)
-        ? `${baseMonth}-${String(dueDayNum).padStart(2, '0')}`
-        : toLocalIsoDate(new Date());
-      await createGoogleCalendarEvent({
-        isoDate: targetIso,
-        title: `Bill: ${name} (${fmtMoney(amount)})`,
-        quiet: true
-      });
+      const targetIso = (dueDayNum >= 1 && dueDayNum <= 31) ? `${getMonthKey(moneyViewDate)}-${String(dueDayNum).padStart(2, '0')}` : toLocalIsoDate(new Date());
+      await createGoogleCalendarEvent({ isoDate: targetIso, title: `Bill: ${name} (${fmtMoney(amount)})`, quiet: true });
     });
 
     document.getElementById('money-income-form').addEventListener('submit', async (e) => {
@@ -1937,11 +1842,7 @@
       e.target.reset();
       document.getElementById('inc-date').value = toLocalIsoDate(new Date());
       await saveState();
-      await createGoogleCalendarEvent({
-        isoDate: date || toLocalIsoDate(new Date()),
-        title: `Income: ${label} (${fmtMoney(amount)})`,
-        quiet: true
-      });
+      await createGoogleCalendarEvent({ isoDate: date || toLocalIsoDate(new Date()), title: `Income: ${label} (${fmtMoney(amount)})`, quiet: true });
     });
 
     document.getElementById('money-transfer-form').addEventListener('submit', async (e) => {
@@ -1956,86 +1857,223 @@
       e.target.reset();
       document.getElementById('tr-date').value = toLocalIsoDate(new Date());
       await saveState();
-      await createGoogleCalendarEvent({
-        isoDate: date || toLocalIsoDate(new Date()),
-        title: `${type}: ${fmtMoney(amount)}${note ? ` — ${note}` : ''}`,
-        quiet: true
-      });
+      await createGoogleCalendarEvent({ isoDate: date || toLocalIsoDate(new Date()), title: `${type}: ${fmtMoney(amount)}${note ? ` — ${note}` : ''}`, quiet: true });
     });
 
-    [
-      ['debt-chase', 'chase'],
-      ['debt-discover', 'discover']
-    ].forEach(([id, key]) => {
+    [['debt-chase', 'chase'], ['debt-discover', 'discover']].forEach(([id, key]) => {
       const el = document.getElementById(id);
-      el.addEventListener('change', (e) => {
-        const num = parseMoneyInput(e.target.value);
-        const m = getMoneyData();
-        m.debtCarryover[key] = num;
-        e.target.value = fmtMoney(num);
-        saveState();
-      });
+      el.addEventListener('change', (e) => { const num = parseMoneyInput(e.target.value); getMoneyData().debtCarryover[key] = num; e.target.value = fmtMoney(num); saveState(); });
     });
 
-    [
-      ['acc-ccu-checking', 'ccuChecking'],
-      ['acc-ccu-funds', 'ccuFunds'],
-      ['acc-ccu-mortgage', 'ccuMortgagePot'],
-      ['acc-ccu-savings', 'ccuSavings'],
-      ['acc-chase-checking', 'chaseChecking'],
-      ['acc-papi-dinero', 'papiDinero'],
-      ['acc-penelope-dinero', 'penelopeDinero'],
-      ['acc-cecilia-dinero', 'ceciliaDinero'],
-      ['acc-fidelity', 'fidelity'],
-      ['acc-401k', 'retirement401k']
-    ].forEach(([id, key]) => {
+    [['acc-ccu-checking', 'ccuChecking'], ['acc-ccu-funds', 'ccuFunds'], ['acc-ccu-mortgage', 'ccuMortgagePot'], ['acc-ccu-savings', 'ccuSavings'], ['acc-chase-checking', 'chaseChecking'], ['acc-papi-dinero', 'papiDinero'], ['acc-penelope-dinero', 'penelopeDinero'], ['acc-cecilia-dinero', 'ceciliaDinero'], ['acc-fidelity', 'fidelity'], ['acc-401k', 'retirement401k']].forEach(([id, key]) => {
       const el = document.getElementById(id);
-      el.addEventListener('change', (e) => {
-        const num = parseMoneyInput(e.target.value);
-        const m = getMoneyData();
-        m.accounts[key] = num;
-        e.target.value = fmtMoney(num);
-        saveState();
-      });
+      el.addEventListener('change', (e) => { const num = parseMoneyInput(e.target.value); getMoneyData().accounts[key] = num; e.target.value = fmtMoney(num); saveState(); });
     });
+
+    // TRAINING (Kinora-style)
+    function isMovementComplete(mov) {
+      if (mov.completed) return true;
+      return Array.isArray(mov.sets) && mov.sets.length > 0 && mov.sets.every((s) => Boolean(s.done));
+    }
 
     function renderTraining() {
-      const selector = document.getElementById('day-selector');
-      selector.innerHTML = DAYS.map((d) => `
-        <button data-wday="${d}" class="px-3 py-1.5 rounded-full text-xs font-semibold border ${d === selectedWorkoutDay ? 'bg-ink text-white border-ink' : 'bg-canvas text-ink border-line hover:bg-subtle'}">${d.slice(0, 3)}</button>
-      `).join('');
+      const tp = normalizeTrainingProgram(state.trainingProgram);
+      state.trainingProgram = tp;
+      const dayKeys = Object.keys(tp.days);
+      const activeDay = tp.days[tp.activeDayKey];
+      const movements = activeDay.movements || [];
 
-      selector.querySelectorAll('[data-wday]').forEach((btn) => {
+      const safeIdx = movements.length
+        ? Math.max(0, Math.min(Number(activeDay.currentIndex || 0), movements.length - 1))
+        : 0;
+      activeDay.currentIndex = safeIdx;
+
+      const completedCount = movements.filter(isMovementComplete).length;
+      const totalSets = movements.reduce((sum, m) => sum + (m.sets?.length || 0), 0);
+      const doneSets = movements.reduce((sum, m) => sum + (m.sets || []).filter((s) => s.done).length, 0);
+      const pct = movements.length ? Math.round((completedCount / movements.length) * 100) : 0;
+
+      document.getElementById('workout-card-title').textContent = activeDay.title || 'Workout';
+      document.getElementById('workout-card-meta').textContent = `${movements.length} movements • ${doneSets}/${totalSets} sets done`;
+      document.getElementById('workout-progress-count').textContent = `${completedCount} / ${movements.length}`;
+      document.getElementById('workout-progress-pct').textContent = `${pct}% completed`;
+      document.getElementById('workout-progress-bar').style.width = `${pct}%`;
+
+      const dayPills = document.getElementById('workout-day-pills');
+      dayPills.innerHTML = dayKeys.map((k) => `
+        <button type="button" data-tp-day="${escapeHtml(k)}" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition ${k === tp.activeDayKey ? 'bg-ink text-white border-ink' : 'bg-canvas text-ink border-line hover:bg-subtle'}">
+          ${escapeHtml(tp.days[k].title || k)}
+        </button>
+      `).join('');
+      dayPills.querySelectorAll('[data-tp-day]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          selectedWorkoutDay = btn.dataset.wday;
+          tp.activeDayKey = btn.dataset.tpDay;
+          saveState();
           renderTraining();
         });
       });
 
-      const w = (state.workouts && state.workouts[selectedWorkoutDay]) || { focus: '', target: '', notes: '' };
-      document.getElementById('workout-focus').value = w.focus || '';
-      document.getElementById('workout-target').value = w.target || '';
-      document.getElementById('workout-notes').value = w.notes || '';
+      const curMov = movements[safeIdx];
+      const setsBody = document.getElementById('current-exercise-sets');
+      if (!curMov) {
+        document.getElementById('current-exercise-name').textContent = 'No exercises loaded';
+        document.getElementById('current-exercise-muscle').textContent = 'Use Import Routine to load today’s programmed movements.';
+        setsBody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-muted">No sets available.</td></tr>`;
+      } else {
+        document.getElementById('current-exercise-name').textContent = curMov.name;
+        document.getElementById('current-exercise-muscle').textContent = curMov.muscle || activeDay.focus || '';
+        setsBody.innerHTML = (curMov.sets || []).map((s, sIdx) => `
+          <tr class="${s.done ? 'opacity-75' : ''}">
+            <td class="py-2.5 pr-2 font-semibold text-muted">${sIdx + 1}</td>
+            <td class="py-2.5 px-2 text-xs text-muted">${escapeHtml(s.target || '—')}</td>
+            <td class="py-2.5 px-2">
+              <input type="number" step="0.5" value="${escapeHtml(s.weight ?? '')}" data-set-weight="${sIdx}" class="w-24 rounded-lg border border-line bg-canvas px-2.5 py-1.5 text-xs font-semibold focus:outline-none focus:border-accent" />
+            </td>
+            <td class="py-2.5 px-2">
+              <input type="number" value="${escapeHtml(s.reps ?? '')}" data-set-reps="${sIdx}" class="w-20 rounded-lg border border-line bg-canvas px-2.5 py-1.5 text-xs font-semibold focus:outline-none focus:border-accent" />
+            </td>
+            <td class="py-2.5 pl-2 text-center">
+              <input type="checkbox" ${s.done ? 'checked' : ''} data-set-done="${sIdx}" class="w-4 h-4 rounded border-line cursor-pointer" />
+            </td>
+          </tr>
+        `).join('') || `<tr><td colspan="5" class="py-4 text-center text-muted">No sets listed for this exercise.</td></tr>`;
+
+        setsBody.querySelectorAll('[data-set-weight]').forEach((inp) => {
+          inp.addEventListener('change', () => {
+            curMov.sets[Number(inp.dataset.setWeight)].weight = inp.value;
+            saveState();
+          });
+        });
+        setsBody.querySelectorAll('[data-set-reps]').forEach((inp) => {
+          inp.addEventListener('change', () => {
+            curMov.sets[Number(inp.dataset.setReps)].reps = inp.value;
+            saveState();
+          });
+        });
+        setsBody.querySelectorAll('[data-set-done]').forEach((chk) => {
+          chk.addEventListener('change', () => {
+            const setObj = curMov.sets[Number(chk.dataset.setDone)];
+            setObj.done = chk.checked;
+            curMov.completed = curMov.sets.every((s) => Boolean(s.done));
+            saveState();
+            renderTraining();
+          });
+        });
+      }
+
+      const nextMov = movements.find((m, i) => i !== safeIdx && !isMovementComplete(m)) || movements[safeIdx + 1] || null;
+      document.getElementById('queue-next-label').textContent = nextMov ? `Up next: ${nextMov.name}` : 'Up next: All movements done';
+      document.getElementById('queue-completed-badge').textContent = `${completedCount} completed`;
+
+      const queueList = document.getElementById('workout-queue-list');
+      queueList.innerHTML = movements.map((m, i) => {
+        const isCurrent = i === safeIdx;
+        const done = isMovementComplete(m);
+        return `
+          <button type="button" data-queue-idx="${i}" class="w-full text-left rounded-xl border px-3.5 py-2.5 transition flex items-center justify-between gap-2 ${isCurrent ? 'bg-accent/20 border-accent text-ink' : 'bg-canvas border-line text-ink hover:bg-subtle'}">
+            <div class="min-w-0">
+              <p class="text-xs sm:text-sm font-semibold truncate">${i + 1}. ${escapeHtml(m.name)}</p>
+              <p class="text-[11px] text-muted">${(m.sets || []).filter((s) => s.done).length}/${(m.sets || []).length} sets${isCurrent ? ' • Current' : ''}</p>
+            </div>
+            <span class="text-xs font-semibold shrink-0 ${done ? 'text-emerald-400' : 'text-muted'}">${done ? 'Done' : 'Queued'}</span>
+          </button>
+        `;
+      }).join('') || `<p class="text-xs text-muted py-3 text-center">No movements in queue.</p>`;
+
+      queueList.querySelectorAll('[data-queue-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeDay.currentIndex = Number(btn.dataset.queueIdx);
+          saveState();
+          renderTraining();
+        });
+      });
     }
 
-    document.getElementById('save-workout-btn').addEventListener('click', async () => {
-      const focus = document.getElementById('workout-focus').value.trim();
-      const target = document.getElementById('workout-target').value.trim();
-      const notes = document.getElementById('workout-notes').value;
-      state.workouts = state.workouts || {};
-      state.workouts[selectedWorkoutDay] = { focus, target, notes };
-      await saveState();
+    document.getElementById('finish-workout-btn').addEventListener('click', async () => {
+      const tp = normalizeTrainingProgram(state.trainingProgram);
+      const activeDay = tp.days[tp.activeDayKey];
+      const movements = activeDay.movements || [];
+      if (!movements.length) return;
 
-      const targetDayIdx = DAYS.indexOf(selectedWorkoutDay);
-      const now = new Date();
-      const currentDayIdx = now.getDay() === 0 ? 6 : now.getDay() - 1;
-      const diffDays = targetDayIdx >= 0 ? targetDayIdx - currentDayIdx : 0;
-      const workoutDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffDays);
+      const curMov = movements[activeDay.currentIndex || 0];
+      if (curMov) {
+        curMov.completed = true;
+        (curMov.sets || []).forEach((s) => { s.done = true; });
+      }
+
+      activeDay.completedSessions = activeDay.completedSessions || [];
+      activeDay.completedSessions.unshift({
+        finishedAt: new Date().toISOString(),
+        exercise: curMov?.name || activeDay.title
+      });
+
+      const nextIncompleteIdx = movements.findIndex((m, i) => i > (activeDay.currentIndex || 0) && !isMovementComplete(m));
+      if (nextIncompleteIdx !== -1) {
+        activeDay.currentIndex = nextIncompleteIdx;
+      } else {
+        const anyIncompleteIdx = movements.findIndex((m) => !isMovementComplete(m));
+        activeDay.currentIndex = anyIncompleteIdx !== -1 ? anyIncompleteIdx : 0;
+      }
+
+      await saveState();
+      renderTraining();
       await createGoogleCalendarEvent({
-        isoDate: toLocalIsoDate(workoutDate),
-        title: `Workout (${selectedWorkoutDay}): ${focus || 'Training'}`,
+        isoDate: toLocalIsoDate(new Date()),
+        title: `Completed: ${curMov?.name || activeDay.title}`,
         quiet: true
       });
+    });
+
+    document.getElementById('toggle-routine-json-btn').addEventListener('click', () => {
+      document.getElementById('routine-json-panel').classList.toggle('hidden');
+    });
+    document.getElementById('close-routine-json-btn').addEventListener('click', () => {
+      document.getElementById('routine-json-panel').classList.add('hidden');
+    });
+
+    document.getElementById('apply-routine-json-btn').addEventListener('click', async () => {
+      const statusEl = document.getElementById('routine-json-status');
+      const rawText = document.getElementById('routine-json-input').value.trim();
+      if (!rawText) return;
+
+      try {
+        const parsed = JSON.parse(rawText);
+        const tp = normalizeTrainingProgram(state.trainingProgram);
+
+        if (parsed && typeof parsed === 'object' && parsed.days && typeof parsed.days === 'object') {
+          state.trainingProgram = normalizeTrainingProgram(parsed);
+        } else if (parsed && typeof parsed === 'object' && Array.isArray(parsed.movements)) {
+          const targetKey = parsed.dayKey || tp.activeDayKey || 'session_1';
+          tp.days[targetKey] = {
+            title: String(parsed.title || tp.days[targetKey]?.title || 'Workout'),
+            focus: String(parsed.focus || ''),
+            currentIndex: 0,
+            completedSessions: tp.days[targetKey]?.completedSessions || [],
+            movements: parsed.movements.map((m, idx) => ({
+              id: m.id || `mov_${Date.now()}_${idx}`,
+              name: String(m.name || 'Exercise'),
+              muscle: String(m.muscle || ''),
+              completed: false,
+              sets: Array.isArray(m.sets) ? m.sets.map((s) => ({
+                weight: s.weight ?? '',
+                reps: s.reps ?? '',
+                target: String(s.target || ''),
+                done: false
+              })) : []
+            }))
+          };
+          tp.activeDayKey = targetKey;
+          state.trainingProgram = tp;
+        } else {
+          throw new Error('JSON must have "movements" or "days".');
+        }
+
+        await saveState();
+        renderTraining();
+        statusEl.textContent = 'Saved routine to cloud.';
+      } catch (err) {
+        statusEl.textContent = `Invalid JSON: ${err.message}`;
+      }
     });
 
     function escapeHtml(str) {
