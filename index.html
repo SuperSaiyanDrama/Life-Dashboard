@@ -14,12 +14,13 @@
         extend: {
           fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
           colors: {
-            canvas: '#F6F4EF',
-            surface: '#FFFFFF',
-            subtle: '#EFECE6',
-            line: '#E5E1D8',
-            ink: '#171715',
-            muted: '#6B6860'
+            canvas: '#0F1535',
+            surface: '#0B1437',
+            subtle: 'rgba(26, 31, 55, 0.75)',
+            line: 'rgba(226, 232, 240, 0.14)',
+            ink: '#FFFFFF',
+            muted: '#A0AEC0',
+            accent: '#0075FF'
           }
         }
       }
@@ -27,26 +28,52 @@
   </script>
   <style>
     body {
-      background-color: #F6F4EF;
-      color: #171715;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(0, 117, 255, 0.28), transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(67, 24, 255, 0.24), transparent 45%),
+        linear-gradient(155deg, #060B26 0%, #0A1033 50%, #060B28 100%);
+      background-attachment: fixed;
+      color: #FFFFFF;
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
+    .panel {
+      background: linear-gradient(127.09deg, rgba(6, 11, 40, 0.90) 19.41%, rgba(10, 14, 35, 0.55) 76.65%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.45);
+    }
     .pill-btn.active {
-      background-color: #171715;
+      background: linear-gradient(135deg, #0075FF 0%, #21D4FD 100%);
       color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(0, 117, 255, 0.35);
     }
     .pill-btn:hover:not(.active) {
-      background-color: #E7E3DA;
+      background-color: rgba(255, 255, 255, 0.08);
     }
     .cat-pill.active, .pay-pill.active {
-      background-color: #171715;
+      background-color: #0075FF;
       color: #FFFFFF;
-      border-color: #171715;
+      border-color: #0075FF;
     }
-    .panel {
-      background-color: #FFFFFF;
-      border: 1px solid #E5E1D8;
-      border-radius: 16px;
+    input, select, textarea {
+      color: #FFFFFF;
+      color-scheme: dark;
+    }
+    input::placeholder, textarea::placeholder {
+      color: #718096;
+    }
+    button.bg-ink {
+      background-color: #0075FF !important;
+      color: #FFFFFF !important;
+    }
+    button.bg-ink:hover {
+      background-color: #1A84FF !important;
+    }
+    .bg-ink.rounded-full {
+      background-color: #0075FF !important;
+      color: #FFFFFF !important;
     }
   </style>
 </head>
@@ -79,13 +106,13 @@
       <form id="login-form" class="space-y-4">
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Email</label>
-          <input id="login-email" type="email" required placeholder="you@example.com" class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm focus:outline-none focus:border-ink" />
+          <input id="login-email" type="email" required placeholder="you@example.com" class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm focus:outline-none focus:border-accent" />
         </div>
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Password</label>
-          <input id="login-password" type="password" required placeholder="••••••••" class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm focus:outline-none focus:border-ink" />
+          <input id="login-password" type="password" required placeholder="••••••••" class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm focus:outline-none focus:border-accent" />
         </div>
-        <p id="auth-error" class="text-xs text-red-600 hidden"></p>
+        <p id="auth-error" class="text-xs text-red-400 hidden"></p>
         <button type="submit" id="login-btn" class="w-full rounded-xl bg-ink text-white py-2.5 text-sm font-semibold hover:opacity-90 transition">Sign In with Email</button>
       </form>
     </div>
@@ -104,7 +131,7 @@
       </div>
 
       <div class="flex items-center justify-between sm:justify-end gap-3">
-        <nav class="flex items-center gap-1.5 bg-subtle p-1 rounded-full overflow-x-auto">
+        <nav class="flex items-center gap-1.5 bg-subtle p-1 rounded-full overflow-x-auto border border-line">
           <button class="pill-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="today">Today</button>
           <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="calendar">Calendar</button>
           <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="money">Money</button>
@@ -136,7 +163,7 @@
         <div class="panel p-5 sm:p-6 space-y-4">
           <h2 class="text-sm font-bold uppercase tracking-wider text-muted">To-Do List</h2>
           <form id="todo-form" class="flex gap-2">
-            <input id="todo-input" type="text" placeholder="Add a task..." class="flex-1 rounded-xl border border-line bg-canvas px-3.5 py-2 text-sm focus:outline-none focus:border-ink" />
+            <input id="todo-input" type="text" placeholder="Add a task..." class="flex-1 rounded-xl border border-line bg-canvas px-3.5 py-2 text-sm focus:outline-none focus:border-accent" />
             <button type="submit" class="rounded-xl bg-ink text-white px-4 py-2 text-sm font-semibold hover:opacity-90">Add</button>
           </form>
           <div id="todo-list" class="divide-y divide-line"></div>
@@ -192,7 +219,7 @@
     </section>
 
     <!-- ADD EVENT MODAL -->
-    <div id="event-modal" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+    <div id="event-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="panel w-full max-w-sm p-6 space-y-4">
         <div class="flex items-center justify-between">
           <h3 class="text-base font-bold">New Calendar Event</h3>
@@ -201,20 +228,20 @@
         <form id="event-modal-form" class="space-y-3.5">
           <div>
             <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Title</label>
-            <input id="event-title-input" type="text" required placeholder="e.g. Gym, Dentist, Dinner" class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2 text-sm focus:outline-none focus:border-ink" />
+            <input id="event-title-input" type="text" required placeholder="e.g. Gym, Dentist, Dinner" class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2 text-sm focus:outline-none focus:border-accent" />
           </div>
           <div>
             <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Date</label>
-            <input id="event-date-input" type="date" required class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2 text-sm focus:outline-none focus:border-ink" />
+            <input id="event-date-input" type="date" required class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2 text-sm focus:outline-none focus:border-accent" />
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Time (optional)</label>
-              <input id="event-time-input" type="time" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-ink" />
+              <input id="event-time-input" type="time" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-accent" />
             </div>
             <div>
               <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Duration</label>
-              <select id="event-duration-input" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-ink">
+              <select id="event-duration-input" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-accent">
                 <option value="30">30 min</option>
                 <option value="60" selected>1 hour</option>
                 <option value="90">1.5 hours</option>
@@ -293,12 +320,12 @@
 
           <form id="money-bill-form" class="hidden space-y-2 p-3 rounded-xl bg-canvas border border-line">
             <div class="grid grid-cols-2 gap-2">
-              <input id="bill-name" type="text" required placeholder="Bill name" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-ink" />
-              <input id="bill-amount" type="number" step="0.01" min="0" required placeholder="Amount ($)" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-ink" />
+              <input id="bill-name" type="text" required placeholder="Bill name" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-accent" />
+              <input id="bill-amount" type="number" step="0.01" min="0" required placeholder="Amount ($)" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-accent" />
             </div>
             <div class="grid grid-cols-2 gap-2">
-              <input id="bill-due" type="text" placeholder="Due (e.g. 14th)" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-ink" />
-              <select id="bill-payment" class="rounded-lg border border-line bg-surface px-2 py-1.5 text-xs focus:outline-none focus:border-ink">
+              <input id="bill-due" type="text" placeholder="Due (e.g. 14th)" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-accent" />
+              <select id="bill-payment" class="rounded-lg border border-line bg-surface px-2 py-1.5 text-xs focus:outline-none focus:border-accent">
                 <option value="Cash">Cash</option>
                 <option value="Chase">Chase</option>
                 <option value="Discover">Discover</option>
@@ -321,16 +348,16 @@
 
             <form id="money-transfer-form" class="hidden space-y-2 p-3 rounded-xl bg-canvas border border-line">
               <div class="grid grid-cols-2 gap-2">
-                <select id="tr-type" class="rounded-lg border border-line bg-surface px-2 py-1.5 text-xs font-semibold focus:outline-none focus:border-ink">
+                <select id="tr-type" class="rounded-lg border border-line bg-surface px-2 py-1.5 text-xs font-semibold focus:outline-none focus:border-accent">
                   <option value="Savings">Savings</option>
                   <option value="Chase Payment">Chase Payment</option>
                   <option value="Discover Payment">Discover Payment</option>
                 </select>
-                <input id="tr-amount" type="number" step="0.01" min="0.01" required placeholder="Amount ($)" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-ink" />
+                <input id="tr-amount" type="number" step="0.01" min="0.01" required placeholder="Amount ($)" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-accent" />
               </div>
               <div class="grid grid-cols-2 gap-2">
-                <input id="tr-date" type="date" class="rounded-lg border border-line bg-surface px-2 py-1.5 text-xs focus:outline-none focus:border-ink" />
-                <input id="tr-note" type="text" placeholder="Note (optional)" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-ink" />
+                <input id="tr-date" type="date" class="rounded-lg border border-line bg-surface px-2 py-1.5 text-xs focus:outline-none focus:border-accent" />
+                <input id="tr-note" type="text" placeholder="Note (optional)" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-accent" />
               </div>
               <button type="submit" class="w-full rounded-lg bg-ink text-white py-1.5 text-xs font-semibold">Save entry</button>
             </form>
@@ -359,10 +386,10 @@
             </div>
 
             <form id="money-income-form" class="hidden space-y-2 p-3 rounded-xl bg-canvas border border-line">
-              <input id="inc-label" type="text" required placeholder="Source (e.g. Paycheck, Extra)" class="w-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-ink" />
+              <input id="inc-label" type="text" required placeholder="Source (e.g. Paycheck, Extra)" class="w-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-accent" />
               <div class="grid grid-cols-2 gap-2">
-                <input id="inc-amount" type="number" step="0.01" min="0.01" required placeholder="Amount ($)" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-ink" />
-                <input id="inc-date" type="date" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-ink" />
+                <input id="inc-amount" type="number" step="0.01" min="0.01" required placeholder="Amount ($)" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-accent" />
+                <input id="inc-date" type="date" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-accent" />
               </div>
               <button type="submit" class="w-full rounded-lg bg-ink text-white py-1.5 text-xs font-semibold">Save income</button>
             </form>
@@ -382,11 +409,11 @@
             <div class="grid grid-cols-2 gap-3 text-sm">
               <label class="space-y-1">
                 <span class="text-[11px] font-semibold text-muted">Chase Carryover</span>
-                <input id="debt-chase" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+                <input id="debt-chase" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-accent" />
               </label>
               <label class="space-y-1">
                 <span class="text-[11px] font-semibold text-muted">Discover Carryover</span>
-                <input id="debt-discover" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+                <input id="debt-discover" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-accent" />
               </label>
             </div>
           </div>
@@ -400,10 +427,10 @@
 
             <form id="money-expense-form" class="space-y-3">
               <div class="grid grid-cols-2 gap-2">
-                <input id="exp-amount" type="number" step="0.01" min="0.01" required placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm font-semibold focus:outline-none focus:border-ink" />
-                <input id="exp-desc" type="text" placeholder="What for (optional)" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-ink" />
+                <input id="exp-amount" type="number" step="0.01" min="0.01" required placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm font-semibold focus:outline-none focus:border-accent" />
+                <input id="exp-desc" type="text" placeholder="What for (optional)" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-accent" />
               </div>
-              <input id="exp-date" type="date" required class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-ink" />
+              <input id="exp-date" type="date" required class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-accent" />
 
               <!-- Excel Category Pills -->
               <div class="space-y-1.5">
@@ -435,47 +462,47 @@
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-sm">
           <label class="space-y-1">
             <span class="text-[11px] font-semibold text-muted">CCU Checking</span>
-            <input id="acc-ccu-checking" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+            <input id="acc-ccu-checking" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-accent" />
           </label>
           <label class="space-y-1">
             <span class="text-[11px] font-semibold text-muted">CCU Funds</span>
-            <input id="acc-ccu-funds" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+            <input id="acc-ccu-funds" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-accent" />
           </label>
           <label class="space-y-1">
             <span class="text-[11px] font-semibold text-muted">Mortgage Pot</span>
-            <input id="acc-ccu-mortgage" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+            <input id="acc-ccu-mortgage" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-accent" />
           </label>
           <label class="space-y-1">
             <span class="text-[11px] font-semibold text-muted">CCU Savings</span>
-            <input id="acc-ccu-savings" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+            <input id="acc-ccu-savings" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-accent" />
           </label>
           <label class="space-y-1">
             <span class="text-[11px] font-semibold text-muted">Chase Checking</span>
-            <input id="acc-chase-checking" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+            <input id="acc-chase-checking" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-accent" />
           </label>
           <label class="space-y-1">
             <span class="text-[11px] font-semibold text-muted">Papi Dinero</span>
-            <input id="acc-papi-dinero" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+            <input id="acc-papi-dinero" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-accent" />
           </label>
           <label class="space-y-1">
             <span class="text-[11px] font-semibold text-muted">Penelope Dinero</span>
-            <input id="acc-penelope-dinero" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+            <input id="acc-penelope-dinero" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-accent" />
           </label>
           <label class="space-y-1">
             <span class="text-[11px] font-semibold text-muted">Cecilia Dinero</span>
-            <input id="acc-cecilia-dinero" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+            <input id="acc-cecilia-dinero" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-accent" />
           </label>
           <label class="space-y-1">
             <span class="text-[11px] font-semibold text-muted">Fidelity</span>
-            <input id="acc-fidelity" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+            <input id="acc-fidelity" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-accent" />
           </label>
           <label class="space-y-1">
             <span class="text-[11px] font-semibold text-muted">401(K)</span>
-            <input id="acc-401k" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+            <input id="acc-401k" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-accent" />
           </label>
           <div class="space-y-1 sm:col-span-2 lg:col-span-2">
             <span class="text-[11px] font-semibold text-muted">Net Worth (Auto-calculated)</span>
-            <div id="acc-networth-display" class="w-full rounded-xl border border-ink/20 bg-subtle px-3 py-2 font-bold text-ink">$0.00</div>
+            <div id="acc-networth-display" class="w-full rounded-xl border border-line bg-subtle px-3 py-2 font-bold text-ink">$0.00</div>
           </div>
         </div>
       </div>
@@ -519,17 +546,17 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
           <div>
             <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Session Focus</label>
-            <input id="workout-focus" type="text" class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2 text-sm font-semibold" />
+            <input id="workout-focus" type="text" class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2 text-sm font-semibold focus:outline-none focus:border-accent" />
           </div>
           <div>
             <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Target / Schedule</label>
-            <input id="workout-target" type="text" class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2 text-sm" />
+            <input id="workout-target" type="text" class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2 text-sm focus:outline-none focus:border-accent" />
           </div>
         </div>
 
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Workout Log &amp; Notes</label>
-          <textarea id="workout-notes" rows="5" class="w-full rounded-xl border border-line bg-canvas p-3.5 text-sm" placeholder="Exercises, weights, reps, cardio..."></textarea>
+          <textarea id="workout-notes" rows="5" class="w-full rounded-xl border border-line bg-canvas p-3.5 text-sm focus:outline-none focus:border-accent" placeholder="Exercises, weights, reps, cardio..."></textarea>
         </div>
 
         <div class="flex justify-end">
@@ -1153,9 +1180,9 @@
         const isToday = isoDate === todayIso;
 
         return `
-          <div class="group rounded-xl border border-line ${inMonth ? 'bg-canvas' : 'bg-subtle/50 opacity-60'} p-2.5 min-h-[115px] flex flex-col gap-1.5">
+          <div class="group rounded-xl border border-line ${inMonth ? 'bg-canvas' : 'bg-subtle/50 opacity-50'} p-2.5 min-h-[115px] flex flex-col gap-1.5">
             <div class="flex items-center justify-between">
-              <span class="inline-flex items-center justify-center text-xs font-semibold ${isToday ? 'w-6 h-6 rounded-full bg-ink text-white' : 'text-ink'}">${date.getDate()}</span>
+              <span class="inline-flex items-center justify-center text-xs font-semibold ${isToday ? 'w-6 h-6 rounded-full bg-accent text-white' : 'text-ink'}">${date.getDate()}</span>
               <button data-add-cal="${isoDate}" class="opacity-0 group-hover:opacity-100 focus:opacity-100 text-xs font-semibold w-5 h-5 rounded-full hover:bg-surface border border-transparent hover:border-line flex items-center justify-center transition" title="Add event">+</button>
             </div>
             <div class="space-y-1 overflow-y-auto">
@@ -1246,11 +1273,11 @@
     }
 
     function styleCardBalanceEl(el, balance) {
-      el.classList.remove('text-red-600', 'text-emerald-600', 'text-ink');
+      el.classList.remove('text-red-400', 'text-emerald-400', 'text-ink');
       if (balance > 0.004) {
-        el.classList.add('text-red-600');
+        el.classList.add('text-red-400');
       } else if (balance < -0.004) {
-        el.classList.add('text-emerald-600');
+        el.classList.add('text-emerald-400');
       } else {
         el.classList.add('text-ink');
       }
