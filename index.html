@@ -57,6 +57,9 @@
       color: #FFFFFF;
       border-color: #0075FF;
     }
+    input[type="checkbox"] {
+      accent-color: #0075FF;
+    }
     input, select, textarea {
       color: #FFFFFF;
       color-scheme: dark;
@@ -409,11 +412,11 @@
             <div class="grid grid-cols-2 gap-3 text-sm">
               <label class="space-y-1">
                 <span class="text-[11px] font-semibold text-muted">Chase Carryover</span>
-                <input id="debt-chase" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-accent" />
+                <input id="debt-chase" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-accent" />
               </label>
               <label class="space-y-1">
                 <span class="text-[11px] font-semibold text-muted">Discover Carryover</span>
-                <input id="debt-discover" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-accent" />
+                <input id="debt-discover" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-accent" />
               </label>
             </div>
           </div>
@@ -428,7 +431,7 @@
             <form id="money-expense-form" class="space-y-3">
               <div class="grid grid-cols-2 gap-2">
                 <input id="exp-amount" type="number" step="0.01" min="0.01" required placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm font-semibold focus:outline-none focus:border-accent" />
-                <input id="exp-desc" type="text" placeholder="What for (optional)" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-accent" />
+                <input id="exp-desc" type="text" placeholder="Note (optional)" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-accent" />
               </div>
               <input id="exp-date" type="date" required class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-accent" />
 
@@ -593,13 +596,13 @@
     const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
     const EXCEL_CATEGORIES = [
-      { key: 'Grocery', color: '#22C55E' },
-      { key: 'Transportation', color: '#3B82F6' },
-      { key: 'Resturant', color: '#F97316' },
-      { key: 'Entertainment', color: '#EAB308' },
-      { key: 'Shopping', color: '#EC4899' },
-      { key: 'Health', color: '#14B8A6' },
-      { key: 'Other', color: '#9CA3AF' }
+      { key: 'Grocery', label: 'Grocery', color: '#22C55E' },
+      { key: 'Transportation', label: 'Transportation', color: '#3B82F6' },
+      { key: 'Resturant', label: 'Restaurant', color: '#F97316' },
+      { key: 'Entertainment', label: '#EAB308'.startsWith('#') ? 'Entertainment' : 'Entertainment', color: '#EAB308' },
+      { key: 'Shopping', label: 'Shopping', color: '#EC4899' },
+      { key: 'Health', label: 'Health', color: '#14B8A6' },
+      { key: 'Other', label: 'Other', color: '#9CA3AF' }
     ];
     const BILLS_COLOR = '#7C3AED';
     const PAYMENT_METHODS = ['Chase', 'Discover', 'Cash'];
@@ -1250,7 +1253,7 @@
       const catWrap = document.getElementById('category-pills');
       catWrap.innerHTML = EXCEL_CATEGORIES.map((c) => `
         <button type="button" data-cat-pill="${escapeHtml(c.key)}" class="cat-pill ${c.key === selectedCategory ? 'active' : ''} inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-line bg-canvas text-[11px] font-semibold transition">
-          <span class="w-2 h-2 rounded-full" style="background:${c.color}"></span>${escapeHtml(c.key)}
+          <span class="w-2 h-2 rounded-full" style="background:${c.color}"></span>${escapeHtml(c.label)}
         </button>
       `).join('');
       catWrap.querySelectorAll('[data-cat-pill]').forEach((btn) => {
@@ -1327,7 +1330,7 @@
       if (billsTotal > 0) segments.push({ label: 'Bills', amount: billsTotal, color: BILLS_COLOR });
       EXCEL_CATEGORIES.forEach((c) => {
         const amt = m.expenses.filter((e) => e.category === c.key).reduce((s, e) => s + Number(e.amount || 0), 0);
-        if (amt > 0) segments.push({ label: c.key, amount: amt, color: c.color });
+        if (amt > 0) segments.push({ label: c.label, amount: amt, color: c.color });
       });
 
       const barEl = document.getElementById('money-stacked-bar');
@@ -1338,7 +1341,7 @@
           return `<div title="${escapeHtml(seg.label)}: ${fmtMoney(seg.amount)} (${pct.toFixed(1)}%)" style="width:${pct}%; background:${seg.color}; height:100%;"></div>`;
         }).join('');
         legendEl.innerHTML = segments.map((seg) => {
-          const pct = Math.round((seg.amount / barBaseTotal) * 100);
+          const pct = ((seg.amount / barBaseTotal) * 100).toFixed(1);
           return `<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:${seg.color}"></span><strong class="text-ink">${escapeHtml(seg.label)}</strong> ${fmtMoney(seg.amount)} (${pct}%)</span>`;
         }).join('');
       } else {
@@ -1347,17 +1350,13 @@
       }
 
       const dc = m.debtCarryover || { chase: 0, discover: 0 };
-      const setVal = (id, v) => {
-        const el = document.getElementById(id);
-        if (el && document.activeElement !== el) el.value = v ?? 0;
-      };
       const setMoneyVal = (id, v) => {
         const el = document.getElementById(id);
         if (el && document.activeElement !== el) el.value = fmtMoney(v ?? 0);
       };
 
-      setVal('debt-chase', dc.chase);
-      setVal('debt-discover', dc.discover);
+      setMoneyVal('debt-chase', dc.chase);
+      setMoneyVal('debt-discover', dc.discover);
       const debtCarryoverTotal = Number(dc.chase || 0) + Number(dc.discover || 0);
       document.getElementById('debt-carryover-total').textContent = fmtMoney(debtCarryoverTotal);
 
@@ -1434,9 +1433,9 @@
         </div>
       `).join('') || `<p class="text-xs text-muted py-3 text-center">Click + to add paychecks or extra income</p>`;
 
-      incList.querySelectorAll('[data-inc-del]').forEach((el) => {
-        el.addEventListener('click', () => {
-          m.income = m.income.filter((x) => x.id !== el.dataset.incDel);
+      incList.querySelectorAll('[data-inc-del]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          m.income = m.income.filter((x) => x.id !== btn.dataset.incDel);
           saveState();
         });
       });
@@ -1468,20 +1467,24 @@
       document.getElementById('acc-networth-display').textContent = fmtMoney(netWorth);
 
       const expList = document.getElementById('money-expense-list');
-      expList.innerHTML = m.expenses.map((e) => `
-        <div class="py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm">
-          <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 flex-1 min-w-0">
-            <span class="text-muted shrink-0 w-24">${escapeHtml(e.date || '')}</span>
-            <span class="font-semibold text-ink truncate">${escapeHtml(e.desc || e.category)}</span>
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-canvas border border-line text-muted w-fit">${escapeHtml(e.category)}</span>
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-subtle text-ink font-medium w-fit">${escapeHtml(e.payment || 'Cash')}</span>
+      expList.innerHTML = m.expenses.map((e) => {
+        const catObj = EXCEL_CATEGORIES.find((c) => c.key === e.category);
+        const catDisplay = catObj ? catObj.label : (e.category || 'Other');
+        return `
+          <div class="py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 flex-1 min-w-0">
+              <span class="text-muted shrink-0 w-24">${escapeHtml(e.date || '')}</span>
+              <span class="font-semibold text-ink truncate">${escapeHtml(e.desc || catDisplay)}</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-canvas border border-line text-muted w-fit">${escapeHtml(catDisplay)}</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-subtle text-ink font-medium w-fit">${escapeHtml(e.payment || 'Cash')}</span>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="font-bold text-ink">${fmtMoney(e.amount)}</span>
+              <button data-del-exp="${e.id}" class="text-muted hover:text-ink text-sm leading-none" title="Delete expense">×</button>
+            </div>
           </div>
-          <div class="flex items-center gap-3 shrink-0">
-            <span class="font-bold text-ink">${fmtMoney(e.amount)}</span>
-            <button data-del-exp="${e.id}" class="text-muted hover:text-ink text-sm leading-none" title="Delete expense">×</button>
-          </div>
-        </div>
-      `).join('') || `<p class="text-xs text-muted py-4 text-center">No expenses logged this month yet.</p>`;
+        `;
+      }).join('') || `<p class="text-xs text-muted py-4 text-center">No expenses logged this month yet.</p>`;
 
       expList.querySelectorAll('[data-del-exp]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -1577,9 +1580,12 @@
       ['debt-chase', 'chase'],
       ['debt-discover', 'discover']
     ].forEach(([id, key]) => {
-      document.getElementById(id).addEventListener('change', (e) => {
+      const el = document.getElementById(id);
+      el.addEventListener('change', (e) => {
+        const num = parseMoneyInput(e.target.value);
         const m = getMoneyData();
-        m.debtCarryover[key] = Number(e.target.value || 0);
+        m.debtCarryover[key] = num;
+        e.target.value = fmtMoney(num);
         saveState();
       });
     });
