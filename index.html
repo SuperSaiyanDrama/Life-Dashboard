@@ -127,7 +127,7 @@
   </div>
 
   <!-- MAIN APP -->
-  <div id="app-screen" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+  <div id="app-screen" class="hidden max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-6">
     <!-- Top Bar -->
     <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-line">
       <div class="flex items-center justify-between">
@@ -201,7 +201,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
           <button id="prev-month-btn" class="w-8 h-8 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-sm font-semibold transition" title="Previous month">&lt;</button>
-          <h2 id="calendar-month-label" class="text-xl sm:text-2xl font-bold tracking-tight min-w-[165px] text-center">December 2026</h2>
+          <h2 id="calendar-month-label" class="text-lg sm:text-2xl font-bold tracking-tight min-w-[145px] sm:min-w-[165px] text-center">December 2026</h2>
           <button id="next-month-btn" class="w-8 h-8 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-sm font-semibold transition" title="Next month">&gt;</button>
           <button id="this-month-btn" class="px-3 py-1 rounded-full border border-line bg-surface hover:bg-subtle text-xs font-semibold transition">This month</button>
         </div>
@@ -213,53 +213,53 @@
         </div>
       </div>
 
-      <div class="panel p-3 sm:p-5 overflow-x-auto">
-        <div class="min-w-[700px]">
-          <div class="grid grid-cols-7 gap-2 mb-2 px-1">
-            <div class="text-xs font-semibold text-muted text-center">Mon</div>
-            <div class="text-xs font-semibold text-muted text-center">Tue</div>
-            <div class="text-xs font-semibold text-muted text-center">Wed</div>
-            <div class="text-xs font-semibold text-muted text-center">Thu</div>
-            <div class="text-xs font-semibold text-muted text-center">Fri</div>
-            <div class="text-xs font-semibold text-muted text-center">Sat</div>
-            <div class="text-xs font-semibold text-muted text-center">Sun</div>
+      <div class="panel p-2 sm:p-5">
+        <div class="w-full sm:min-w-[700px]">
+          <div class="grid grid-cols-7 gap-1 sm:gap-2 mb-1.5 sm:mb-2 px-0.5 sm:px-1">
+            <div class="text-[11px] sm:text-xs font-semibold text-muted text-center"><span class="sm:hidden">M</span><span class="hidden sm:inline">Mon</span></div>
+            <div class="text-[11px] sm:text-xs font-semibold text-muted text-center"><span class="sm:hidden">T</span><span class="hidden sm:inline">Tue</span></div>
+            <div class="text-[11px] sm:text-xs font-semibold text-muted text-center"><span class="sm:hidden">W</span><span class="hidden sm:inline">Wed</span></div>
+            <div class="text-[11px] sm:text-xs font-semibold text-muted text-center"><span class="sm:hidden">T</span><span class="hidden sm:inline">Thu</span></div>
+            <div class="text-[11px] sm:text-xs font-semibold text-muted text-center"><span class="sm:hidden">F</span><span class="hidden sm:inline">Fri</span></div>
+            <div class="text-[11px] sm:text-xs font-semibold text-muted text-center"><span class="sm:hidden">S</span><span class="hidden sm:inline">Sat</span></div>
+            <div class="text-[11px] sm:text-xs font-semibold text-muted text-center"><span class="sm:hidden">S</span><span class="hidden sm:inline">Sun</span></div>
           </div>
-          <div id="calendar-grid" class="grid grid-cols-7 gap-2"></div>
+          <div id="calendar-grid" class="grid grid-cols-7 gap-1 sm:gap-2"></div>
         </div>
       </div>
     </section>
 
     <!-- DAY TIMELINE POPUP MODAL (Single Unified Column with Overlapping Events) -->
-    <div id="day-timeline-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div id="day-timeline-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-6">
       <div class="panel w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
         <!-- Modal Header -->
-        <div class="flex items-center justify-between gap-3 px-4 sm:px-5 py-4 border-b border-line shrink-0">
-          <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
-            <button type="button" id="timeline-prev-day" class="w-8 h-8 shrink-0 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-xs font-semibold" title="Previous day">&lt;</button>
-            <button type="button" id="timeline-next-day" class="w-8 h-8 shrink-0 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-xs font-semibold" title="Next day">&gt;</button>
+        <div class="flex items-center justify-between gap-2 sm:gap-3 px-3.5 sm:px-5 py-3.5 sm:py-4 border-b border-line shrink-0">
+          <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+            <button type="button" id="timeline-prev-day" class="w-7 h-7 sm:w-8 sm:h-8 shrink-0 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-xs font-semibold" title="Previous day">&lt;</button>
+            <button type="button" id="timeline-next-day" class="w-7 h-7 sm:w-8 sm:h-8 shrink-0 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-xs font-semibold" title="Next day">&gt;</button>
             <div class="min-w-0">
               <h3 id="timeline-date-heading" class="text-sm sm:text-lg font-bold tracking-tight truncate">Monday, December 7, 2026</h3>
-              <p class="text-[11px] text-muted flex items-center gap-2.5">
+              <p class="text-[10px] sm:text-[11px] text-muted flex items-center gap-2.5">
                 <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-accent"></span>Mine</span>
                 <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-purple-500"></span>Brianna</span>
               </p>
             </div>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button type="button" id="timeline-add-event-btn" class="px-3 py-1.5 rounded-full bg-ink text-white text-xs font-semibold hover:opacity-90">+ Add</button>
-            <button type="button" id="close-day-timeline-modal" class="w-8 h-8 rounded-full border border-line bg-surface hover:bg-subtle text-muted hover:text-ink text-base leading-none flex items-center justify-center">×</button>
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button type="button" id="timeline-add-event-btn" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-ink text-white text-xs font-semibold hover:opacity-90">+ Add</button>
+            <button type="button" id="close-day-timeline-modal" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-line bg-surface hover:bg-subtle text-muted hover:text-ink text-base leading-none flex items-center justify-center">×</button>
           </div>
         </div>
 
         <!-- All-Day Row -->
-        <div id="timeline-allday-row" class="grid grid-cols-[58px_1fr] border-b border-line bg-canvas/70 text-[11px] shrink-0">
-          <div class="p-2 text-center text-muted font-medium border-r border-line flex items-center justify-center">All day</div>
-          <div id="timeline-allday-all" class="p-2 space-y-1 min-h-[38px]"></div>
+        <div id="timeline-allday-row" class="grid grid-cols-[50px_1fr] sm:grid-cols-[58px_1fr] border-b border-line bg-canvas/70 text-[11px] shrink-0">
+          <div class="p-1.5 sm:p-2 text-center text-muted font-medium border-r border-line flex items-center justify-center">All day</div>
+          <div id="timeline-allday-all" class="p-1.5 sm:p-2 space-y-1 min-h-[38px]"></div>
         </div>
 
         <!-- Scrollable Single-Column Hourly Timeline Body (5 AM to 10 PM = 18 hours * 48px = 864px) -->
         <div id="timeline-scroll-area" class="overflow-y-auto flex-1 bg-canvas/40">
-          <div id="timeline-hours-container" class="relative grid grid-cols-[58px_1fr]" style="height: 864px;"></div>
+          <div id="timeline-hours-container" class="relative grid grid-cols-[50px_1fr] sm:grid-cols-[58px_1fr]" style="height: 864px;"></div>
         </div>
       </div>
     </div>
@@ -886,12 +886,14 @@
       const container = document.getElementById('timeline-hours-container');
       container.style.height = `${totalHours * HOUR_ROW_HEIGHT}px`;
 
+      const labelColWidth = window.innerWidth < 640 ? 50 : 58;
+
       let html = '';
       for (let h = TIMELINE_START_HOUR; h < TIMELINE_END_HOUR; h++) {
         const topPx = (h - TIMELINE_START_HOUR) * HOUR_ROW_HEIGHT;
         html += `
-          <div style="position:absolute; top:${topPx}px; left:0; right:0; height:${HOUR_ROW_HEIGHT}px;" class="grid grid-cols-[58px_1fr] border-b border-line/60 pointer-events-none">
-            <div class="px-2 pt-1 text-[11px] font-medium text-muted text-right pr-2.5 border-r border-line">${formatHourLabel(h)}</div>
+          <div style="position:absolute; top:${topPx}px; left:0; right:0; height:${HOUR_ROW_HEIGHT}px;" class="grid grid-cols-[50px_1fr] sm:grid-cols-[58px_1fr] border-b border-line/60 pointer-events-none">
+            <div class="px-1.5 sm:px-2 pt-1 text-[10px] sm:text-[11px] font-medium text-muted text-right pr-2 sm:pr-2.5 border-r border-line">${formatHourLabel(h)}</div>
             <div></div>
           </div>
         `;
@@ -935,8 +937,8 @@
 
         html += `
           <div
-            style="position:absolute; top:${topPx + 1}px; height:${heightPx}px; left:calc(58px + 6px + ${leftInset}px); right:8px; z-index:${10 + idx};"
-            class="rounded-lg border ${blockClasses} px-2.5 py-1.5 text-[11px] leading-snug shadow-lg overflow-hidden flex flex-col justify-between"
+            style="position:absolute; top:${topPx + 1}px; height:${heightPx}px; left:calc(${labelColWidth}px + 6px + ${leftInset}px); right:8px; z-index:${10 + idx};"
+            class="rounded-lg border ${blockClasses} px-2 sm:px-2.5 py-1.5 text-[11px] leading-snug shadow-lg overflow-hidden flex flex-col justify-between"
           >
             <div class="min-w-0">
               <div class="flex items-start justify-between gap-1">
@@ -1496,24 +1498,24 @@
         const isToday = isoDate === todayIso;
 
         return `
-          <div role="button" tabindex="0" data-open-day="${isoDate}" class="group cursor-pointer rounded-xl border border-line ${inMonth ? 'bg-canvas hover:border-accent/60' : 'bg-subtle/50 opacity-50'} p-2.5 min-h-[115px] flex flex-col gap-1.5 transition">
+          <div role="button" tabindex="0" data-open-day="${isoDate}" class="group cursor-pointer rounded-lg sm:rounded-xl border border-line ${inMonth ? 'bg-canvas hover:border-accent/60' : 'bg-subtle/50 opacity-50'} p-1 sm:p-2.5 min-h-[68px] sm:min-h-[115px] flex flex-col gap-1 sm:gap-1.5 transition overflow-hidden">
             <div class="flex items-center justify-between">
-              <span class="inline-flex items-center justify-center text-xs font-semibold ${isToday ? 'w-6 h-6 rounded-full bg-accent text-white' : 'text-ink'}">${date.getDate()}</span>
-              <button type="button" data-add-cal="${isoDate}" class="opacity-0 group-hover:opacity-100 focus:opacity-100 text-xs font-semibold w-5 h-5 rounded-full hover:bg-surface border border-transparent hover:border-line flex items-center justify-center transition" title="Add event">+</button>
+              <span class="inline-flex items-center justify-center text-[11px] sm:text-xs font-semibold ${isToday ? 'w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-accent text-white' : 'text-ink'}">${date.getDate()}</span>
+              <button type="button" data-add-cal="${isoDate}" class="hidden sm:flex opacity-0 group-hover:opacity-100 focus:opacity-100 text-xs font-semibold w-5 h-5 rounded-full hover:bg-surface border border-transparent hover:border-line items-center justify-center transition" title="Add event">+</button>
             </div>
-            <div class="space-y-1 overflow-y-auto pointer-events-none">
+            <div class="space-y-0.5 sm:space-y-1 overflow-hidden pointer-events-none">
               ${dayEvents.map((ev) => {
                 const isFiancee = ev._source === 'fiancee';
                 const timePrefix = ev.start?.dateTime
-                  ? new Date(ev.start.dateTime).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ' '
+                  ? new Date(ev.start.dateTime).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).replace(':00', '') + ' '
                   : '';
                 const pillStyle = isFiancee
                   ? 'bg-rose-500/20 border-rose-400/40 text-rose-100'
                   : 'bg-surface border-line text-ink';
                 return `
-                  <div class="flex items-start justify-between gap-1 rounded-md border ${pillStyle} px-1.5 py-1 text-[11px] leading-tight">
-                    <span class="truncate" title="${escapeHtml((isFiancee ? 'Brianna: ' : '') + timePrefix + (ev.summary || ''))}">${timePrefix ? `<span class="opacity-70">${escapeHtml(timePrefix)}</span>` : ''}${escapeHtml(ev.summary || '(No title)')}</span>
-                    ${isFiancee ? '' : `<button type="button" data-del-ev="${escapeHtml(ev.id)}" class="pointer-events-auto text-muted hover:text-ink shrink-0" title="Delete from Google Calendar">×</button>`}
+                  <div class="flex items-start justify-between gap-0.5 sm:gap-1 rounded border ${pillStyle} px-1 sm:px-1.5 py-0.5 sm:py-1 text-[9px] sm:text-[11px] leading-tight">
+                    <span class="truncate" title="${escapeHtml((isFiancee ? 'Brianna: ' : '') + timePrefix + (ev.summary || ''))}">${timePrefix ? `<span class="hidden sm:inline opacity-70">${escapeHtml(timePrefix)}</span>` : ''}${escapeHtml(ev.summary || '(No title)')}</span>
+                    ${isFiancee ? '' : `<button type="button" data-del-ev="${escapeHtml(ev.id)}" class="hidden sm:inline pointer-events-auto text-muted hover:text-ink shrink-0" title="Delete from Google Calendar">×</button>`}
                   </div>
                 `;
               }).join('')}
