@@ -130,16 +130,20 @@
           <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Life Dashboard</h1>
           <p id="sync-status" class="text-xs text-muted mt-0.5">Connected to Firestore</p>
         </div>
-        <button id="logout-btn" class="sm:hidden text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-surface hover:bg-subtle">Sign Out</button>
+        <div class="flex items-center gap-2 sm:hidden">
+          <button id="connect-gcal-btn-mobile" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-surface hover:bg-subtle">Reconnect</button>
+          <button id="logout-btn" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-surface hover:bg-subtle">Sign Out</button>
+        </div>
       </div>
 
-      <div class="flex items-center justify-between sm:justify-end gap-3">
+      <div class="flex items-center justify-between sm:justify-end gap-2.5 flex-wrap">
         <nav class="flex items-center gap-1.5 bg-subtle p-1 rounded-full overflow-x-auto border border-line">
           <button class="pill-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="today">Today</button>
           <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="calendar">Calendar</button>
           <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="money">Money</button>
           <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="training">Training</button>
         </nav>
+        <button id="connect-gcal-btn" class="hidden sm:inline-block text-xs font-semibold px-3.5 py-2 rounded-full border border-line bg-surface hover:bg-subtle transition">Reconnect</button>
         <button id="logout-btn-desktop" class="hidden sm:inline-block text-xs font-semibold px-3.5 py-2 rounded-full border border-line bg-surface hover:bg-subtle transition">Sign Out</button>
       </div>
     </header>
@@ -200,7 +204,6 @@
         <div class="flex items-center gap-2 flex-wrap">
           <span id="cal-sync-status" class="text-xs text-muted mr-1">Not connected</span>
           <button id="refresh-gcal-btn" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-surface hover:bg-subtle transition">Refresh</button>
-          <button id="connect-gcal-btn" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-surface hover:bg-subtle transition">Connect Calendar</button>
           <button id="quick-add-event-btn" class="w-8 h-8 rounded-full bg-ink text-white hover:opacity-90 flex items-center justify-center text-base font-semibold transition" title="Add event">+</button>
         </div>
       </div>
@@ -836,14 +839,17 @@
       }
     });
 
-    document.getElementById('connect-gcal-btn').addEventListener('click', async () => {
+    async function handleReconnectClick() {
       calSyncStatus.textContent = 'Connecting...';
       try {
         await connectGoogleWithCalendar();
       } catch (err) {
         calSyncStatus.textContent = `Could not connect: ${err.message}`;
       }
-    });
+    }
+
+    document.getElementById('connect-gcal-btn').addEventListener('click', handleReconnectClick);
+    document.getElementById('connect-gcal-btn-mobile').addEventListener('click', handleReconnectClick);
 
     document.getElementById('refresh-gcal-btn').addEventListener('click', () => {
       fetchGoogleCalendarMonth();
@@ -1025,13 +1031,11 @@
         });
 
         calSyncStatus.textContent = `Synced (${myEvents.length} mine • ${fianceeEvents.length} Brianna)`;
-        document.getElementById('connect-gcal-btn').textContent = 'Reconnect Calendar';
         renderCalendar();
       } catch (err) {
         if (err.code === 401) {
           clearGCalToken();
           calSyncStatus.textContent = 'Session expired';
-          document.getElementById('connect-gcal-btn').textContent = 'Connect Calendar';
           renderCalendar();
           return;
         }
@@ -1042,7 +1046,7 @@
 
     async function createGoogleCalendarEvent(isoDate, title, timeStr = '', durationMins = 60) {
       if (!googleAccessToken) {
-        alert('Please click "Connect Calendar" first.');
+        alert('Please click "Reconnect" first.');
         return false;
       }
 
@@ -1501,8 +1505,15 @@
       document.getElementById('accounts-total-cash').textContent = fmtMoney(totalCash);
       document.getElementById('acc-networth-display').textContent = fmtMoney(netWorth);
 
+      const sortedExpenses = [...m.expenses].sort((a, b) => {
+        const da = a.date || '0000-00-00';
+        const db = b.date || '0000-00-00';
+        if (da !== db) return db.localeCompare(da);
+        return String(b.id || '').localeCompare(String(a.id || ''));
+      });
+
       const expList = document.getElementById('money-expense-list');
-      expList.innerHTML = m.expenses.map((e) => {
+      expList.innerHTML = sortedExpenses.map((e) => {
         const catObj = EXCEL_CATEGORIES.find((c) => c.key === e.category);
         const catDisplay = catObj ? catObj.label : (e.category || 'Other');
         return `
@@ -1530,9 +1541,10 @@
 
       document.getElementById('transfers-table-total').textContent = fmtMoney(transfersAllTotal);
       const sortedTransfers = [...m.transfers].sort((a, b) => {
-        const da = a.date || '9999-12-31';
-        const db = b.date || '9999-12-31';
-        return da.localeCompare(db);
+        const da = a.date || '0000-00-00';
+        const db = b.date || '0000-00-00';
+        if (da !== db) return db.localeCompare(da);
+        return String(b.id || '').localeCompare(String(a.id || ''));
       });
 
       const trList = document.getElementById('money-transfers-list');
