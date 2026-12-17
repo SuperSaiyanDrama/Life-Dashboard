@@ -119,8 +119,8 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="panel p-5">
           <span class="text-xs font-semibold uppercase tracking-wider text-muted">Left This Month</span>
-          <p id="today-budget-left" class="text-3xl font-bold tracking-tight mt-2">$0</p>
-          <p id="today-budget-meta" class="text-xs text-muted mt-1">Income $0 − Spent $0</p>
+          <p id="today-budget-left" class="text-3xl font-bold tracking-tight mt-2">$0.00</p>
+          <p id="today-budget-meta" class="text-xs text-muted mt-1">Income $0.00 − Spent $0.00</p>
         </div>
         <div class="panel p-5 md:col-span-2">
           <div class="flex items-center justify-between gap-2">
@@ -231,7 +231,7 @@
       </div>
     </div>
 
-    <!-- MONEY VIEW (Custom Layout: Month Switcher, Left This Month, Income/Bills/Spending Cards, Stacked Category Bar, Spending Form, Bills, Income, Account Balances) -->
+    <!-- MONEY VIEW -->
     <section id="tab-money" class="tab-panel hidden space-y-5">
       <!-- Month Switcher Header -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -242,7 +242,7 @@
           <button id="money-this-month" class="px-3 py-1 rounded-full border border-line bg-surface hover:bg-subtle text-xs font-semibold transition">This month</button>
         </div>
         <div class="flex items-center gap-2 text-xs text-muted">
-          <span id="money-card-summary" class="px-3 py-1.5 rounded-full bg-surface border border-line font-medium text-ink">Chase: $0 • Discover: $0 • Cash: $0</span>
+          <span id="money-card-summary" class="px-3 py-1.5 rounded-full bg-surface border border-line font-medium text-ink">Chase: $0.00 • Discover: $0.00 • Cash: $0.00</span>
         </div>
       </div>
 
@@ -251,8 +251,8 @@
         <!-- Left This Month Hero Card -->
         <div class="panel p-5 sm:p-6 lg:col-span-4 flex flex-col justify-center">
           <span class="text-xs font-semibold text-muted">Left this month</span>
-          <p id="money-left" class="text-4xl sm:text-5xl font-bold tracking-tight mt-2">$0</p>
-          <p id="money-left-meta" class="text-xs text-muted mt-2">Income $0 − spent $0</p>
+          <p id="money-left" class="text-3xl sm:text-4xl font-bold tracking-tight mt-2">$0.00</p>
+          <p id="money-left-meta" class="text-xs text-muted mt-2">Income $0.00 − spent $0.00</p>
         </div>
 
         <!-- 3 Summary Cards + Colored Stacked Category Bar -->
@@ -260,15 +260,15 @@
           <div class="grid grid-cols-3 gap-3">
             <div class="rounded-xl bg-canvas border border-line p-3.5">
               <span class="text-xs text-muted">Income</span>
-              <p id="money-summary-income" class="text-xl sm:text-2xl font-bold tracking-tight mt-1">$0</p>
+              <p id="money-summary-income" class="text-lg sm:text-2xl font-bold tracking-tight mt-1">$0.00</p>
             </div>
             <div class="rounded-xl bg-canvas border border-line p-3.5">
               <span class="text-xs text-muted">Bills</span>
-              <p id="money-summary-bills" class="text-xl sm:text-2xl font-bold tracking-tight mt-1">$0</p>
+              <p id="money-summary-bills" class="text-lg sm:text-2xl font-bold tracking-tight mt-1">$0.00</p>
             </div>
             <div class="rounded-xl bg-canvas border border-line p-3.5">
               <span class="text-xs text-muted">Spending</span>
-              <p id="money-summary-spending" class="text-xl sm:text-2xl font-bold tracking-tight mt-1">$0</p>
+              <p id="money-summary-spending" class="text-lg sm:text-2xl font-bold tracking-tight mt-1">$0.00</p>
             </div>
           </div>
 
@@ -279,13 +279,13 @@
         </div>
       </div>
 
-      <!-- Main Grid: Spending (Left) | Monthly Bills (Middle) | Income (Right) -->
+      <!-- Main Grid: Spending Form (Left) | Monthly Bills (Middle) | Income (Right) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         <!-- Spending Card -->
         <div class="panel p-5 sm:p-6 lg:col-span-4 space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-base font-bold">Spending</h3>
-            <span id="spending-card-total" class="text-xs font-semibold text-muted">$0</span>
+            <span id="spending-card-total" class="text-xs font-semibold text-muted">$0.00</span>
           </div>
 
           <form id="money-expense-form" class="space-y-3">
@@ -309,8 +309,6 @@
 
             <button type="submit" class="w-full rounded-xl bg-ink text-white py-2.5 text-sm font-semibold hover:opacity-90 transition">Add expense</button>
           </form>
-
-          <div id="money-expense-list" class="divide-y divide-line max-h-72 overflow-y-auto pt-1"></div>
         </div>
 
         <!-- Monthly Bills Card -->
@@ -318,7 +316,7 @@
           <div class="flex items-center justify-between gap-2">
             <div>
               <h3 class="text-base font-bold">Monthly bills</h3>
-              <p id="bills-paid-meta" class="text-[11px] text-muted">$0 paid • $0 unpaid</p>
+              <p id="bills-paid-meta" class="text-[11px] text-muted">$0.00 paid • $0.00 unpaid</p>
             </div>
             <button id="toggle-add-bill" class="w-7 h-7 rounded-full bg-ink text-white flex items-center justify-center text-sm font-semibold hover:opacity-90" title="Add bill">+</button>
           </div>
@@ -365,19 +363,54 @@
         </div>
       </div>
 
+      <!-- Full-Width Expenses List Under All Cards -->
+      <div class="panel p-5 sm:p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-bold">Expenses This Month</h3>
+            <p class="text-xs text-muted">All logged purchases for the selected month</p>
+          </div>
+          <span id="expenses-table-total" class="text-sm font-bold">$0.00</span>
+        </div>
+        <div id="money-expense-list" class="divide-y divide-line max-h-96 overflow-y-auto"></div>
+      </div>
+
+      <!-- Debt Left Over From Previous Month Card -->
+      <div class="panel p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold">Debt Left Over (Previous Month)</h3>
+            <p class="text-xs text-muted">Carried balance on Chase and Discover from last month</p>
+          </div>
+          <div class="text-sm font-bold">
+            Total Carryover: <span id="debt-carryover-total">$0.00</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <label class="space-y-1">
+            <span class="text-[11px] font-semibold text-muted">Chase Card Carryover</span>
+            <input id="debt-chase" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+          </label>
+          <label class="space-y-1">
+            <span class="text-[11px] font-semibold text-muted">Discover Card Carryover</span>
+            <input id="debt-discover" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+          </label>
+        </div>
+      </div>
+
       <!-- Account Balances Card (Manual Start-of-Month Entry) -->
       <div class="panel p-5 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 class="text-base font-bold">Account Balances</h3>
-            <p class="text-xs text-muted">Enter your starting balances for the month. Changes save automatically to Firestore.</p>
+            <p class="text-xs text-muted">Total Cash includes CCU Checking, CCU Funds, Mortgage Pot, CCU Savings, Chase Checking, Papi Dinero, and Fidelity. Net Worth adds 401(K) and excludes Penelope Dinero &amp; Cecilia Dinero.</p>
           </div>
-          <div class="text-sm font-bold">
+          <div class="text-sm font-bold shrink-0">
             Total Cash: <span id="accounts-total-cash">$0.00</span>
           </div>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 text-sm">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-sm">
           <label class="space-y-1">
             <span class="text-[11px] font-semibold text-muted">CCU Checking</span>
             <input id="acc-ccu-checking" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
@@ -399,13 +432,29 @@
             <input id="acc-chase-checking" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
           </label>
           <label class="space-y-1">
+            <span class="text-[11px] font-semibold text-muted">Papi Dinero</span>
+            <input id="acc-papi-dinero" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+          </label>
+          <label class="space-y-1">
+            <span class="text-[11px] font-semibold text-muted">Penelope Dinero</span>
+            <input id="acc-penelope-dinero" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+          </label>
+          <label class="space-y-1">
+            <span class="text-[11px] font-semibold text-muted">Cecilia Dinero</span>
+            <input id="acc-cecilia-dinero" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+          </label>
+          <label class="space-y-1">
+            <span class="text-[11px] font-semibold text-muted">Fidelity</span>
+            <input id="acc-fidelity" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+          </label>
+          <label class="space-y-1">
             <span class="text-[11px] font-semibold text-muted">401(K)</span>
             <input id="acc-401k" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
           </label>
-          <label class="space-y-1">
-            <span class="text-[11px] font-semibold text-muted">Net Worth</span>
-            <input id="acc-networth" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
-          </label>
+          <div class="space-y-1 sm:col-span-2 lg:col-span-2">
+            <span class="text-[11px] font-semibold text-muted">Net Worth (Auto-calculated)</span>
+            <div id="acc-networth-display" class="w-full rounded-xl border border-ink/20 bg-subtle px-3 py-2 font-bold text-ink">$0.00</div>
+          </div>
         </div>
       </div>
     </section>
@@ -488,14 +537,18 @@
         income: [],
         bills: [],
         expenses: [],
+        debtCarryover: { chase: 0, discover: 0 },
         accounts: {
           ccuChecking: 0,
           ccuFunds: 0,
           ccuMortgagePot: 0,
           ccuSavings: 0,
           chaseChecking: 0,
-          retirement401k: 0,
-          netWorth: 0
+          papiDinero: 0,
+          penelopeDinero: 0,
+          ceciliaDinero: 0,
+          fidelity: 0,
+          retirement401k: 0
         }
       };
     }
@@ -550,25 +603,51 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
     }
 
-    function getMoneyData(key = getMonthKey(moneyViewDate)) {
+    // Automatically copies recurring bills from the most recent prior month when opening a new month
+    function cloneRecurringBillsFromPriorMonth(targetKey) {
+      const priorKeys = Object.keys(state.moneyByMonth || {})
+        .filter((k) => k < targetKey && Array.isArray(state.moneyByMonth[k]?.bills) && state.moneyByMonth[k].bills.length > 0)
+        .sort();
+      if (!priorKeys.length) return [];
+      const sourceBills = state.moneyByMonth[priorKeys[priorKeys.length - 1]].bills;
+      return sourceBills.map((b, i) => ({
+        id: `${Date.now()}-${i}-${Math.random().toString(36).slice(2, 6)}`,
+        name: b.name,
+        amount: Number(b.amount || 0),
+        due: b.due || '',
+        payment: b.payment || 'Cash',
+        paid: false
+      }));
+    }
+
+    function getMoneyData(key = getMonthKey(moneyViewDate), persistIfNew = false) {
       if (!state.moneyByMonth) state.moneyByMonth = {};
+      let created = false;
       if (!state.moneyByMonth[key]) {
-        state.moneyByMonth[key] = emptyMonthData();
+        const fresh = emptyMonthData();
+        fresh.bills = cloneRecurringBillsFromPriorMonth(key);
+        state.moneyByMonth[key] = fresh;
+        created = true;
       }
       const m = state.moneyByMonth[key];
       if (!Array.isArray(m.income)) m.income = [];
       if (!Array.isArray(m.bills)) m.bills = [];
       if (!Array.isArray(m.expenses)) m.expenses = [];
-      if (!m.accounts) m.accounts = emptyMonthData().accounts;
+      if (!m.debtCarryover) m.debtCarryover = { chase: 0, discover: 0 };
+      m.accounts = { ...emptyMonthData().accounts, ...(m.accounts || {}) };
+      if (created && persistIfNew && currentUser) {
+        saveState();
+      }
       return m;
     }
 
     function fmtMoney(n) {
-      return Number(n || 0).toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
-    }
-
-    function fmtWhole(n) {
-      return Number(n || 0).toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+      return Number(n || 0).toLocaleString('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
     }
 
     function openEventModal(isoDate = toLocalIsoDate(new Date())) {
@@ -939,8 +1018,8 @@
       const totalOut = billsTotal + spendingTotal;
       const left = inc - totalOut;
 
-      document.getElementById('today-budget-left').textContent = fmtWhole(left);
-      document.getElementById('today-budget-meta').textContent = `Income ${fmtWhole(inc)} − spent ${fmtWhole(totalOut)}`;
+      document.getElementById('today-budget-left').textContent = fmtMoney(left);
+      document.getElementById('today-budget-meta').textContent = `Income ${fmtMoney(inc)} − spent ${fmtMoney(totalOut)}`;
 
       const focusInput = document.getElementById('today-focus-input');
       if (document.activeElement !== focusInput) {
@@ -1051,18 +1130,21 @@
       });
     }
 
-    // Money Month Switcher
+    // Money Month Switcher (triggers auto-carryover of recurring bills if opening a new month)
     document.getElementById('money-prev-month').addEventListener('click', () => {
       moneyViewDate = new Date(moneyViewDate.getFullYear(), moneyViewDate.getMonth() - 1, 1);
+      getMoneyData(getMonthKey(moneyViewDate), true);
       renderMoney();
     });
     document.getElementById('money-next-month').addEventListener('click', () => {
       moneyViewDate = new Date(moneyViewDate.getFullYear(), moneyViewDate.getMonth() + 1, 1);
+      getMoneyData(getMonthKey(moneyViewDate), true);
       renderMoney();
     });
     document.getElementById('money-this-month').addEventListener('click', () => {
       const now = new Date();
       moneyViewDate = new Date(now.getFullYear(), now.getMonth(), 1);
+      getMoneyData(getMonthKey(moneyViewDate), true);
       renderMoney();
     });
 
@@ -1113,22 +1195,27 @@
       const totalOut = billsTotal + spendingTotal;
       const left = incomeTotal - totalOut;
 
-      // Per-card spending totals (Expenses + paid bills by card)
+      // Exact per-method totals: BOTH expenses AND monthly bills included
       const byCard = { Chase: 0, Discover: 0, Cash: 0 };
       m.expenses.forEach((e) => {
         const key = PAYMENT_METHODS.includes(e.payment) ? e.payment : 'Cash';
         byCard[key] += Number(e.amount || 0);
       });
+      m.bills.forEach((b) => {
+        const key = PAYMENT_METHODS.includes(b.payment) ? b.payment : 'Cash';
+        byCard[key] += Number(b.amount || 0);
+      });
       document.getElementById('money-card-summary').textContent =
-        `Chase: ${fmtWhole(byCard.Chase)} • Discover: ${fmtWhole(byCard.Discover)} • Cash: ${fmtWhole(byCard.Cash)}`;
+        `Chase: ${fmtMoney(byCard.Chase)} • Discover: ${fmtMoney(byCard.Discover)} • Cash: ${fmtMoney(byCard.Cash)}`;
 
-      // Top KPIs
-      document.getElementById('money-left').textContent = fmtWhole(left);
-      document.getElementById('money-left-meta').textContent = `Income ${fmtWhole(incomeTotal)} − spent ${fmtWhole(totalOut)} (Bills + Spending)`;
-      document.getElementById('money-summary-income').textContent = fmtWhole(incomeTotal);
-      document.getElementById('money-summary-bills').textContent = fmtWhole(billsTotal);
-      document.getElementById('money-summary-spending').textContent = fmtWhole(spendingTotal);
+      // Top KPIs (exact cents)
+      document.getElementById('money-left').textContent = fmtMoney(left);
+      document.getElementById('money-left-meta').textContent = `Income ${fmtMoney(incomeTotal)} − spent ${fmtMoney(totalOut)} (Bills + Spending)`;
+      document.getElementById('money-summary-income').textContent = fmtMoney(incomeTotal);
+      document.getElementById('money-summary-bills').textContent = fmtMoney(billsTotal);
+      document.getElementById('money-summary-spending').textContent = fmtMoney(spendingTotal);
       document.getElementById('spending-card-total').textContent = fmtMoney(spendingTotal);
+      document.getElementById('expenses-table-total').textContent = fmtMoney(spendingTotal);
       document.getElementById('bills-paid-meta').textContent = `${fmtMoney(billsPaidTotal)} paid • ${fmtMoney(billsUnpaidTotal)} unpaid`;
 
       // Stacked colored percentage bar (Excel categories + Bills)
@@ -1148,27 +1235,29 @@
         }).join('');
         legendEl.innerHTML = segments.map((seg) => {
           const pct = Math.round((seg.amount / totalOut) * 100);
-          return `<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:${seg.color}"></span><strong class="text-ink">${escapeHtml(seg.label)}</strong> ${fmtWhole(seg.amount)} (${pct}%)</span>`;
+          return `<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:${seg.color}"></span><strong class="text-ink">${escapeHtml(seg.label)}</strong> ${fmtMoney(seg.amount)} (${pct}%)</span>`;
         }).join('');
       } else {
         barEl.innerHTML = '';
         legendEl.innerHTML = `<span>Add bills or expenses to see the category breakdown bar.</span>`;
       }
 
-      // Expense list
+      // Full-width Expense list under all cards
       const expList = document.getElementById('money-expense-list');
       expList.innerHTML = m.expenses.map((e) => `
-        <div class="py-2.5 flex items-center justify-between gap-2 text-xs">
-          <div>
-            <p class="font-semibold text-ink">${escapeHtml(e.desc || e.category)}</p>
-            <p class="text-muted">${escapeHtml(e.category)} • ${escapeHtml(e.payment || 'Cash')} • ${escapeHtml(e.date || '')}</p>
+        <div class="py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 flex-1 min-w-0">
+            <span class="text-muted shrink-0 w-24">${escapeHtml(e.date || '')}</span>
+            <span class="font-semibold text-ink truncate">${escapeHtml(e.desc || e.category)}</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-canvas border border-line text-muted w-fit">${escapeHtml(e.category)}</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-subtle text-ink font-medium w-fit">${escapeHtml(e.payment || 'Cash')}</span>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-3 shrink-0">
             <span class="font-bold text-ink">${fmtMoney(e.amount)}</span>
-            <button data-del-exp="${e.id}" class="text-muted hover:text-ink text-sm leading-none">×</button>
+            <button data-del-exp="${e.id}" class="text-muted hover:text-ink text-sm leading-none" title="Delete expense">×</button>
           </div>
         </div>
-      `).join('') || `<p class="text-xs text-muted py-3 text-center">No expenses this month yet</p>`;
+      `).join('') || `<p class="text-xs text-muted py-4 text-center">No expenses logged this month yet.</p>`;
 
       expList.querySelectorAll('[data-del-exp]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -1190,7 +1279,7 @@
           </label>
           <div class="flex items-center gap-2">
             <span class="font-bold">${fmtMoney(b.amount)}</span>
-            <button data-bill-del="${b.id}" class="text-muted hover:text-ink text-sm leading-none">×</button>
+            <button data-bill-del="${b.id}" class="text-muted hover:text-ink text-sm leading-none" title="Delete bill">×</button>
           </div>
         </div>
       `).join('') || `<p class="text-xs text-muted py-3 text-center">Click + to add recurring monthly bills</p>`;
@@ -1218,7 +1307,7 @@
           </div>
           <div class="flex items-center gap-2">
             <span class="font-bold text-ink">${fmtMoney(i.amount)}</span>
-            <button data-inc-del="${i.id}" class="text-muted hover:text-ink text-sm leading-none">×</button>
+            <button data-inc-del="${i.id}" class="text-muted hover:text-ink text-sm leading-none" title="Delete income">×</button>
           </div>
         </div>
       `).join('') || `<p class="text-xs text-muted py-3 text-center">Click + to add paychecks or extra income</p>`;
@@ -1230,22 +1319,42 @@
         });
       });
 
-      // Accounts inputs
-      const acc = m.accounts;
+      // Debt Left Over (Previous Month)
+      const dc = m.debtCarryover || { chase: 0, discover: 0 };
       const setVal = (id, v) => {
         const el = document.getElementById(id);
         if (el && document.activeElement !== el) el.value = v ?? 0;
       };
+      setVal('debt-chase', dc.chase);
+      setVal('debt-discover', dc.discover);
+      document.getElementById('debt-carryover-total').textContent = fmtMoney(Number(dc.chase || 0) + Number(dc.discover || 0));
+
+      // Account Balances
+      const acc = m.accounts;
       setVal('acc-ccu-checking', acc.ccuChecking);
       setVal('acc-ccu-funds', acc.ccuFunds);
       setVal('acc-ccu-mortgage', acc.ccuMortgagePot);
       setVal('acc-ccu-savings', acc.ccuSavings);
       setVal('acc-chase-checking', acc.chaseChecking);
+      setVal('acc-papi-dinero', acc.papiDinero);
+      setVal('acc-penelope-dinero', acc.penelopeDinero);
+      setVal('acc-cecilia-dinero', acc.ceciliaDinero);
+      setVal('acc-fidelity', acc.fidelity);
       setVal('acc-401k', acc.retirement401k);
-      setVal('acc-networth', acc.netWorth);
 
-      const totalCash = Number(acc.ccuChecking || 0) + Number(acc.ccuFunds || 0) + Number(acc.ccuMortgagePot || 0) + Number(acc.ccuSavings || 0) + Number(acc.chaseChecking || 0);
+      const totalCash =
+        Number(acc.ccuChecking || 0) +
+        Number(acc.ccuFunds || 0) +
+        Number(acc.ccuMortgagePot || 0) +
+        Number(acc.ccuSavings || 0) +
+        Number(acc.chaseChecking || 0) +
+        Number(acc.papiDinero || 0) +
+        Number(acc.fidelity || 0);
+
+      const netWorth = totalCash + Number(acc.retirement401k || 0);
+
       document.getElementById('accounts-total-cash').textContent = fmtMoney(totalCash);
+      document.getElementById('acc-networth-display').textContent = fmtMoney(netWorth);
     }
 
     // Money form submissions
@@ -1288,14 +1397,30 @@
       saveState();
     });
 
+    // Debt carryover inputs
+    [
+      ['debt-chase', 'chase'],
+      ['debt-discover', 'discover']
+    ].forEach(([id, key]) => {
+      document.getElementById(id).addEventListener('change', (e) => {
+        const m = getMoneyData();
+        m.debtCarryover[key] = Number(e.target.value || 0);
+        saveState();
+      });
+    });
+
+    // Account balance inputs
     [
       ['acc-ccu-checking', 'ccuChecking'],
       ['acc-ccu-funds', 'ccuFunds'],
       ['acc-ccu-mortgage', 'ccuMortgagePot'],
       ['acc-ccu-savings', 'ccuSavings'],
       ['acc-chase-checking', 'chaseChecking'],
-      ['acc-401k', 'retirement401k'],
-      ['acc-networth', 'netWorth']
+      ['acc-papi-dinero', 'papiDinero'],
+      ['acc-penelope-dinero', 'penelopeDinero'],
+      ['acc-cecilia-dinero', 'ceciliaDinero'],
+      ['acc-fidelity', 'fidelity'],
+      ['acc-401k', 'retirement401k']
     ].forEach(([id, key]) => {
       document.getElementById(id).addEventListener('change', (e) => {
         const m = getMoneyData();
