@@ -513,28 +513,29 @@
         </div>
       </div>
 
-      <!-- Expenses This Month Card -->
-      <div class="panel p-5 sm:p-6 space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <h3 class="text-base font-bold">Expenses This Month</h3>
-            <p class="text-xs text-muted">All logged purchases for the selected month</p>
+      <!-- Side-by-Side Row: Savings & Card Payments + Expenses This Month -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div class="panel p-5 sm:p-6 lg:col-span-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold">Savings &amp; Card Payments</h3>
+              <p class="text-xs text-muted">Money sent to savings and payments toward Chase &amp; Discover</p>
+            </div>
+            <span id="transfers-table-total" class="text-sm font-bold">$0.00</span>
           </div>
-          <span id="expenses-table-total" class="text-sm font-bold">$0.00</span>
+          <div id="money-transfers-list" class="divide-y divide-line max-h-96 overflow-y-auto"></div>
         </div>
-        <div id="money-expense-list" class="divide-y divide-line max-h-96 overflow-y-auto"></div>
-      </div>
 
-      <!-- Lowest Card: Savings & Credit Card Payments List -->
-      <div class="panel p-5 sm:p-6 space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <h3 class="text-base font-bold">Savings &amp; Card Payments</h3>
-            <p class="text-xs text-muted">Money sent to savings and payments toward Chase &amp; Discover</p>
+        <div class="panel p-5 sm:p-6 lg:col-span-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold">Expenses This Month</h3>
+              <p class="text-xs text-muted">All logged purchases for the selected month</p>
+            </div>
+            <span id="expenses-table-total" class="text-sm font-bold">$0.00</span>
           </div>
-          <span id="transfers-table-total" class="text-sm font-bold">$0.00</span>
+          <div id="money-expense-list" class="divide-y divide-line max-h-96 overflow-y-auto"></div>
         </div>
-        <div id="money-transfers-list" class="divide-y divide-line max-h-96 overflow-y-auto"></div>
       </div>
     </section>
 
