@@ -599,7 +599,7 @@
       { key: 'Grocery', label: 'Grocery', color: '#22C55E' },
       { key: 'Transportation', label: 'Transportation', color: '#3B82F6' },
       { key: 'Resturant', label: 'Restaurant', color: '#F97316' },
-      { key: 'Entertainment', label: '#EAB308'.startsWith('#') ? 'Entertainment' : 'Entertainment', color: '#EAB308' },
+      { key: 'Entertainment', label: 'Entertainment', color: '#EAB308' },
       { key: 'Shopping', label: 'Shopping', color: '#EC4899' },
       { key: 'Health', label: 'Health', color: '#14B8A6' },
       { key: 'Other', label: 'Other', color: '#9CA3AF' }
@@ -1105,7 +1105,9 @@
       const billsTotal = m.bills.reduce((s, b) => s + Number(b.amount || 0), 0);
       const spendingTotal = m.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
       const savingsTotal = m.transfers.filter((t) => t.type === 'Savings').reduce((s, t) => s + Number(t.amount || 0), 0);
-      const totalOut = billsTotal + spendingTotal + savingsTotal;
+      const dc = m.debtCarryover || { chase: 0, discover: 0 };
+      const debtCarryoverTotal = Number(dc.chase || 0) + Number(dc.discover || 0);
+      const totalOut = billsTotal + spendingTotal + savingsTotal + debtCarryoverTotal;
       const left = inc - totalOut;
 
       document.getElementById('today-budget-left').textContent = fmtMoney(left);
@@ -1291,6 +1293,9 @@
       document.getElementById('money-month-label').textContent = moneyViewDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
       const m = getMoneyData();
 
+      const dc = m.debtCarryover || { chase: 0, discover: 0 };
+      const debtCarryoverTotal = Number(dc.chase || 0) + Number(dc.discover || 0);
+
       const incomeTotal = m.income.reduce((s, i) => s + Number(i.amount || 0), 0);
       const billsTotal = m.bills.reduce((s, b) => s + Number(b.amount || 0), 0);
       const billsPaidTotal = m.bills.filter((b) => b.paid).reduce((s, b) => s + Number(b.amount || 0), 0);
@@ -1301,7 +1306,7 @@
       const discoverPaidTotal = m.transfers.filter((t) => t.type === 'Discover Payment').reduce((s, t) => s + Number(t.amount || 0), 0);
       const transfersAllTotal = m.transfers.reduce((s, t) => s + Number(t.amount || 0), 0);
 
-      const totalOut = billsTotal + spendingTotal + savingsTotal;
+      const totalOut = billsTotal + spendingTotal + savingsTotal + debtCarryoverTotal;
       const left = incomeTotal - totalOut;
 
       const byCard = { Chase: 0, Discover: 0, Cash: 0 };
@@ -1317,7 +1322,7 @@
         `Chase: ${fmtMoney(byCard.Chase)} • Discover: ${fmtMoney(byCard.Discover)} • Cash: ${fmtMoney(byCard.Cash)}`;
 
       document.getElementById('money-left').textContent = fmtMoney(left);
-      document.getElementById('money-left-meta').textContent = `Income ${fmtMoney(incomeTotal)} − spent ${fmtMoney(totalOut)} (Bills + Spending + Savings)`;
+      document.getElementById('money-left-meta').textContent = `Income ${fmtMoney(incomeTotal)} − spent ${fmtMoney(totalOut)} (Bills + Spending + Savings + Debt Carryover)`;
       document.getElementById('money-summary-income').textContent = fmtMoney(incomeTotal);
       document.getElementById('money-summary-bills').textContent = fmtMoney(billsTotal);
       document.getElementById('money-summary-spending').textContent = fmtMoney(spendingTotal);
@@ -1349,7 +1354,6 @@
         legendEl.innerHTML = `<span>Add bills or expenses to see the category breakdown bar.</span>`;
       }
 
-      const dc = m.debtCarryover || { chase: 0, discover: 0 };
       const setMoneyVal = (id, v) => {
         const el = document.getElementById(id);
         if (el && document.activeElement !== el) el.value = fmtMoney(v ?? 0);
@@ -1357,7 +1361,6 @@
 
       setMoneyVal('debt-chase', dc.chase);
       setMoneyVal('debt-discover', dc.discover);
-      const debtCarryoverTotal = Number(dc.chase || 0) + Number(dc.discover || 0);
       document.getElementById('debt-carryover-total').textContent = fmtMoney(debtCarryoverTotal);
 
       const chaseCurrentDebt = (Number(dc.chase || 0) + byCard.Chase) - chasePaidTotal;
