@@ -3,18 +3,260 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Life Dash — Sign In Test</title>
+  <title>Life Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+          colors: {
+            canvas: '#F6F4EF',
+            surface: '#FFFFFF',
+            subtle: '#EFECE6',
+            line: '#E5E1D8',
+            ink: '#171715',
+            muted: '#6B6860'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F6F4EF;
+      color: #171715;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .pill-btn.active {
+      background-color: #171715;
+      color: #FFFFFF;
+    }
+    .pill-btn:hover:not(.active) {
+      background-color: #E7E3DA;
+    }
+    .panel {
+      background-color: #FFFFFF;
+      border: 1px solid #E5E1D8;
+      border-radius: 16px;
+    }
+  </style>
 </head>
-<body style="font-family: sans-serif; padding: 2rem;">
-  <h1>Life Dash</h1>
-  <p id="status">Not signed in</p>
-  <button id="google-btn" style="padding: 10px 16px; cursor: pointer;">Continue with Google</button>
-  <button id="logout-btn" style="padding: 10px 16px; cursor: pointer; display: none;">Sign Out</button>
-  <p id="error" style="color: red;"></p>
+<body class="min-h-screen antialiased">
+  <!-- AUTH SCREEN -->
+  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="panel w-full max-w-md p-6 sm:p-8 space-y-6">
+      <div>
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-subtle text-muted">Cloud Sync</span>
+        <h1 class="text-2xl font-bold tracking-tight mt-3">Life Dashboard</h1>
+        <p class="text-sm text-muted mt-1">Sign in with Google or email so your calendar, budget, and workouts sync across devices.</p>
+      </div>
+
+      <button type="button" id="google-login-btn" class="w-full flex items-center justify-center gap-2.5 rounded-xl border border-line bg-surface hover:bg-subtle py-2.5 px-4 text-sm font-semibold transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.77z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.1C3.23 21.3 7.28 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.28 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.62H1.26A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.26 5.38l4.02-3.1z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.28 0 3.23 2.7 1.26 6.62l4.02 3.1c.95-2.85 3.6-4.97 6.72-4.97z"/>
+        </svg>
+        Continue with Google
+      </button>
+
+      <div class="relative flex items-center">
+        <div class="flex-grow border-t border-line"></div>
+        <span class="px-3 text-xs uppercase tracking-wider text-muted">or</span>
+        <div class="flex-grow border-t border-line"></div>
+      </div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Email</label>
+          <input id="login-email" type="email" required placeholder="you@example.com" class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm focus:outline-none focus:border-ink" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Password</label>
+          <input id="login-password" type="password" required placeholder="••••••••" class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm focus:outline-none focus:border-ink" />
+        </div>
+        <p id="auth-error" class="text-xs text-red-600 hidden"></p>
+        <button type="submit" id="login-btn" class="w-full rounded-xl bg-ink text-white py-2.5 text-sm font-semibold hover:opacity-90 transition">Sign In with Email</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app-screen" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <!-- Top Bar -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-line">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Life Dashboard</h1>
+          <p id="sync-status" class="text-xs text-muted mt-0.5">Connected to Firestore</p>
+        </div>
+        <button id="logout-btn" class="sm:hidden text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-surface hover:bg-subtle">Sign Out</button>
+      </div>
+
+      <div class="flex items-center justify-between sm:justify-end gap-3">
+        <nav class="flex items-center gap-1.5 bg-subtle p-1 rounded-full overflow-x-auto">
+          <button class="pill-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="today">Today</button>
+          <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="calendar">Calendar</button>
+          <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="money">Money</button>
+          <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="training">Training</button>
+        </nav>
+        <button id="logout-btn-desktop" class="hidden sm:inline-block text-xs font-semibold px-3.5 py-2 rounded-full border border-line bg-surface hover:bg-subtle transition">Sign Out</button>
+      </div>
+    </header>
+
+    <!-- TODAY VIEW -->
+    <section id="tab-today" class="tab-panel space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="panel p-5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-muted">Left This Month</span>
+          <p id="today-budget-left" class="text-3xl font-bold tracking-tight mt-2">$0</p>
+          <p id="today-budget-meta" class="text-xs text-muted mt-1">$0 of $0 budgeted spent</p>
+        </div>
+        <div class="panel p-5 md:col-span-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-muted">Today's One Thing</span>
+            <span class="text-xs text-muted">Saved to cloud</span>
+          </div>
+          <input id="today-focus-input" type="text" class="mt-2 w-full text-lg font-semibold bg-transparent border-b border-transparent focus:border-line focus:outline-none pb-1" placeholder="What is your main priority today?" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- To-Do Card -->
+        <div class="panel p-5 sm:p-6 space-y-4">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-muted">To-Do List</h2>
+          <form id="todo-form" class="flex gap-2">
+            <input id="todo-input" type="text" placeholder="Add a task..." class="flex-1 rounded-xl border border-line bg-canvas px-3.5 py-2 text-sm focus:outline-none focus:border-ink" />
+            <button type="submit" class="rounded-xl bg-ink text-white px-4 py-2 text-sm font-semibold hover:opacity-90">Add</button>
+          </form>
+          <div id="todo-list" class="divide-y divide-line"></div>
+        </div>
+
+        <!-- Upcoming & Training Snapshot -->
+        <div class="panel p-5 sm:p-6 space-y-5">
+          <div>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-muted">Today's Training</h2>
+            <p id="today-workout-title" class="text-lg font-bold mt-2">—</p>
+            <p id="today-workout-notes" class="text-sm text-muted mt-1">—</p>
+          </div>
+          <div class="pt-4 border-t border-line">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-muted mb-2">Bills Unpaid</h2>
+            <div id="today-unpaid-bills" class="space-y-2 text-sm"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALENDAR VIEW (7-Day Columns) -->
+    <section id="tab-calendar" class="tab-panel hidden space-y-4">
+      <div class="panel p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+          <div>
+            <h2 class="text-base font-bold">Weekly Schedule</h2>
+            <p class="text-xs text-muted">Tap "+ Add" inside any day column to schedule a block or meal.</p>
+          </div>
+        </div>
+        <div id="calendar-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- MONEY VIEW -->
+    <section id="tab-money" class="tab-panel hidden space-y-6">
+      <div class="panel p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-muted">Left This Month</span>
+            <p id="money-remaining" class="text-3xl sm:text-4xl font-bold tracking-tight mt-1">$0</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="text-xs font-semibold text-muted">Monthly Budget ($):</label>
+            <input id="budget-limit-input" type="number" min="0" step="50" class="w-28 rounded-xl border border-line bg-canvas px-3 py-1.5 text-sm font-semibold" />
+          </div>
+        </div>
+        <div id="category-bars" class="space-y-2 pt-2"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Quick Add Expense -->
+        <div class="panel p-5 sm:p-6 space-y-4">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-muted">Log Expense</h2>
+          <form id="expense-form" class="space-y-3">
+            <input id="exp-desc" type="text" placeholder="What was it for? (optional)" class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2 text-sm" />
+            <input id="exp-amount" type="number" step="0.01" min="0.01" required placeholder="Amount ($)" class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2 text-sm" />
+            <select id="exp-category" class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2 text-sm">
+              <option value="Groceries">Groceries</option>
+              <option value="Dining">Dining</option>
+              <option value="Bills">Bills & Subscriptions</option>
+              <option value="Transport">Transport & Gas</option>
+              <option value="Fun">Fun & Shopping</option>
+            </select>
+            <button type="submit" class="w-full rounded-xl bg-ink text-white py-2.5 text-sm font-semibold hover:opacity-90">Add Expense</button>
+          </form>
+        </div>
+
+        <!-- Recent Expenses -->
+        <div class="panel p-5 sm:p-6 space-y-3">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-muted">Recent Expenses</h2>
+          <div id="expense-list" class="divide-y divide-line max-h-80 overflow-y-auto"></div>
+        </div>
+
+        <!-- Monthly Bills Checklist -->
+        <div class="panel p-5 sm:p-6 space-y-4">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-muted">Monthly Bills</h2>
+          <form id="bill-form" class="flex gap-2">
+            <input id="bill-name" type="text" required placeholder="Bill name" class="flex-1 rounded-xl border border-line bg-canvas px-3 py-1.5 text-sm" />
+            <input id="bill-amount" type="number" step="0.01" required placeholder="$" class="w-20 rounded-xl border border-line bg-canvas px-2.5 py-1.5 text-sm" />
+            <button type="submit" class="rounded-xl bg-ink text-white px-3 py-1.5 text-xs font-semibold">+</button>
+          </form>
+          <div id="bills-list" class="divide-y divide-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAINING VIEW -->
+    <section id="tab-training" class="tab-panel hidden space-y-6">
+      <div class="panel p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold">Weekly Training Split</h2>
+            <p class="text-xs text-muted">Select a day to view or edit your workout plan and log sets.</p>
+          </div>
+          <div id="day-selector" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Session Focus</label>
+            <input id="workout-focus" type="text" class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2 text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Target / Schedule</label>
+            <input id="workout-target" type="text" class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Workout Log & Notes</label>
+          <textarea id="workout-notes" rows="5" class="w-full rounded-xl border border-line bg-canvas p-3.5 text-sm" placeholder="Exercises, weights, reps, cardio..."></textarea>
+        </div>
+
+        <div class="flex justify-end">
+          <button id="save-workout-btn" class="rounded-xl bg-ink text-white px-5 py-2 text-sm font-semibold hover:opacity-90">Save Day Plan</button>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js";
+    import { getAuth, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect, getRedirectResult, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDydSo4A57HCKCTpSEFTO0508y5d1Il6nY",
@@ -27,36 +269,414 @@
     };
 
     const app = initializeApp(firebaseConfig);
+    try { getAnalytics(app); } catch (_) {}
     const auth = getAuth(app);
-    const provider = new GoogleAuthProvider();
+    const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
 
-    const statusEl = document.getElementById("status");
-    const errorEl = document.getElementById("error");
-    const googleBtn = document.getElementById("google-btn");
-    const logoutBtn = document.getElementById("logout-btn");
+    const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    const DEFAULT_STATE = {
+      focusToday: 'Finish dashboard setup & hit today’s training session',
+      monthlyBudget: 3500,
+      expenses: [
+        { id: '1', desc: 'Weekly groceries', amount: 115, category: 'Groceries', date: 'Dec 14' },
+        { id: '2', desc: 'Coffee & lunch', amount: 24, category: 'Dining', date: 'Dec 15' }
+      ],
+      bills: [
+        { id: 'b1', name: 'Rent', amount: 1650, paid: true },
+        { id: 'b2', name: 'Utilities', amount: 140, paid: false },
+        { id: 'b3', name: 'Phone & Internet', amount: 110, paid: false }
+      ],
+      todos: [
+        { id: 't1', text: 'Add dashboard link to phone home screen', done: false },
+        { id: 't2', text: 'Meal prep high-protein lunches', done: false }
+      ],
+      schedule: {
+        Monday: ['08:00 Morning routine', '17:00 Push workout'],
+        Tuesday: ['09:00 Deep work block', '17:30 Conditioning / run'],
+        Wednesday: ['08:30 Midweek planning', '17:00 Pull workout'],
+        Thursday: ['10:00 Errands & groceries'],
+        Friday: ['17:00 Legs workout'],
+        Saturday: ['10:00 Long walk / mobility'],
+        Sunday: ['15:00 Weekly reset & meal prep']
+      },
+      workouts: {
+        Monday: { focus: 'Push (Chest, Shoulders, Triceps)', target: '60 min • Gym', notes: 'Incline DB Press 3x8-10\nFlat Bench 3x6-8\nLateral Raises 4x12-15\nTricep Pushdowns 3x12' },
+        Tuesday: { focus: 'Cardio & Core', target: '40 min • Zone 2 / Tempo', notes: '30 min steady pace + hanging leg raises & planks.' },
+        Wednesday: { focus: 'Pull (Back, Biceps)', target: '60 min • Gym', notes: 'Lat Pulldown / Pull-ups 3x8-12\nChest-Supported Row 3x10\nFace Pulls 3x15\nHammer Curls 3x12' },
+        Thursday: { focus: 'Active Recovery', target: 'Mobility & Steps', notes: '8,000+ steps, stretching, light core.' },
+        Friday: { focus: 'Legs (Quads, Hamstrings, Calves)', target: '65 min • Gym', notes: 'Squat or Hack Squat 3x6-10\nRDL 3x8-10\nLeg Curl 3x12\nStanding Calf Raise 4x12' },
+        Saturday: { focus: 'Upper Accessories & Conditioning', target: '45 min', notes: 'Light pump work + outdoor walk.' },
+        Sunday: { focus: 'Rest & Recovery', target: 'Full Rest', notes: 'Sleep well, prep for the week ahead.' }
+      }
+    };
 
-    googleBtn.addEventListener("click", async () => {
-      errorEl.textContent = "";
+    let currentUser = null;
+    let selectedWorkoutDay = DAYS[new Date().getDay() === 0 ? 6 : new Date().getDay() - 1];
+    let state = structuredClone(DEFAULT_STATE);
+    let unsubscribeDoc = null;
+
+    const authScreen = document.getElementById('auth-screen');
+    const appScreen = document.getElementById('app-screen');
+    const syncStatus = document.getElementById('sync-status');
+    const authErrorEl = document.getElementById('auth-error');
+
+    function showAuthError(msg) {
+      authErrorEl.textContent = msg;
+      authErrorEl.classList.remove('hidden');
+    }
+
+    function clearAuthError() {
+      authErrorEl.textContent = '';
+      authErrorEl.classList.add('hidden');
+    }
+
+    getRedirectResult(auth).catch((err) => {
+      if (err?.message) showAuthError(err.message);
+    });
+
+    function userDocRef(uid) {
+      return doc(db, 'users', uid, 'dashboard', 'main');
+    }
+
+    async function saveState() {
+      if (!currentUser) return;
+      syncStatus.textContent = 'Saving...';
       try {
-        await signInWithPopup(auth, provider);
+        await setDoc(userDocRef(currentUser.uid), state, { merge: true });
+        syncStatus.textContent = 'Synced to cloud';
       } catch (err) {
-        errorEl.textContent = err.message;
+        syncStatus.textContent = 'Sync error — check Firestore rules';
+        console.error(err);
+      }
+    }
+
+    document.getElementById('google-login-btn').addEventListener('click', async () => {
+      clearAuthError();
+      try {
+        await signInWithPopup(auth, googleProvider);
+      } catch (err) {
+        if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') {
+          try {
+            await signInWithRedirect(auth, googleProvider);
+          } catch (redirectErr) {
+            showAuthError(redirectErr.message);
+          }
+        } else if (err.code !== 'auth/popup-closed-by-user') {
+          showAuthError(err.message);
+        }
       }
     });
 
-    logoutBtn.addEventListener("click", () => signOut(auth));
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearAuthError();
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch (err) {
+        showAuthError(err.message);
+      }
+    });
+
+    async function handleLogout() {
+      if (unsubscribeDoc) unsubscribeDoc();
+      await signOut(auth);
+    }
+    document.getElementById('logout-btn').addEventListener('click', handleLogout);
+    document.getElementById('logout-btn-desktop').addEventListener('click', handleLogout);
 
     onAuthStateChanged(auth, (user) => {
-      if (user) {
-        statusEl.textContent = `Signed in as ${user.email}`;
-        googleBtn.style.display = "none";
-        logoutBtn.style.display = "inline-block";
-      } else {
-        statusEl.textContent = "Not signed in";
-        googleBtn.style.display = "inline-block";
-        logoutBtn.style.display = "none";
+      currentUser = user;
+      if (!user) {
+        authScreen.classList.remove('hidden');
+        appScreen.classList.add('hidden');
+        return;
       }
+      clearAuthError();
+      authScreen.classList.add('hidden');
+      appScreen.classList.remove('hidden');
+
+      if (unsubscribeDoc) unsubscribeDoc();
+      unsubscribeDoc = onSnapshot(userDocRef(user.uid), async (snap) => {
+        if (snap.exists()) {
+          state = { ...structuredClone(DEFAULT_STATE), ...snap.data() };
+        } else {
+          state = structuredClone(DEFAULT_STATE);
+          await saveState();
+        }
+        renderAll();
+        syncStatus.textContent = `Signed in as ${user.email || user.displayName || 'User'}`;
+      });
     });
+
+    // Tabs
+    document.querySelectorAll('.pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+        btn.classList.add('active');
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.remove('hidden');
+      });
+    });
+
+    function renderAll() {
+      renderToday();
+      renderCalendar();
+      renderMoney();
+      renderTraining();
+    }
+
+    function renderToday() {
+      const spent = (state.expenses || []).reduce((sum, item) => sum + Number(item.amount || 0), 0);
+      const budget = Number(state.monthlyBudget || 0);
+      const left = budget - spent;
+
+      document.getElementById('today-budget-left').textContent = `$${left.toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
+      document.getElementById('today-budget-meta').textContent = `$${spent.toLocaleString()} spent of $${budget.toLocaleString()}`;
+
+      const focusInput = document.getElementById('today-focus-input');
+      if (document.activeElement !== focusInput) {
+        focusInput.value = state.focusToday || '';
+      }
+
+      const todoList = document.getElementById('todo-list');
+      todoList.innerHTML = (state.todos || []).map((t) => `
+        <div class="flex items-center justify-between py-2.5 gap-3">
+          <label class="flex items-center gap-2.5 text-sm cursor-pointer flex-1">
+            <input type="checkbox" ${t.done ? 'checked' : ''} data-todo-toggle="${t.id}" class="rounded border-line" />
+            <span class="${t.done ? 'line-through text-muted' : ''}">${escapeHtml(t.text)}</span>
+          </label>
+          <button data-todo-del="${t.id}" class="text-xs text-muted hover:text-ink">Remove</button>
+        </div>
+      `).join('') || `<p class="text-sm text-muted py-3">No tasks yet.</p>`;
+
+      todoList.querySelectorAll('[data-todo-toggle]').forEach((el) => {
+        el.addEventListener('change', () => {
+          const item = state.todos.find((x) => x.id === el.dataset.todoToggle);
+          if (item) { item.done = el.checked; saveState(); }
+        });
+      });
+      todoList.querySelectorAll('[data-todo-del]').forEach((el) => {
+        el.addEventListener('click', () => {
+          state.todos = state.todos.filter((x) => x.id !== el.dataset.todoDel);
+          saveState();
+        });
+      });
+
+      const todayName = DAYS[new Date().getDay() === 0 ? 6 : new Date().getDay() - 1];
+      const w = (state.workouts && state.workouts[todayName]) || {};
+      document.getElementById('today-workout-title').textContent = `${todayName}: ${w.focus || 'Rest'}`;
+      document.getElementById('today-workout-notes').textContent = w.target || '';
+
+      const unpaid = (state.bills || []).filter((b) => !b.paid);
+      document.getElementById('today-unpaid-bills').innerHTML = unpaid.length
+        ? unpaid.map((b) => `<div class="flex justify-between"><span>${escapeHtml(b.name)}</span><span class="font-semibold">$${Number(b.amount).toLocaleString()}</span></div>`).join('')
+        : `<p class="text-muted">All bills marked paid.</p>`;
+    }
+
+    document.getElementById('today-focus-input').addEventListener('change', (e) => {
+      state.focusToday = e.target.value;
+      saveState();
+    });
+
+    document.getElementById('todo-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('todo-input');
+      const text = input.value.trim();
+      if (!text) return;
+      state.todos = state.todos || [];
+      state.todos.unshift({ id: String(Date.now()), text, done: false });
+      input.value = '';
+      saveState();
+    });
+
+    function renderCalendar() {
+      const grid = document.getElementById('calendar-grid');
+      grid.innerHTML = DAYS.map((day) => {
+        const items = (state.schedule && state.schedule[day]) || [];
+        return `
+          <div class="rounded-xl border border-line bg-canvas p-3 flex flex-col justify-between min-h-[190px]">
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-bold uppercase tracking-wider">${day.slice(0, 3)}</span>
+                <button data-add-cal="${day}" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-surface border border-line hover:bg-subtle">+ Add</button>
+              </div>
+              <div class="space-y-1.5">
+                ${items.map((entry, idx) => `
+                  <div class="group flex items-start justify-between gap-1 rounded-lg bg-surface border border-line px-2.5 py-1.5 text-xs">
+                    <span>${escapeHtml(entry)}</span>
+                    <button data-del-cal="${day}" data-idx="${idx}" class="text-muted hover:text-ink">×</button>
+                  </div>
+                `).join('') || `<p class="text-xs text-muted">Nothing scheduled</p>`}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-add-cal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const day = btn.dataset.addCal;
+          const val = prompt(`Add item for ${day}:`);
+          if (!val || !val.trim()) return;
+          state.schedule = state.schedule || {};
+          state.schedule[day] = [...(state.schedule[day] || []), val.trim()];
+          saveState();
+        });
+      });
+
+      grid.querySelectorAll('[data-del-cal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const day = btn.dataset.delCal;
+          const idx = Number(btn.dataset.idx);
+          state.schedule[day].splice(idx, 1);
+          saveState();
+        });
+      });
+    }
+
+    function renderMoney() {
+      const budget = Number(state.monthlyBudget || 0);
+      const expenses = state.expenses || [];
+      const spent = expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+      const remaining = budget - spent;
+
+      document.getElementById('money-remaining').textContent = `$${remaining.toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
+      const limitInput = document.getElementById('budget-limit-input');
+      if (document.activeElement !== limitInput) limitInput.value = budget;
+
+      const byCat = {};
+      expenses.forEach((e) => {
+        byCat[e.category || 'Other'] = (byCat[e.category || 'Other'] || 0) + Number(e.amount || 0);
+      });
+      document.getElementById('category-bars').innerHTML = Object.entries(byCat).map(([cat, amt]) => {
+        const pct = budget > 0 ? Math.min(100, Math.round((amt / budget) * 100)) : 0;
+        return `
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-medium">${escapeHtml(cat)}</span>
+              <span class="text-muted">$${amt.toLocaleString()} (${pct}% of budget)</span>
+            </div>
+            <div class="h-2 rounded-full bg-subtle overflow-hidden">
+              <div class="h-full bg-ink rounded-full" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('expense-list').innerHTML = expenses.map((e) => `
+        <div class="py-2.5 flex items-center justify-between gap-2 text-sm">
+          <div>
+            <p class="font-medium">${escapeHtml(e.desc || e.category)}</p>
+            <p class="text-xs text-muted">${escapeHtml(e.category)} • ${escapeHtml(e.date || '')}</p>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="font-semibold">-$${Number(e.amount).toLocaleString()}</span>
+            <button data-del-exp="${e.id}" class="text-xs text-muted hover:text-ink">×</button>
+          </div>
+        </div>
+      `).join('') || `<p class="text-sm text-muted py-3">No expenses logged yet.</p>`;
+
+      document.querySelectorAll('[data-del-exp]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.expenses = state.expenses.filter((x) => x.id !== btn.dataset.delExp);
+          saveState();
+        });
+      });
+
+      const bills = state.bills || [];
+      document.getElementById('bills-list').innerHTML = bills.map((b) => `
+        <div class="py-2.5 flex items-center justify-between gap-2 text-sm">
+          <label class="flex items-center gap-2.5 cursor-pointer">
+            <input type="checkbox" ${b.paid ? 'checked' : ''} data-bill-toggle="${b.id}" class="rounded border-line" />
+            <span class="${b.paid ? 'line-through text-muted' : 'font-medium'}">${escapeHtml(b.name)}</span>
+          </label>
+          <div class="flex items-center gap-2">
+            <span class="font-semibold">$${Number(b.amount).toLocaleString()}</span>
+            <button data-bill-del="${b.id}" class="text-xs text-muted hover:text-ink">×</button>
+          </div>
+        </div>
+      `).join('') || `<p class="text-sm text-muted py-3">No bills added.</p>`;
+
+      document.querySelectorAll('[data-bill-toggle]').forEach((el) => {
+        el.addEventListener('change', () => {
+          const bill = state.bills.find((x) => x.id === el.dataset.billToggle);
+          if (bill) { bill.paid = el.checked; saveState(); }
+        });
+      });
+      document.querySelectorAll('[data-bill-del]').forEach((el) => {
+        el.addEventListener('click', () => {
+          state.bills = state.bills.filter((x) => x.id !== el.dataset.billDel);
+          saveState();
+        });
+      });
+    }
+
+    document.getElementById('budget-limit-input').addEventListener('change', (e) => {
+      state.monthlyBudget = Number(e.target.value || 0);
+      saveState();
+    });
+
+    document.getElementById('expense-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const desc = document.getElementById('exp-desc').value.trim();
+      const amount = Number(document.getElementById('exp-amount').value);
+      const category = document.getElementById('exp-category').value;
+      if (!amount || amount <= 0) return;
+      const dateStr = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      state.expenses = [{ id: String(Date.now()), desc, amount, category, date: dateStr }, ...(state.expenses || [])];
+      e.target.reset();
+      saveState();
+    });
+
+    document.getElementById('bill-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('bill-name').value.trim();
+      const amount = Number(document.getElementById('bill-amount').value);
+      if (!name || !amount) return;
+      state.bills = [...(state.bills || []), { id: String(Date.now()), name, amount, paid: false }];
+      e.target.reset();
+      saveState();
+    });
+
+    function renderTraining() {
+      const selector = document.getElementById('day-selector');
+      selector.innerHTML = DAYS.map((d) => `
+        <button data-wday="${d}" class="px-3 py-1.5 rounded-full text-xs font-semibold border ${d === selectedWorkoutDay ? 'bg-ink text-white border-ink' : 'bg-canvas text-ink border-line hover:bg-subtle'}">${d.slice(0, 3)}</button>
+      `).join('');
+
+      selector.querySelectorAll('[data-wday]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedWorkoutDay = btn.dataset.wday;
+          renderTraining();
+        });
+      });
+
+      const w = (state.workouts && state.workouts[selectedWorkoutDay]) || { focus: '', target: '', notes: '' };
+      document.getElementById('workout-focus').value = w.focus || '';
+      document.getElementById('workout-target').value = w.target || '';
+      document.getElementById('workout-notes').value = w.notes || '';
+    }
+
+    document.getElementById('save-workout-btn').addEventListener('click', () => {
+      state.workouts = state.workouts || {};
+      state.workouts[selectedWorkoutDay] = {
+        focus: document.getElementById('workout-focus').value.trim(),
+        target: document.getElementById('workout-target').value.trim(),
+        notes: document.getElementById('workout-notes').value
+      };
+      saveState();
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;');
+    }
   </script>
 </body>
 </html>
