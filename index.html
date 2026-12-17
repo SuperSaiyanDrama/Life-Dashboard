@@ -282,20 +282,23 @@
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Time (optional)</label>
-              <input id="event-time-input" type="time" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-accent" />
+              <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Start Time</label>
+              <input id="event-start-time-input" type="time" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-accent" />
             </div>
             <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Duration</label>
-              <select id="event-duration-input" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-accent">
-                <option value="30">30 min</option>
-                <option value="60" selected>1 hour</option>
-                <option value="90">1.5 hours</option>
-                <option value="120">2 hours</option>
-              </select>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">End Time</label>
+              <input id="event-end-time-input" type="time" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-accent" />
             </div>
           </div>
-          <p class="text-[11px] text-muted">Leave Time blank to create an all-day event.</p>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Repeat</label>
+            <select id="event-repeat-input" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-accent">
+              <option value="never" selected>Never</option>
+              <option value="weekly">Every week</option>
+              <option value="biweekly">Every 2 weeks</option>
+              <option value="yearly">Yearly</option>
+            </select>
+          </div>
           <div class="flex justify-end gap-2 pt-1">
             <button type="button" id="cancel-event-modal" class="px-4 py-2 rounded-xl border border-line text-xs font-semibold hover:bg-subtle">Cancel</button>
             <button type="submit" id="save-event-modal-btn" class="px-4 py-2 rounded-xl bg-ink text-white text-xs font-semibold hover:opacity-90">Save Event</button>
@@ -720,8 +723,9 @@
     const eventModalForm = document.getElementById('event-modal-form');
     const eventTitleInput = document.getElementById('event-title-input');
     const eventDateInput = document.getElementById('event-date-input');
-    const eventTimeInput = document.getElementById('event-time-input');
-    const eventDurationInput = document.getElementById('event-duration-input');
+    const eventStartTimeInput = document.getElementById('event-start-time-input');
+    const eventEndTimeInput = document.getElementById('event-end-time-input');
+    const eventRepeatInput = document.getElementById('event-repeat-input');
     const saveEventModalBtn = document.getElementById('save-event-modal-btn');
 
     const todayIsoStr = toLocalIsoDate(new Date());
@@ -825,7 +829,7 @@
       renderDayTimelineContent();
       dayTimelineModal.classList.remove('hidden');
       const scrollArea = document.getElementById('timeline-scroll-area');
-      scrollArea.scrollTop = 2 * HOUR_ROW_HEIGHT; // Scroll near 7 AM
+      scrollArea.scrollTop = 2 * HOUR_ROW_HEIGHT;
     }
 
     function closeDayTimeline() {
@@ -893,7 +897,6 @@
         `;
       }
 
-      // Single unified column: sort longer events first so shorter overlapping events layer cleanly on top
       const timed = dayEvents
         .filter((ev) => ev.start?.dateTime)
         .map((ev) => {
@@ -928,7 +931,6 @@
           ? 'bg-purple-700/90 border-purple-300/50 text-white'
           : 'bg-[#0075FF]/90 border-sky-300/50 text-white';
 
-        // Slightly inset layered shorter events so background block peeks out nicely
         const leftInset = idx > 0 ? Math.min(20, idx * 8) : 0;
 
         html += `
@@ -980,8 +982,9 @@
     function openEventModal(isoDate = toLocalIsoDate(new Date())) {
       eventTitleInput.value = '';
       eventDateInput.value = isoDate;
-      eventTimeInput.value = '';
-      eventDurationInput.value = '60';
+      eventStartTimeInput.value = '';
+      eventEndTimeInput.value = '';
+      eventRepeatInput.value = 'never';
       eventModal.classList.remove('hidden');
       eventTitleInput.focus();
     }
@@ -1114,14 +1117,21 @@
       e.preventDefault();
       const title = eventTitleInput.value.trim();
       const isoDate = eventDateInput.value;
-      const timeStr = eventTimeInput.value;
-      const durationMins = Number(eventDurationInput.value || 60);
+      const startTimeStr = eventStartTimeInput.value;
+      const endTimeStr = eventEndTimeInput.value;
+      const repeatVal = eventRepeatInput.value;
       if (!title || !isoDate) return;
 
       saveEventModalBtn.disabled = true;
       saveEventModalBtn.textContent = 'Saving...';
       try {
-        const ok = await createGoogleCalendarEvent(isoDate, title, timeStr, durationMins);
+        const ok = await createGoogleCalendarEvent({
+          isoDate,
+          title,
+          startTimeStr,
+          endTimeStr,
+          repeatVal
+        });
         if (ok) {
           closeEventModal();
           if (activeTimelineIsoDate) renderDayTimelineContent();
@@ -1280,18 +1290,43 @@
       }
     }
 
-    async function createGoogleCalendarEvent(isoDate, title, timeStr = '', durationMins = 60) {
+    function buildRecurrenceRule(repeatVal) {
+      if (repeatVal === 'weekly') return ['RRULE:FREQ=WEEKLY'];
+      if (repeatVal === 'biweekly') return ['RRULE:FREQ=WEEKLY;INTERVAL=2'];
+      if (repeatVal === 'yearly') return ['RRULE:FREQ=YEARLY'];
+      return null;
+    }
+
+    async function createGoogleCalendarEvent({
+      isoDate,
+      title,
+      startTimeStr = '',
+      endTimeStr = '',
+      repeatVal = 'never',
+      quiet = false
+    }) {
       if (!googleAccessToken) {
-        alert('Please click "Reconnect" first.');
+        if (!quiet) alert('Please click "Reconnect" first.');
         return false;
       }
 
       let bodyPayload;
-      if (timeStr) {
-        const [hours, minutes] = timeStr.split(':').map(Number);
+      if (startTimeStr) {
+        const [sh, sm] = startTimeStr.split(':').map(Number);
         const [year, month, day] = isoDate.split('-').map(Number);
-        const startObj = new Date(year, month - 1, day, hours, minutes, 0);
-        const endObj = new Date(startObj.getTime() + durationMins * 60000);
+        const startObj = new Date(year, month - 1, day, sh, sm, 0);
+
+        let endObj;
+        if (endTimeStr) {
+          const [eh, em] = endTimeStr.split(':').map(Number);
+          endObj = new Date(year, month - 1, day, eh, em, 0);
+          if (endObj <= startObj) {
+            endObj.setDate(endObj.getDate() + 1);
+          }
+        } else {
+          endObj = new Date(startObj.getTime() + 60 * 60000);
+        }
+
         const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
         bodyPayload = {
           summary: title,
@@ -1306,6 +1341,11 @@
           start: { date: isoDate },
           end: { date: toLocalIsoDate(nextDay) }
         };
+      }
+
+      const recurrence = buildRecurrenceRule(repeatVal);
+      if (recurrence) {
+        bodyPayload.recurrence = recurrence;
       }
 
       try {
@@ -1326,7 +1366,8 @@
         await fetchGoogleCalendarMonth();
         return true;
       } catch (err) {
-        alert(`Error adding event: ${err.message}`);
+        if (!quiet) alert(`Error adding event: ${err.message}`);
+        console.error(err);
         return false;
       }
     }
@@ -1426,7 +1467,7 @@
       saveState();
     });
 
-    document.getElementById('todo-form').addEventListener('submit', (e) => {
+    document.getElementById('todo-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const input = document.getElementById('todo-input');
       const text = input.value.trim();
@@ -1434,7 +1475,12 @@
       state.todos = state.todos || [];
       state.todos.unshift({ id: String(Date.now()), text, done: false });
       input.value = '';
-      saveState();
+      await saveState();
+      await createGoogleCalendarEvent({
+        isoDate: toLocalIsoDate(new Date()),
+        title: `Task: ${text}`,
+        quiet: true
+      });
     });
 
     function renderCalendar() {
@@ -1817,7 +1863,7 @@
       });
     }
 
-    document.getElementById('money-expense-form').addEventListener('submit', (e) => {
+    document.getElementById('money-expense-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const amount = Number(document.getElementById('exp-amount').value);
       const desc = document.getElementById('exp-desc').value.trim();
@@ -1827,10 +1873,15 @@
       m.expenses.unshift({ id: String(Date.now()), desc, amount, category: selectedCategory, payment: selectedPayment, date });
       document.getElementById('exp-amount').value = '';
       document.getElementById('exp-desc').value = '';
-      saveState();
+      await saveState();
+      await createGoogleCalendarEvent({
+        isoDate: date || toLocalIsoDate(new Date()),
+        title: `Expense: ${desc || selectedCategory} (${fmtMoney(amount)})`,
+        quiet: true
+      });
     });
 
-    document.getElementById('money-bill-form').addEventListener('submit', (e) => {
+    document.getElementById('money-bill-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('bill-name').value.trim();
       const amount = Number(document.getElementById('bill-amount').value);
@@ -1840,10 +1891,21 @@
       const m = getMoneyData();
       m.bills.push({ id: String(Date.now()), name, amount, due, payment, paid: false });
       e.target.reset();
-      saveState();
+      await saveState();
+
+      const dueDayNum = parseDueDay(due);
+      const baseMonth = getMonthKey(moneyViewDate);
+      const targetIso = (dueDayNum >= 1 && dueDayNum <= 31)
+        ? `${baseMonth}-${String(dueDayNum).padStart(2, '0')}`
+        : toLocalIsoDate(new Date());
+      await createGoogleCalendarEvent({
+        isoDate: targetIso,
+        title: `Bill: ${name} (${fmtMoney(amount)})`,
+        quiet: true
+      });
     });
 
-    document.getElementById('money-income-form').addEventListener('submit', (e) => {
+    document.getElementById('money-income-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const label = document.getElementById('inc-label').value.trim();
       const amount = Number(document.getElementById('inc-amount').value);
@@ -1853,10 +1915,15 @@
       m.income.push({ id: String(Date.now()), label, amount, date });
       e.target.reset();
       document.getElementById('inc-date').value = toLocalIsoDate(new Date());
-      saveState();
+      await saveState();
+      await createGoogleCalendarEvent({
+        isoDate: date || toLocalIsoDate(new Date()),
+        title: `Income: ${label} (${fmtMoney(amount)})`,
+        quiet: true
+      });
     });
 
-    document.getElementById('money-transfer-form').addEventListener('submit', (e) => {
+    document.getElementById('money-transfer-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const type = document.getElementById('tr-type').value;
       const amount = Number(document.getElementById('tr-amount').value);
@@ -1867,7 +1934,12 @@
       m.transfers.push({ id: String(Date.now()), type, amount, date, note });
       e.target.reset();
       document.getElementById('tr-date').value = toLocalIsoDate(new Date());
-      saveState();
+      await saveState();
+      await createGoogleCalendarEvent({
+        isoDate: date || toLocalIsoDate(new Date()),
+        title: `${type}: ${fmtMoney(amount)}${note ? ` — ${note}` : ''}`,
+        quiet: true
+      });
     });
 
     [
@@ -1925,14 +1997,24 @@
       document.getElementById('workout-notes').value = w.notes || '';
     }
 
-    document.getElementById('save-workout-btn').addEventListener('click', () => {
+    document.getElementById('save-workout-btn').addEventListener('click', async () => {
+      const focus = document.getElementById('workout-focus').value.trim();
+      const target = document.getElementById('workout-target').value.trim();
+      const notes = document.getElementById('workout-notes').value;
       state.workouts = state.workouts || {};
-      state.workouts[selectedWorkoutDay] = {
-        focus: document.getElementById('workout-focus').value.trim(),
-        target: document.getElementById('workout-target').value.trim(),
-        notes: document.getElementById('workout-notes').value
-      };
-      saveState();
+      state.workouts[selectedWorkoutDay] = { focus, target, notes };
+      await saveState();
+
+      const targetDayIdx = DAYS.indexOf(selectedWorkoutDay);
+      const now = new Date();
+      const currentDayIdx = now.getDay() === 0 ? 6 : now.getDay() - 1;
+      const diffDays = targetDayIdx >= 0 ? targetDayIdx - currentDayIdx : 0;
+      const workoutDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffDays);
+      await createGoogleCalendarEvent({
+        isoDate: toLocalIsoDate(workoutDate),
+        title: `Workout (${selectedWorkoutDay}): ${focus || 'Training'}`,
+        quiet: true
+      });
     });
 
     function escapeHtml(str) {
