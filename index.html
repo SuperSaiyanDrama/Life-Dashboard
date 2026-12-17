@@ -87,7 +87,7 @@
   </div>
 
   <!-- MAIN APP -->
-  <div id="app-screen" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+  <div id="app-screen" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
     <!-- Top Bar -->
     <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-line">
       <div class="flex items-center justify-between">
@@ -152,20 +152,37 @@
       </div>
     </section>
 
-    <!-- CALENDAR VIEW (7-Day Columns + Google Calendar Two-Way Sync) -->
+    <!-- CALENDAR VIEW (Full Month Grid + Google Calendar Two-Way Sync) -->
     <section id="tab-calendar" class="tab-panel hidden space-y-4">
-      <div class="panel p-5 sm:p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
-          <div>
-            <h2 class="text-base font-bold">Weekly Schedule</h2>
-            <p id="cal-sync-status" class="text-xs text-muted">Connect Google Calendar to view, add, and remove events directly.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button id="refresh-gcal-btn" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-surface hover:bg-subtle transition">Refresh</button>
-            <button id="connect-gcal-btn" class="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-ink text-white hover:opacity-90 transition">Connect Google Calendar</button>
-          </div>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+          <button id="prev-month-btn" class="w-8 h-8 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-sm font-semibold transition" title="Previous month">&lt;</button>
+          <h2 id="calendar-month-label" class="text-xl sm:text-2xl font-bold tracking-tight min-w-[165px] text-center">December 2026</h2>
+          <button id="next-month-btn" class="w-8 h-8 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-sm font-semibold transition" title="Next month">&gt;</button>
+          <button id="this-month-btn" class="px-3 py-1 rounded-full border border-line bg-surface hover:bg-subtle text-xs font-semibold transition">This month</button>
         </div>
-        <div id="calendar-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3"></div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="cal-sync-status" class="text-xs text-muted mr-1">Not connected</span>
+          <button id="refresh-gcal-btn" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-surface hover:bg-subtle transition">Refresh</button>
+          <button id="connect-gcal-btn" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-surface hover:bg-subtle transition">Connect Calendar</button>
+          <button id="quick-add-event-btn" class="w-8 h-8 rounded-full bg-ink text-white hover:opacity-90 flex items-center justify-center text-base font-semibold transition" title="Add event">+</button>
+        </div>
+      </div>
+
+      <div class="panel p-3 sm:p-5 overflow-x-auto">
+        <div class="min-w-[700px]">
+          <div class="grid grid-cols-7 gap-2 mb-2 px-1">
+            <div class="text-xs font-semibold text-muted text-center">Mon</div>
+            <div class="text-xs font-semibold text-muted text-center">Tue</div>
+            <div class="text-xs font-semibold text-muted text-center">Wed</div>
+            <div class="text-xs font-semibold text-muted text-center">Thu</div>
+            <div class="text-xs font-semibold text-muted text-center">Fri</div>
+            <div class="text-xs font-semibold text-muted text-center">Sat</div>
+            <div class="text-xs font-semibold text-muted text-center">Sun</div>
+          </div>
+          <div id="calendar-grid" class="grid grid-cols-7 gap-2"></div>
+        </div>
       </div>
     </section>
 
@@ -311,6 +328,7 @@
     let currentUser = null;
     let googleAccessToken = sessionStorage.getItem('gcal_token') || null;
     let gcalEvents = [];
+    let viewDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
     let selectedWorkoutDay = DAYS[new Date().getDay() === 0 ? 6 : new Date().getDay() - 1];
     let state = structuredClone(DEFAULT_STATE);
     let unsubscribeDoc = null;
@@ -375,7 +393,7 @@
       const credential = GoogleAuthProvider.credentialFromResult(result);
       if (credential?.accessToken) {
         saveGCalToken(credential.accessToken);
-        await fetchGoogleCalendarWeek();
+        await fetchGoogleCalendarMonth();
       }
     }
 
@@ -397,7 +415,7 @@
     });
 
     document.getElementById('connect-gcal-btn').addEventListener('click', async () => {
-      calSyncStatus.textContent = 'Connecting to Google Calendar...';
+      calSyncStatus.textContent = 'Connecting...';
       try {
         await connectGoogleWithCalendar();
       } catch (err) {
@@ -406,7 +424,35 @@
     });
 
     document.getElementById('refresh-gcal-btn').addEventListener('click', () => {
-      fetchGoogleCalendarWeek();
+      fetchGoogleCalendarMonth();
+    });
+
+    document.getElementById('prev-month-btn').addEventListener('click', () => {
+      viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1);
+      renderCalendar();
+      if (googleAccessToken) fetchGoogleCalendarMonth();
+    });
+
+    document.getElementById('next-month-btn').addEventListener('click', () => {
+      viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1);
+      renderCalendar();
+      if (googleAccessToken) fetchGoogleCalendarMonth();
+    });
+
+    document.getElementById('this-month-btn').addEventListener('click', () => {
+      const now = new Date();
+      viewDate = new Date(now.getFullYear(), now.getMonth(), 1);
+      renderCalendar();
+      if (googleAccessToken) fetchGoogleCalendarMonth();
+    });
+
+    document.getElementById('quick-add-event-btn').addEventListener('click', () => {
+      const defaultDate = toLocalIsoDate(new Date());
+      const dateInput = prompt('Date for event (YYYY-MM-DD):', defaultDate);
+      if (!dateInput || !/^\d{4}-\d{2}-\d{2}$/.test(dateInput.trim())) return;
+      const title = prompt(`Event title for ${dateInput.trim()}:`);
+      if (!title || !title.trim()) return;
+      createGoogleCalendarEvent(dateInput.trim(), title.trim());
     });
 
     document.getElementById('login-form').addEventListener('submit', async (e) => {
@@ -453,25 +499,12 @@
       });
 
       if (googleAccessToken) {
-        fetchGoogleCalendarWeek();
+        fetchGoogleCalendarMonth();
       } else {
-        calSyncStatus.textContent = 'Click "Connect Google Calendar" to authorize access.';
+        calSyncStatus.textContent = 'Not connected';
         renderCalendar();
       }
     });
-
-    // Week date helpers (Monday - Sunday)
-    function getWeekDates() {
-      const now = new Date();
-      const dayOfWeek = now.getDay();
-      const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
-      const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMonday);
-      return DAYS.map((name, i) => {
-        const d = new Date(monday);
-        d.setDate(monday.getDate() + i);
-        return { name, date: d, isoDate: toLocalIsoDate(d) };
-      });
-    }
 
     function toLocalIsoDate(d) {
       const y = d.getFullYear();
@@ -480,43 +513,71 @@
       return `${y}-${m}-${day}`;
     }
 
-    async function fetchGoogleCalendarWeek() {
+    // Build full Monday-Sunday grid covering the visible month
+    function getMonthGridDates(year, month) {
+      const firstOfMonth = new Date(year, month, 1);
+      const startDay = firstOfMonth.getDay(); // 0=Sun..6=Sat
+      const diffToMonday = startDay === 0 ? -6 : 1 - startDay;
+      const gridStart = new Date(year, month, 1 + diffToMonday);
+
+      const lastOfMonth = new Date(year, month + 1, 0);
+      const daysInMonth = lastOfMonth.getDate();
+      const leadingDays = Math.abs(diffToMonday);
+      const totalCells = Math.ceil((leadingDays + daysInMonth) / 7) * 7;
+
+      const cells = [];
+      for (let i = 0; i < totalCells; i++) {
+        const d = new Date(gridStart);
+        d.setDate(gridStart.getDate() + i);
+        cells.push({
+          date: d,
+          isoDate: toLocalIsoDate(d),
+          inMonth: d.getMonth() === month
+        });
+      }
+      return cells;
+    }
+
+    async function fetchGoogleCalendarMonth() {
       if (!googleAccessToken) {
-        calSyncStatus.textContent = 'Click "Connect Google Calendar" to sync your events.';
+        calSyncStatus.textContent = 'Not connected';
         renderCalendar();
         return;
       }
-      const week = getWeekDates();
-      const timeMin = new Date(week[0].date.getFullYear(), week[0].date.getMonth(), week[0].date.getDate(), 0, 0, 0).toISOString();
-      const timeMax = new Date(week[6].date.getFullYear(), week[6].date.getMonth(), week[6].date.getDate(), 23, 59, 59).toISOString();
+      const cells = getMonthGridDates(viewDate.getFullYear(), viewDate.getMonth());
+      const start = cells[0].date;
+      const end = cells[cells.length - 1].date;
+      const timeMin = new Date(start.getFullYear(), start.getMonth(), start.getDate(), 0, 0, 0).toISOString();
+      const timeMax = new Date(end.getFullYear(), end.getMonth(), end.getDate(), 23, 59, 59).toISOString();
 
-      calSyncStatus.textContent = 'Syncing with Google Calendar...';
+      calSyncStatus.textContent = 'Syncing...';
       try {
-        const url = `https://www.googleapis.com/calendar/v3/calendars/primary/events?singleEvents=true&orderBy=startTime&timeMin=${encodeURIComponent(timeMin)}&timeMax=${encodeURIComponent(timeMax)}`;
+        const url = `https://www.googleapis.com/calendar/v3/calendars/primary/events?singleEvents=true&orderBy=startTime&maxResults=250&timeMin=${encodeURIComponent(timeMin)}&timeMax=${encodeURIComponent(timeMax)}`;
         const res = await fetch(url, {
           headers: { Authorization: `Bearer ${googleAccessToken}` }
         });
         if (res.status === 401) {
           clearGCalToken();
-          calSyncStatus.textContent = 'Session expired — click "Connect Google Calendar" to reconnect.';
+          calSyncStatus.textContent = 'Session expired';
+          document.getElementById('connect-gcal-btn').textContent = 'Connect Calendar';
           renderCalendar();
           return;
         }
-        if (!res.ok) throw new Error(`Calendar API error (${res.status})`);
+        if (!res.ok) throw new Error(`API error (${res.status})`);
         const data = await res.json();
         gcalEvents = data.items || [];
-        calSyncStatus.textContent = `Synced with Google Calendar (${gcalEvents.length} events this week)`;
+        calSyncStatus.textContent = `Synced (${gcalEvents.length} events)`;
         document.getElementById('connect-gcal-btn').textContent = 'Reconnect Calendar';
         renderCalendar();
       } catch (err) {
-        calSyncStatus.textContent = `Calendar error: ${err.message}`;
+        calSyncStatus.textContent = `Error: ${err.message}`;
         console.error(err);
       }
     }
 
     async function createGoogleCalendarEvent(isoDate, title) {
       if (!googleAccessToken) {
-        alert('Please click "Connect Google Calendar" first.');
+        alert('Please click "Connect Calendar" first.');
         return;
       }
       const nextDay = new Date(`${isoDate}T12:00:00`);
@@ -538,11 +599,11 @@
         });
         if (res.status === 401) {
           clearGCalToken();
-          calSyncStatus.textContent = 'Session expired — click "Connect Google Calendar" to reconnect.';
+          calSyncStatus.textContent = 'Session expired';
           return;
         }
-        if (!res.ok) throw new Error(`Failed to add event (${res.status})`);
-        await fetchGoogleCalendarWeek();
+        if (!res.ok) throw new Error(`Failed to add (${res.status})`);
+        await fetchGoogleCalendarMonth();
       } catch (err) {
         alert(`Error adding event: ${err.message}`);
       }
@@ -557,11 +618,11 @@
         });
         if (res.status === 401) {
           clearGCalToken();
-          calSyncStatus.textContent = 'Session expired — click "Connect Google Calendar" to reconnect.';
+          calSyncStatus.textContent = 'Session expired';
           return;
         }
-        if (!res.ok && res.status !== 204) throw new Error(`Failed to delete event (${res.status})`);
-        await fetchGoogleCalendarWeek();
+        if (!res.ok && res.status !== 204) throw new Error(`Failed to delete (${res.status})`);
+        await fetchGoogleCalendarMonth();
       } catch (err) {
         alert(`Error deleting event: ${err.message}`);
       }
@@ -649,38 +710,38 @@
     });
 
     function renderCalendar() {
+      const monthLabel = viewDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      document.getElementById('calendar-month-label').textContent = monthLabel;
+
       const grid = document.getElementById('calendar-grid');
-      const week = getWeekDates();
+      const cells = getMonthGridDates(viewDate.getFullYear(), viewDate.getMonth());
       const todayIso = toLocalIsoDate(new Date());
 
-      grid.innerHTML = week.map(({ name, date, isoDate }) => {
+      grid.innerHTML = cells.map(({ date, isoDate, inMonth }) => {
         const dayEvents = gcalEvents.filter((ev) => {
           const startStr = ev.start?.dateTime || ev.start?.date || '';
           return startStr.slice(0, 10) === isoDate;
         });
-        const label = `${name.slice(0, 3)} ${date.getDate()}`;
         const isToday = isoDate === todayIso;
 
         return `
-          <div class="rounded-xl border ${isToday ? 'border-ink bg-surface' : 'border-line bg-canvas'} p-3 flex flex-col justify-between min-h-[190px]">
-            <div>
-              <div class="flex items-center justify-between mb-2.5">
-                <span class="text-xs font-bold uppercase tracking-wider">${label}</span>
-                <button data-add-cal="${isoDate}" data-day-name="${name}" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-surface border border-line hover:bg-subtle">+ Add</button>
-              </div>
-              <div class="space-y-1.5">
-                ${dayEvents.map((ev) => {
-                  const timePrefix = ev.start?.dateTime
-                    ? new Date(ev.start.dateTime).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ' '
-                    : '';
-                  return `
-                    <div class="group flex items-start justify-between gap-1 rounded-lg bg-surface border border-line px-2.5 py-1.5 text-xs">
-                      <span>${timePrefix ? `<span class="text-muted">${escapeHtml(timePrefix)}</span>` : ''}${escapeHtml(ev.summary || '(No title)')}</span>
-                      <button data-del-ev="${escapeHtml(ev.id)}" class="text-muted hover:text-ink" title="Delete from Google Calendar">×</button>
-                    </div>
-                  `;
-                }).join('') || `<p class="text-xs text-muted">${googleAccessToken ? 'No events' : 'Not connected'}</p>`}
-              </div>
+          <div class="group rounded-xl border border-line ${inMonth ? 'bg-canvas' : 'bg-subtle/50 opacity-60'} p-2.5 min-h-[115px] flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center text-xs font-semibold ${isToday ? 'w-6 h-6 rounded-full bg-ink text-white' : 'text-ink'}">${date.getDate()}</span>
+              <button data-add-cal="${isoDate}" class="opacity-0 group-hover:opacity-100 focus:opacity-100 text-xs font-semibold w-5 h-5 rounded-full hover:bg-surface border border-transparent hover:border-line flex items-center justify-center transition" title="Add event">+</button>
+            </div>
+            <div class="space-y-1 overflow-y-auto">
+              ${dayEvents.map((ev) => {
+                const timePrefix = ev.start?.dateTime
+                  ? new Date(ev.start.dateTime).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ' '
+                  : '';
+                return `
+                  <div class="flex items-start justify-between gap-1 rounded-md bg-surface border border-line px-1.5 py-1 text-[11px] leading-tight">
+                    <span class="truncate" title="${escapeHtml(timePrefix + (ev.summary || ''))}">${timePrefix ? `<span class="text-muted">${escapeHtml(timePrefix)}</span>` : ''}${escapeHtml(ev.summary || '(No title)')}</span>
+                    <button data-del-ev="${escapeHtml(ev.id)}" class="text-muted hover:text-ink shrink-0" title="Delete from Google Calendar">×</button>
+                  </div>
+                `;
+              }).join('')}
             </div>
           </div>
         `;
@@ -689,8 +750,7 @@
       grid.querySelectorAll('[data-add-cal]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const isoDate = btn.dataset.addCal;
-          const dayName = btn.dataset.dayName;
-          const val = prompt(`Add Google Calendar event for ${dayName} (${isoDate}):`);
+          const val = prompt(`Add Google Calendar event for ${isoDate}:`);
           if (!val || !val.trim()) return;
           createGoogleCalendarEvent(isoDate, val.trim());
         });
