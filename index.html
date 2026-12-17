@@ -363,10 +363,7 @@
           <!-- Income Card -->
           <div class="panel p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <div>
-                <h3 class="text-base font-bold">Income</h3>
-                <p id="income-meta" class="text-[11px] text-muted">Manual paychecks &amp; extra income</p>
-              </div>
+              <h3 class="text-base font-bold">Income</h3>
               <button id="toggle-add-income" class="w-7 h-7 rounded-full bg-ink text-white flex items-center justify-center text-sm font-semibold hover:opacity-90" title="Add income">+</button>
             </div>
 
@@ -477,7 +474,7 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Workout Log & Notes</label>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Workout Log &amp; Notes</label>
           <textarea id="workout-notes" rows="5" class="w-full rounded-xl border border-line bg-canvas p-3.5 text-sm" placeholder="Exercises, weights, reps, cardio..."></textarea>
         </div>
 
@@ -1188,7 +1185,6 @@
       const totalOut = billsTotal + spendingTotal;
       const left = incomeTotal - totalOut;
 
-      // Exact per-method totals: BOTH expenses AND monthly bills included
       const byCard = { Chase: 0, Discover: 0, Cash: 0 };
       m.expenses.forEach((e) => {
         const key = PAYMENT_METHODS.includes(e.payment) ? e.payment : 'Cash';
@@ -1201,7 +1197,6 @@
       document.getElementById('money-card-summary').textContent =
         `Chase: ${fmtMoney(byCard.Chase)} • Discover: ${fmtMoney(byCard.Discover)} • Cash: ${fmtMoney(byCard.Cash)}`;
 
-      // Top KPIs (exact cents)
       document.getElementById('money-left').textContent = fmtMoney(left);
       document.getElementById('money-left-meta').textContent = `Income ${fmtMoney(incomeTotal)} − spent ${fmtMoney(totalOut)} (Bills + Spending)`;
       document.getElementById('money-summary-income').textContent = fmtMoney(incomeTotal);
@@ -1211,7 +1206,6 @@
       document.getElementById('expenses-table-total').textContent = fmtMoney(spendingTotal);
       document.getElementById('bills-paid-meta').textContent = `${fmtMoney(billsPaidTotal)} paid • ${fmtMoney(billsUnpaidTotal)} unpaid`;
 
-      // Stacked colored percentage bar (Excel categories + Bills)
       const segments = [];
       if (billsTotal > 0) segments.push({ label: 'Bills', amount: billsTotal, color: BILLS_COLOR });
       EXCEL_CATEGORIES.forEach((c) => {
@@ -1235,7 +1229,6 @@
         legendEl.innerHTML = `<span>Add bills or expenses to see the category breakdown bar.</span>`;
       }
 
-      // Full-width Expense list directly under Account Balances
       const expList = document.getElementById('money-expense-list');
       expList.innerHTML = m.expenses.map((e) => `
         <div class="py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm">
@@ -1259,7 +1252,6 @@
         });
       });
 
-      // Bills list
       const billsList = document.getElementById('money-bills-list');
       billsList.innerHTML = m.bills.map((b) => `
         <div class="py-2.5 flex items-center justify-between gap-2 text-xs">
@@ -1290,7 +1282,6 @@
         });
       });
 
-      // Income list
       const incList = document.getElementById('money-income-list');
       incList.innerHTML = m.income.map((i) => `
         <div class="py-2.5 flex items-center justify-between gap-2 text-xs">
@@ -1312,7 +1303,6 @@
         });
       });
 
-      // Debt Left Over (Previous Month)
       const dc = m.debtCarryover || { chase: 0, discover: 0 };
       const setVal = (id, v) => {
         const el = document.getElementById(id);
@@ -1320,9 +1310,9 @@
       };
       setVal('debt-chase', dc.chase);
       setVal('debt-discover', dc.discover);
-      document.getElementById('debt-carryover-total').textContent = fmtMoney(Number(dc.chase || 0) + Number(dc.discover || 0));
+      const debtCarryoverTotal = Number(dc.chase || 0) + Number(dc.discover || 0);
+      document.getElementById('debt-carryover-total').textContent = fmtMoney(debtCarryoverTotal);
 
-      // Account Balances
       const acc = m.accounts;
       setVal('acc-ccu-checking', acc.ccuChecking);
       setVal('acc-ccu-funds', acc.ccuFunds);
@@ -1344,13 +1334,12 @@
         Number(acc.papiDinero || 0) +
         Number(acc.fidelity || 0);
 
-      const netWorth = totalCash + Number(acc.retirement401k || 0);
+      const netWorth = totalCash + Number(acc.retirement401k || 0) - debtCarryoverTotal;
 
       document.getElementById('accounts-total-cash').textContent = fmtMoney(totalCash);
       document.getElementById('acc-networth-display').textContent = fmtMoney(netWorth);
     }
 
-    // Money form submissions
     document.getElementById('money-expense-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const amount = Number(document.getElementById('exp-amount').value);
@@ -1390,7 +1379,6 @@
       saveState();
     });
 
-    // Debt carryover inputs
     [
       ['debt-chase', 'chase'],
       ['debt-discover', 'discover']
@@ -1402,7 +1390,6 @@
       });
     });
 
-    // Account balance inputs
     [
       ['acc-ccu-checking', 'ccuChecking'],
       ['acc-ccu-funds', 'ccuFunds'],
