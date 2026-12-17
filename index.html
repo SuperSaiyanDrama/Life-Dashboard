@@ -311,7 +311,7 @@
           </form>
         </div>
 
-        <!-- Monthly Bills Card -->
+        <!-- Monthly Bills Card (Expands to show all bills without scrolling) -->
         <div class="panel p-5 sm:p-6 lg:col-span-4 space-y-4">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -337,7 +337,7 @@
             <button type="submit" class="w-full rounded-lg bg-ink text-white py-1.5 text-xs font-semibold">Save bill</button>
           </form>
 
-          <div id="money-bills-list" class="divide-y divide-line max-h-96 overflow-y-auto"></div>
+          <div id="money-bills-list" class="divide-y divide-line"></div>
         </div>
 
         <!-- Right Column: Debt Left Over (Directly Above Income) + Income -->
@@ -393,43 +393,43 @@
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-sm">
           <label class="space-y-1">
             <span class="text-[11px] font-semibold text-muted">CCU Checking</span>
-            <input id="acc-ccu-checking" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+            <input id="acc-ccu-checking" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
           </label>
           <label class="space-y-1">
             <span class="text-[11px] font-semibold text-muted">CCU Funds</span>
-            <input id="acc-ccu-funds" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+            <input id="acc-ccu-funds" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
           </label>
           <label class="space-y-1">
             <span class="text-[11px] font-semibold text-muted">Mortgage Pot</span>
-            <input id="acc-ccu-mortgage" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+            <input id="acc-ccu-mortgage" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
           </label>
           <label class="space-y-1">
             <span class="text-[11px] font-semibold text-muted">CCU Savings</span>
-            <input id="acc-ccu-savings" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+            <input id="acc-ccu-savings" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
           </label>
           <label class="space-y-1">
             <span class="text-[11px] font-semibold text-muted">Chase Checking</span>
-            <input id="acc-chase-checking" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+            <input id="acc-chase-checking" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
           </label>
           <label class="space-y-1">
             <span class="text-[11px] font-semibold text-muted">Papi Dinero</span>
-            <input id="acc-papi-dinero" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+            <input id="acc-papi-dinero" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
           </label>
           <label class="space-y-1">
             <span class="text-[11px] font-semibold text-muted">Penelope Dinero</span>
-            <input id="acc-penelope-dinero" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+            <input id="acc-penelope-dinero" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
           </label>
           <label class="space-y-1">
             <span class="text-[11px] font-semibold text-muted">Cecilia Dinero</span>
-            <input id="acc-cecilia-dinero" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+            <input id="acc-cecilia-dinero" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
           </label>
           <label class="space-y-1">
             <span class="text-[11px] font-semibold text-muted">Fidelity</span>
-            <input id="acc-fidelity" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+            <input id="acc-fidelity" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
           </label>
           <label class="space-y-1">
             <span class="text-[11px] font-semibold text-muted">401(K)</span>
-            <input id="acc-401k" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+            <input id="acc-401k" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
           </label>
           <div class="space-y-1 sm:col-span-2 lg:col-span-2">
             <span class="text-[11px] font-semibold text-muted">Net Worth (Auto-calculated)</span>
@@ -592,6 +592,17 @@
 
     function getMonthKey(d) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function parseDueDay(dueStr) {
+      const match = String(dueStr || '').match(/\d+/);
+      return match ? Number(match[0]) : 999;
+    }
+
+    function parseMoneyInput(val) {
+      const cleaned = String(val || '').replace(/[^0-9.-]/g, '');
+      const num = parseFloat(cleaned);
+      return Number.isFinite(num) ? num : 0;
     }
 
     function cloneRecurringBillsFromPriorMonth(targetKey) {
@@ -1229,6 +1240,7 @@
         legendEl.innerHTML = `<span>Add bills or expenses to see the category breakdown bar.</span>`;
       }
 
+      // Full-width Expense list directly under Account Balances
       const expList = document.getElementById('money-expense-list');
       expList.innerHTML = m.expenses.map((e) => `
         <div class="py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm">
@@ -1252,8 +1264,14 @@
         });
       });
 
+      // Bills list sorted ascending by due date
+      const sortedBills = [...m.bills].sort((a, b) => {
+        const diff = parseDueDay(a.due) - parseDueDay(b.due);
+        return diff !== 0 ? diff : String(a.name || '').localeCompare(String(b.name || ''));
+      });
+
       const billsList = document.getElementById('money-bills-list');
-      billsList.innerHTML = m.bills.map((b) => `
+      billsList.innerHTML = sortedBills.map((b) => `
         <div class="py-2.5 flex items-center justify-between gap-2 text-xs">
           <label class="flex items-center gap-2.5 cursor-pointer flex-1">
             <input type="checkbox" ${b.paid ? 'checked' : ''} data-bill-toggle="${b.id}" class="rounded border-line" />
@@ -1282,8 +1300,16 @@
         });
       });
 
+      // Income list sorted ascending by date
+      const sortedIncome = [...m.income].sort((a, b) => {
+        const da = a.date || '9999-12-31';
+        const db = b.date || '9999-12-31';
+        if (da !== db) return da.localeCompare(db);
+        return String(a.label || '').localeCompare(String(b.label || ''));
+      });
+
       const incList = document.getElementById('money-income-list');
-      incList.innerHTML = m.income.map((i) => `
+      incList.innerHTML = sortedIncome.map((i) => `
         <div class="py-2.5 flex items-center justify-between gap-2 text-xs">
           <div>
             <p class="font-semibold text-ink">${escapeHtml(i.label || 'Income')}</p>
@@ -1308,22 +1334,27 @@
         const el = document.getElementById(id);
         if (el && document.activeElement !== el) el.value = v ?? 0;
       };
+      const setMoneyVal = (id, v) => {
+        const el = document.getElementById(id);
+        if (el && document.activeElement !== el) el.value = fmtMoney(v ?? 0);
+      };
+
       setVal('debt-chase', dc.chase);
       setVal('debt-discover', dc.discover);
       const debtCarryoverTotal = Number(dc.chase || 0) + Number(dc.discover || 0);
       document.getElementById('debt-carryover-total').textContent = fmtMoney(debtCarryoverTotal);
 
       const acc = m.accounts;
-      setVal('acc-ccu-checking', acc.ccuChecking);
-      setVal('acc-ccu-funds', acc.ccuFunds);
-      setVal('acc-ccu-mortgage', acc.ccuMortgagePot);
-      setVal('acc-ccu-savings', acc.ccuSavings);
-      setVal('acc-chase-checking', acc.chaseChecking);
-      setVal('acc-papi-dinero', acc.papiDinero);
-      setVal('acc-penelope-dinero', acc.penelopeDinero);
-      setVal('acc-cecilia-dinero', acc.ceciliaDinero);
-      setVal('acc-fidelity', acc.fidelity);
-      setVal('acc-401k', acc.retirement401k);
+      setMoneyVal('acc-ccu-checking', acc.ccuChecking);
+      setMoneyVal('acc-ccu-funds', acc.ccuFunds);
+      setMoneyVal('acc-ccu-mortgage', acc.ccuMortgagePot);
+      setMoneyVal('acc-ccu-savings', acc.ccuSavings);
+      setMoneyVal('acc-chase-checking', acc.chaseChecking);
+      setMoneyVal('acc-papi-dinero', acc.papiDinero);
+      setMoneyVal('acc-penelope-dinero', acc.penelopeDinero);
+      setMoneyVal('acc-cecilia-dinero', acc.ceciliaDinero);
+      setMoneyVal('acc-fidelity', acc.fidelity);
+      setMoneyVal('acc-401k', acc.retirement401k);
 
       const totalCash =
         Number(acc.ccuChecking || 0) +
@@ -1402,9 +1433,12 @@
       ['acc-fidelity', 'fidelity'],
       ['acc-401k', 'retirement401k']
     ].forEach(([id, key]) => {
-      document.getElementById(id).addEventListener('change', (e) => {
+      const el = document.getElementById(id);
+      el.addEventListener('change', (e) => {
+        const num = parseMoneyInput(e.target.value);
         const m = getMoneyData();
-        m.accounts[key] = Number(e.target.value || 0);
+        m.accounts[key] = num;
+        e.target.value = fmtMoney(num);
         saveState();
       });
     });
