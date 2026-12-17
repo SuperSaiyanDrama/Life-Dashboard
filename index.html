@@ -224,6 +224,52 @@
       </div>
     </section>
 
+    <!-- DAY TIMELINE POPUP MODAL -->
+    <div id="day-timeline-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+      <div class="panel w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-line shrink-0">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <button type="button" id="timeline-prev-day" class="w-8 h-8 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-xs font-semibold" title="Previous day">&lt;</button>
+            <button type="button" id="timeline-next-day" class="w-8 h-8 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-xs font-semibold" title="Next day">&gt;</button>
+            <div>
+              <h3 id="timeline-date-heading" class="text-base sm:text-lg font-bold tracking-tight">Monday, December 7, 2026</h3>
+              <p class="text-[11px] text-muted">Side-by-side daily timeline (5 AM – 10 PM)</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="timeline-add-event-btn" class="px-3 py-1.5 rounded-full bg-ink text-white text-xs font-semibold hover:opacity-90">+ Add Event</button>
+            <button type="button" id="close-day-timeline-modal" class="w-8 h-8 rounded-full border border-line bg-surface hover:bg-subtle text-muted hover:text-ink text-base leading-none flex items-center justify-center">×</button>
+          </div>
+        </div>
+
+        <!-- Column Headers: Christopher Trevino | Brianna -->
+        <div class="grid grid-cols-[58px_1fr_1fr] border-b border-line bg-surface/60 text-xs font-semibold shrink-0">
+          <div class="p-2.5 text-center text-muted border-r border-line">Time</div>
+          <div class="p-2.5 text-center border-r border-line flex items-center justify-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-accent inline-block"></span>
+            <span class="truncate">Christopher Trevino</span>
+          </div>
+          <div class="p-2.5 text-center flex items-center justify-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-400 inline-block"></span>
+            <span class="truncate">briannagphotography@gmail.com</span>
+          </div>
+        </div>
+
+        <!-- All-Day Row -->
+        <div id="timeline-allday-row" class="grid grid-cols-[58px_1fr_1fr] border-b border-line bg-canvas/70 text-[11px] shrink-0">
+          <div class="p-2 text-center text-muted font-medium border-r border-line flex items-center justify-center">All day</div>
+          <div id="timeline-allday-mine" class="p-2 border-r border-line space-y-1 min-h-[38px]"></div>
+          <div id="timeline-allday-fiancee" class="p-2 space-y-1 min-h-[38px]"></div>
+        </div>
+
+        <!-- Scrollable Hourly Timeline Body (5 AM to 10 PM = 18 hours * 48px = 864px) -->
+        <div id="timeline-scroll-area" class="overflow-y-auto flex-1 bg-canvas/40">
+          <div id="timeline-hours-container" class="relative grid grid-cols-[58px_1fr_1fr]" style="height: 864px;"></div>
+        </div>
+      </div>
+    </div>
+
     <!-- ADD EVENT MODAL -->
     <div id="event-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="panel w-full max-w-sm p-6 space-y-4">
@@ -590,6 +636,9 @@
     };
 
     const FIANCEE_CAL_ID = 'briannagphotography@gmail.com';
+    const TIMELINE_START_HOUR = 5;  // 5 AM
+    const TIMELINE_END_HOUR = 23;   // through 10 PM row (18 hours: 5..22)
+    const HOUR_ROW_HEIGHT = 48;     // px per hour
 
     const app = initializeApp(firebaseConfig);
     try { getAnalytics(app); } catch (_) {}
@@ -658,6 +707,7 @@
     let googleAccessToken = sessionStorage.getItem('gcal_token') || null;
     let gcalEvents = [];
     let viewDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+    let activeTimelineIsoDate = null;
     let moneyViewDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
     let selectedCategory = EXCEL_CATEGORIES[0].key;
     let selectedPayment = PAYMENT_METHODS[0];
@@ -671,6 +721,7 @@
     const calSyncStatus = document.getElementById('cal-sync-status');
     const authErrorEl = document.getElementById('auth-error');
 
+    const dayTimelineModal = document.getElementById('day-timeline-modal');
     const eventModal = document.getElementById('event-modal');
     const eventModalForm = document.getElementById('event-modal-form');
     const eventTitleInput = document.getElementById('event-title-input');
@@ -745,6 +796,188 @@
         maximumFractionDigits: 2
       });
     }
+
+    function parseIsoToDate(isoDate) {
+      const [y, m, d] = String(isoDate).split('-').map(Number);
+      return new Date(y, (m || 1) - 1, d || 1);
+    }
+
+    function shiftIsoDate(isoDate, deltaDays) {
+      const dt = parseIsoToDate(isoDate);
+      dt.setDate(dt.getDate() + deltaDays);
+      return toLocalIsoDate(dt);
+    }
+
+    function formatHourLabel(hour24) {
+      if (hour24 === 0) return '12 AM';
+      if (hour24 < 12) return `${hour24} AM`;
+      if (hour24 === 12) return '12 PM';
+      return `${hour24 - 12} PM`;
+    }
+
+    function formatShortTime(d) {
+      return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).replace(':00', '');
+    }
+
+    function openDayTimeline(isoDate) {
+      activeTimelineIsoDate = isoDate;
+      const dt = parseIsoToDate(isoDate);
+      document.getElementById('timeline-date-heading').textContent = dt.toLocaleDateString('en-US', {
+        weekday: 'long',
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+      });
+      renderDayTimelineContent();
+      dayTimelineModal.classList.remove('hidden');
+      const scrollArea = document.getElementById('timeline-scroll-area');
+      scrollArea.scrollTop = 2 * HOUR_ROW_HEIGHT; // Scroll near 7 AM
+    }
+
+    function closeDayTimeline() {
+      dayTimelineModal.classList.add('hidden');
+      activeTimelineIsoDate = null;
+    }
+
+    function eventOccursOnIsoDate(ev, isoDate) {
+      const startRaw = ev.start?.dateTime || ev.start?.date || '';
+      const endRaw = ev.end?.dateTime || ev.end?.date || '';
+      if (!startRaw) return false;
+
+      if (ev.start?.date && !ev.start?.dateTime) {
+        // All-day event: Google Calendar end.date is exclusive
+        const startDay = startRaw.slice(0, 10);
+        const endDay = endRaw ? endRaw.slice(0, 10) : shiftIsoDate(startDay, 1);
+        return isoDate >= startDay && isoDate < endDay;
+      }
+
+      const dayStart = parseIsoToDate(isoDate);
+      dayStart.setHours(0, 0, 0, 0);
+      const dayEnd = new Date(dayStart);
+      dayEnd.setDate(dayEnd.getDate() + 1);
+
+      const evStart = new Date(startRaw);
+      const evEnd = endRaw ? new Date(endRaw) : new Date(evStart.getTime() + 60 * 60000);
+      return evStart < dayEnd && evEnd > dayStart;
+    }
+
+    function renderDayTimelineContent() {
+      if (!activeTimelineIsoDate) return;
+      const isoDate = activeTimelineIsoDate;
+      const dayStart = parseIsoToDate(isoDate);
+      dayStart.setHours(0, 0, 0, 0);
+      const dayEnd = new Date(dayStart);
+      dayEnd.setDate(dayEnd.getDate() + 1);
+
+      const dayEvents = gcalEvents.filter((ev) => eventOccursOnIsoDate(ev, isoDate));
+      const allDayMine = dayEvents.filter((ev) => ev._source !== 'fiancee' && ev.start?.date && !ev.start?.dateTime);
+      const allDayFiancee = dayEvents.filter((ev) => ev._source === 'fiancee' && ev.start?.date && !ev.start?.dateTime);
+
+      const renderAllDayChip = (ev, isFiancee) => `
+        <div class="flex items-center justify-between gap-1.5 rounded-md px-2 py-1 border ${isFiancee ? 'bg-rose-500/20 border-rose-400/40 text-rose-100' : 'bg-accent/25 border-accent/40 text-ink'}">
+          <span class="truncate font-medium">${escapeHtml(ev.summary || '(No title)')}</span>
+          ${isFiancee ? '' : `<button type="button" data-del-ev="${escapeHtml(ev.id)}" class="text-muted hover:text-ink shrink-0" title="Delete event">×</button>`}
+        </div>
+      `;
+
+      document.getElementById('timeline-allday-mine').innerHTML =
+        allDayMine.map((ev) => renderAllDayChip(ev, false)).join('') || `<span class="text-muted/60 italic">None</span>`;
+      document.getElementById('timeline-allday-fiancee').innerHTML =
+        allDayFiancee.map((ev) => renderAllDayChip(ev, true)).join('') || `<span class="text-muted/60 italic">None</span>`;
+
+      const totalHours = TIMELINE_END_HOUR - TIMELINE_START_HOUR;
+      const container = document.getElementById('timeline-hours-container');
+      container.style.height = `${totalHours * HOUR_ROW_HEIGHT}px`;
+
+      let html = '';
+      for (let h = TIMELINE_START_HOUR; h < TIMELINE_END_HOUR; h++) {
+        const topPx = (h - TIMELINE_START_HOUR) * HOUR_ROW_HEIGHT;
+        html += `
+          <div style="position:absolute; top:${topPx}px; left:0; right:0; height:${HOUR_ROW_HEIGHT}px;" class="grid grid-cols-[58px_1fr_1fr] border-b border-line/60 pointer-events-none">
+            <div class="px-2 pt-1 text-[11px] font-medium text-muted text-right pr-2.5 border-r border-line">${formatHourLabel(h)}</div>
+            <div class="border-r border-line"></div>
+            <div></div>
+          </div>
+        `;
+      }
+
+      const renderColumnTimedEvents = (sourceTag, colStartFraction, colWidthFraction) => {
+        const isFiancee = sourceTag === 'fiancee';
+        const timed = dayEvents.filter((ev) => (ev._source || 'mine') === sourceTag && ev.start?.dateTime);
+
+        return timed.map((ev) => {
+          const rawStart = new Date(ev.start.dateTime);
+          const rawEnd = ev.end?.dateTime ? new Date(ev.end.dateTime) : new Date(rawStart.getTime() + 60 * 60000);
+
+          const clampedStart = rawStart < dayStart ? dayStart : rawStart;
+          const clampedEnd = rawEnd > dayEnd ? dayEnd : rawEnd;
+
+          const startHoursFromDay = clampedStart.getHours() + clampedStart.getMinutes() / 60;
+          const endHoursFromDay = (clampedEnd.getTime() === dayEnd.getTime())
+            ? 24
+            : clampedEnd.getHours() + clampedEnd.getMinutes() / 60;
+
+          const topHour = Math.max(TIMELINE_START_HOUR, startHoursFromDay);
+          const bottomHour = Math.min(TIMELINE_END_HOUR, endHoursFromDay);
+          if (bottomHour <= topHour) return '';
+
+          const topPx = (topHour - TIMELINE_START_HOUR) * HOUR_ROW_HEIGHT;
+          const heightPx = Math.max(24, (bottomHour - topHour) * HOUR_ROW_HEIGHT - 2);
+
+          const timeLabel = `${formatShortTime(rawStart)} – ${formatShortTime(rawEnd)}`;
+          const blockClasses = isFiancee
+            ? 'bg-purple-700/80 border-purple-300/40 text-white'
+            : 'bg-[#0075FF]/85 border-sky-300/40 text-white';
+
+          return `
+            <div
+              style="position:absolute; top:${topPx + 1}px; height:${heightPx}px; left:calc(58px + (100% - 58px) * ${colStartFraction} + 4px); width:calc((100% - 58px) * ${colWidthFraction} - 8px);"
+              class="rounded-lg border ${blockClasses} px-2.5 py-1.5 text-[11px] leading-snug shadow-md overflow-hidden z-10 flex flex-col justify-between"
+            >
+              <div class="min-w-0">
+                <div class="flex items-start justify-between gap-1">
+                  <span class="font-bold truncate">${escapeHtml(ev.summary || '(No title)')}</span>
+                  ${isFiancee ? '' : `<button type="button" data-del-ev="${escapeHtml(ev.id)}" class="text-white/80 hover:text-white font-bold shrink-0 leading-none" title="Delete event">×</button>`}
+                </div>
+                <div class="text-[10px] opacity-90">${escapeHtml(timeLabel)}</div>
+                ${ev.location ? `<div class="text-[10px] opacity-80 truncate">${escapeHtml(ev.location)}</div>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      };
+
+      html += renderColumnTimedEvents('mine', 0, 0.5);
+      html += renderColumnTimedEvents('fiancee', 0.5, 0.5);
+
+      container.innerHTML = html;
+
+      dayTimelineModal.querySelectorAll('[data-del-ev]').forEach((btn) => {
+        btn.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          if (confirm('Delete this event from your Google Calendar?')) {
+            await deleteGoogleCalendarEvent(btn.dataset.delEv);
+            renderDayTimelineContent();
+          }
+        });
+      });
+    }
+
+    document.getElementById('close-day-timeline-modal').addEventListener('click', closeDayTimeline);
+    dayTimelineModal.addEventListener('click', (e) => {
+      if (e.target === dayTimelineModal) closeDayTimeline();
+    });
+    document.getElementById('timeline-prev-day').addEventListener('click', () => {
+      if (!activeTimelineIsoDate) return;
+      openDayTimeline(shiftIsoDate(activeTimelineIsoDate, -1));
+    });
+    document.getElementById('timeline-next-day').addEventListener('click', () => {
+      if (!activeTimelineIsoDate) return;
+      openDayTimeline(shiftIsoDate(activeTimelineIsoDate, 1));
+    });
+    document.getElementById('timeline-add-event-btn').addEventListener('click', () => {
+      openEventModal(activeTimelineIsoDate || toLocalIsoDate(new Date()));
+    });
 
     function openEventModal(isoDate = toLocalIsoDate(new Date())) {
       eventTitleInput.value = '';
@@ -876,7 +1109,7 @@
     });
 
     document.getElementById('quick-add-event-btn').addEventListener('click', () => {
-      openEventModal(toLocalIsoDate(new Date()));
+      openEventModal(activeTimelineIsoDate || toLocalIsoDate(new Date()));
     });
 
     eventModalForm.addEventListener('submit', async (e) => {
@@ -891,7 +1124,10 @@
       saveEventModalBtn.textContent = 'Saving...';
       try {
         const ok = await createGoogleCalendarEvent(isoDate, title, timeStr, durationMins);
-        if (ok) closeEventModal();
+        if (ok) {
+          closeEventModal();
+          if (activeTimelineIsoDate) renderDayTimelineContent();
+        }
       } finally {
         saveEventModalBtn.disabled = false;
         saveEventModalBtn.textContent = 'Save Event';
@@ -1033,6 +1269,7 @@
 
         calSyncStatus.textContent = `Synced (${myEvents.length} mine • ${fianceeEvents.length} Brianna)`;
         renderCalendar();
+        if (activeTimelineIsoDate) renderDayTimelineContent();
       } catch (err) {
         if (err.code === 401) {
           clearGCalToken();
@@ -1211,17 +1448,14 @@
       const todayIso = toLocalIsoDate(new Date());
 
       grid.innerHTML = cells.map(({ date, isoDate, inMonth }) => {
-        const dayEvents = gcalEvents.filter((ev) => {
-          const startStr = ev.start?.dateTime || ev.start?.date || '';
-          return startStr.slice(0, 10) === isoDate;
-        });
+        const dayEvents = gcalEvents.filter((ev) => eventOccursOnIsoDate(ev, isoDate));
         const isToday = isoDate === todayIso;
 
         return `
-          <div class="group rounded-xl border border-line ${inMonth ? 'bg-canvas' : 'bg-subtle/50 opacity-50'} p-2.5 min-h-[115px] flex flex-col gap-1.5">
+          <div data-open-day="${isoDate}" class="group cursor-pointer rounded-xl border border-line ${inMonth ? 'bg-canvas hover:border-accent/60' : 'bg-subtle/50 opacity-50'} p-2.5 min-h-[115px] flex flex-col gap-1.5 transition">
             <div class="flex items-center justify-between">
               <span class="inline-flex items-center justify-center text-xs font-semibold ${isToday ? 'w-6 h-6 rounded-full bg-accent text-white' : 'text-ink'}">${date.getDate()}</span>
-              <button data-add-cal="${isoDate}" class="opacity-0 group-hover:opacity-100 focus:opacity-100 text-xs font-semibold w-5 h-5 rounded-full hover:bg-surface border border-transparent hover:border-line flex items-center justify-center transition" title="Add event">+</button>
+              <button type="button" data-add-cal="${isoDate}" class="opacity-0 group-hover:opacity-100 focus:opacity-100 text-xs font-semibold w-5 h-5 rounded-full hover:bg-surface border border-transparent hover:border-line flex items-center justify-center transition" title="Add event">+</button>
             </div>
             <div class="space-y-1 overflow-y-auto">
               ${dayEvents.map((ev) => {
@@ -1235,7 +1469,7 @@
                 return `
                   <div class="flex items-start justify-between gap-1 rounded-md border ${pillStyle} px-1.5 py-1 text-[11px] leading-tight">
                     <span class="truncate" title="${escapeHtml((isFiancee ? 'Brianna: ' : '') + timePrefix + (ev.summary || ''))}">${timePrefix ? `<span class="opacity-70">${escapeHtml(timePrefix)}</span>` : ''}${escapeHtml(ev.summary || '(No title)')}</span>
-                    ${isFiancee ? '' : `<button data-del-ev="${escapeHtml(ev.id)}" class="text-muted hover:text-ink shrink-0" title="Delete from Google Calendar">×</button>`}
+                    ${isFiancee ? '' : `<button type="button" data-del-ev="${escapeHtml(ev.id)}" class="text-muted hover:text-ink shrink-0" title="Delete from Google Calendar">×</button>`}
                   </div>
                 `;
               }).join('')}
@@ -1244,14 +1478,22 @@
         `;
       }).join('');
 
+      grid.querySelectorAll('[data-open-day]').forEach((cell) => {
+        cell.addEventListener('click', () => {
+          openDayTimeline(cell.dataset.openDay);
+        });
+      });
+
       grid.querySelectorAll('[data-add-cal]').forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
           openEventModal(btn.dataset.addCal);
         });
       });
 
       grid.querySelectorAll('[data-del-ev]').forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
           if (confirm('Delete this event from your Google Calendar?')) {
             deleteGoogleCalendarEvent(btn.dataset.delEv);
           }
