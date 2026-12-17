@@ -78,6 +78,11 @@
       background-color: #0075FF !important;
       color: #FFFFFF !important;
     }
+    [data-open-day] {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: rgba(0, 117, 255, 0.25);
+      user-select: none;
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased">
@@ -224,48 +229,37 @@
       </div>
     </section>
 
-    <!-- DAY TIMELINE POPUP MODAL -->
+    <!-- DAY TIMELINE POPUP MODAL (Single Unified Column with Overlapping Events) -->
     <div id="day-timeline-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
-      <div class="panel w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="panel w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
         <!-- Modal Header -->
-        <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-line shrink-0">
-          <div class="flex items-center gap-2.5 flex-wrap">
-            <button type="button" id="timeline-prev-day" class="w-8 h-8 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-xs font-semibold" title="Previous day">&lt;</button>
-            <button type="button" id="timeline-next-day" class="w-8 h-8 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-xs font-semibold" title="Next day">&gt;</button>
-            <div>
-              <h3 id="timeline-date-heading" class="text-base sm:text-lg font-bold tracking-tight">Monday, December 7, 2026</h3>
-              <p class="text-[11px] text-muted">Side-by-side daily timeline (5 AM – 10 PM)</p>
+        <div class="flex items-center justify-between gap-3 px-4 sm:px-5 py-4 border-b border-line shrink-0">
+          <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+            <button type="button" id="timeline-prev-day" class="w-8 h-8 shrink-0 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-xs font-semibold" title="Previous day">&lt;</button>
+            <button type="button" id="timeline-next-day" class="w-8 h-8 shrink-0 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-xs font-semibold" title="Next day">&gt;</button>
+            <div class="min-w-0">
+              <h3 id="timeline-date-heading" class="text-sm sm:text-lg font-bold tracking-tight truncate">Monday, December 7, 2026</h3>
+              <p class="text-[11px] text-muted flex items-center gap-2.5">
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-accent"></span>Mine</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-purple-500"></span>Brianna</span>
+              </p>
             </div>
           </div>
-          <div class="flex items-center gap-2">
-            <button type="button" id="timeline-add-event-btn" class="px-3 py-1.5 rounded-full bg-ink text-white text-xs font-semibold hover:opacity-90">+ Add Event</button>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="timeline-add-event-btn" class="px-3 py-1.5 rounded-full bg-ink text-white text-xs font-semibold hover:opacity-90">+ Add</button>
             <button type="button" id="close-day-timeline-modal" class="w-8 h-8 rounded-full border border-line bg-surface hover:bg-subtle text-muted hover:text-ink text-base leading-none flex items-center justify-center">×</button>
           </div>
         </div>
 
-        <!-- Column Headers: Christopher Trevino | Brianna -->
-        <div class="grid grid-cols-[58px_1fr_1fr] border-b border-line bg-surface/60 text-xs font-semibold shrink-0">
-          <div class="p-2.5 text-center text-muted border-r border-line">Time</div>
-          <div class="p-2.5 text-center border-r border-line flex items-center justify-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-accent inline-block"></span>
-            <span class="truncate">Christopher Trevino</span>
-          </div>
-          <div class="p-2.5 text-center flex items-center justify-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-rose-400 inline-block"></span>
-            <span class="truncate">briannagphotography@gmail.com</span>
-          </div>
-        </div>
-
         <!-- All-Day Row -->
-        <div id="timeline-allday-row" class="grid grid-cols-[58px_1fr_1fr] border-b border-line bg-canvas/70 text-[11px] shrink-0">
+        <div id="timeline-allday-row" class="grid grid-cols-[58px_1fr] border-b border-line bg-canvas/70 text-[11px] shrink-0">
           <div class="p-2 text-center text-muted font-medium border-r border-line flex items-center justify-center">All day</div>
-          <div id="timeline-allday-mine" class="p-2 border-r border-line space-y-1 min-h-[38px]"></div>
-          <div id="timeline-allday-fiancee" class="p-2 space-y-1 min-h-[38px]"></div>
+          <div id="timeline-allday-all" class="p-2 space-y-1 min-h-[38px]"></div>
         </div>
 
-        <!-- Scrollable Hourly Timeline Body (5 AM to 10 PM = 18 hours * 48px = 864px) -->
+        <!-- Scrollable Single-Column Hourly Timeline Body (5 AM to 10 PM = 18 hours * 48px = 864px) -->
         <div id="timeline-scroll-area" class="overflow-y-auto flex-1 bg-canvas/40">
-          <div id="timeline-hours-container" class="relative grid grid-cols-[58px_1fr_1fr]" style="height: 864px;"></div>
+          <div id="timeline-hours-container" class="relative grid grid-cols-[58px_1fr]" style="height: 864px;"></div>
         </div>
       </div>
     </div>
@@ -845,7 +839,6 @@
       if (!startRaw) return false;
 
       if (ev.start?.date && !ev.start?.dateTime) {
-        // All-day event: Google Calendar end.date is exclusive
         const startDay = startRaw.slice(0, 10);
         const endDay = endRaw ? endRaw.slice(0, 10) : shiftIsoDate(startDay, 1);
         return isoDate >= startDay && isoDate < endDay;
@@ -870,20 +863,20 @@
       dayEnd.setDate(dayEnd.getDate() + 1);
 
       const dayEvents = gcalEvents.filter((ev) => eventOccursOnIsoDate(ev, isoDate));
-      const allDayMine = dayEvents.filter((ev) => ev._source !== 'fiancee' && ev.start?.date && !ev.start?.dateTime);
-      const allDayFiancee = dayEvents.filter((ev) => ev._source === 'fiancee' && ev.start?.date && !ev.start?.dateTime);
+      const allDayEvents = dayEvents.filter((ev) => ev.start?.date && !ev.start?.dateTime);
 
-      const renderAllDayChip = (ev, isFiancee) => `
-        <div class="flex items-center justify-between gap-1.5 rounded-md px-2 py-1 border ${isFiancee ? 'bg-rose-500/20 border-rose-400/40 text-rose-100' : 'bg-accent/25 border-accent/40 text-ink'}">
-          <span class="truncate font-medium">${escapeHtml(ev.summary || '(No title)')}</span>
-          ${isFiancee ? '' : `<button type="button" data-del-ev="${escapeHtml(ev.id)}" class="text-muted hover:text-ink shrink-0" title="Delete event">×</button>`}
-        </div>
-      `;
+      const renderAllDayChip = (ev) => {
+        const isFiancee = ev._source === 'fiancee';
+        return `
+          <div class="flex items-center justify-between gap-1.5 rounded-md px-2 py-1 border ${isFiancee ? 'bg-purple-600/30 border-purple-400/50 text-purple-100' : 'bg-accent/25 border-accent/40 text-ink'}">
+            <span class="truncate font-medium">${escapeHtml(ev.summary || '(No title)')}</span>
+            ${isFiancee ? '' : `<button type="button" data-del-ev="${escapeHtml(ev.id)}" class="text-muted hover:text-ink shrink-0" title="Delete event">×</button>`}
+          </div>
+        `;
+      };
 
-      document.getElementById('timeline-allday-mine').innerHTML =
-        allDayMine.map((ev) => renderAllDayChip(ev, false)).join('') || `<span class="text-muted/60 italic">None</span>`;
-      document.getElementById('timeline-allday-fiancee').innerHTML =
-        allDayFiancee.map((ev) => renderAllDayChip(ev, true)).join('') || `<span class="text-muted/60 italic">None</span>`;
+      document.getElementById('timeline-allday-all').innerHTML =
+        allDayEvents.map(renderAllDayChip).join('') || `<span class="text-muted/60 italic">No all-day events</span>`;
 
       const totalHours = TIMELINE_END_HOUR - TIMELINE_START_HOUR;
       const container = document.getElementById('timeline-hours-container');
@@ -893,62 +886,67 @@
       for (let h = TIMELINE_START_HOUR; h < TIMELINE_END_HOUR; h++) {
         const topPx = (h - TIMELINE_START_HOUR) * HOUR_ROW_HEIGHT;
         html += `
-          <div style="position:absolute; top:${topPx}px; left:0; right:0; height:${HOUR_ROW_HEIGHT}px;" class="grid grid-cols-[58px_1fr_1fr] border-b border-line/60 pointer-events-none">
+          <div style="position:absolute; top:${topPx}px; left:0; right:0; height:${HOUR_ROW_HEIGHT}px;" class="grid grid-cols-[58px_1fr] border-b border-line/60 pointer-events-none">
             <div class="px-2 pt-1 text-[11px] font-medium text-muted text-right pr-2.5 border-r border-line">${formatHourLabel(h)}</div>
-            <div class="border-r border-line"></div>
             <div></div>
           </div>
         `;
       }
 
-      const renderColumnTimedEvents = (sourceTag, colStartFraction, colWidthFraction) => {
-        const isFiancee = sourceTag === 'fiancee';
-        const timed = dayEvents.filter((ev) => (ev._source || 'mine') === sourceTag && ev.start?.dateTime);
-
-        return timed.map((ev) => {
+      // Single unified column: sort longer events first so shorter overlapping events layer cleanly on top
+      const timed = dayEvents
+        .filter((ev) => ev.start?.dateTime)
+        .map((ev) => {
           const rawStart = new Date(ev.start.dateTime);
           const rawEnd = ev.end?.dateTime ? new Date(ev.end.dateTime) : new Date(rawStart.getTime() + 60 * 60000);
+          return { ev, rawStart, rawEnd, durationMs: rawEnd.getTime() - rawStart.getTime() };
+        })
+        .sort((a, b) => {
+          if (b.durationMs !== a.durationMs) return b.durationMs - a.durationMs;
+          return a.rawStart.getTime() - b.rawStart.getTime();
+        });
 
-          const clampedStart = rawStart < dayStart ? dayStart : rawStart;
-          const clampedEnd = rawEnd > dayEnd ? dayEnd : rawEnd;
+      timed.forEach(({ ev, rawStart, rawEnd }, idx) => {
+        const isFiancee = ev._source === 'fiancee';
+        const clampedStart = rawStart < dayStart ? dayStart : rawStart;
+        const clampedEnd = rawEnd > dayEnd ? dayEnd : rawEnd;
 
-          const startHoursFromDay = clampedStart.getHours() + clampedStart.getMinutes() / 60;
-          const endHoursFromDay = (clampedEnd.getTime() === dayEnd.getTime())
-            ? 24
-            : clampedEnd.getHours() + clampedEnd.getMinutes() / 60;
+        const startHoursFromDay = clampedStart.getHours() + clampedStart.getMinutes() / 60;
+        const endHoursFromDay = (clampedEnd.getTime() === dayEnd.getTime())
+          ? 24
+          : clampedEnd.getHours() + clampedEnd.getMinutes() / 60;
 
-          const topHour = Math.max(TIMELINE_START_HOUR, startHoursFromDay);
-          const bottomHour = Math.min(TIMELINE_END_HOUR, endHoursFromDay);
-          if (bottomHour <= topHour) return '';
+        const topHour = Math.max(TIMELINE_START_HOUR, startHoursFromDay);
+        const bottomHour = Math.min(TIMELINE_END_HOUR, endHoursFromDay);
+        if (bottomHour <= topHour) return;
 
-          const topPx = (topHour - TIMELINE_START_HOUR) * HOUR_ROW_HEIGHT;
-          const heightPx = Math.max(24, (bottomHour - topHour) * HOUR_ROW_HEIGHT - 2);
+        const topPx = (topHour - TIMELINE_START_HOUR) * HOUR_ROW_HEIGHT;
+        const heightPx = Math.max(26, (bottomHour - topHour) * HOUR_ROW_HEIGHT - 2);
 
-          const timeLabel = `${formatShortTime(rawStart)} – ${formatShortTime(rawEnd)}`;
-          const blockClasses = isFiancee
-            ? 'bg-purple-700/80 border-purple-300/40 text-white'
-            : 'bg-[#0075FF]/85 border-sky-300/40 text-white';
+        const timeLabel = `${formatShortTime(rawStart)} – ${formatShortTime(rawEnd)}`;
+        const blockClasses = isFiancee
+          ? 'bg-purple-700/90 border-purple-300/50 text-white'
+          : 'bg-[#0075FF]/90 border-sky-300/50 text-white';
 
-          return `
-            <div
-              style="position:absolute; top:${topPx + 1}px; height:${heightPx}px; left:calc(58px + (100% - 58px) * ${colStartFraction} + 4px); width:calc((100% - 58px) * ${colWidthFraction} - 8px);"
-              class="rounded-lg border ${blockClasses} px-2.5 py-1.5 text-[11px] leading-snug shadow-md overflow-hidden z-10 flex flex-col justify-between"
-            >
-              <div class="min-w-0">
-                <div class="flex items-start justify-between gap-1">
-                  <span class="font-bold truncate">${escapeHtml(ev.summary || '(No title)')}</span>
-                  ${isFiancee ? '' : `<button type="button" data-del-ev="${escapeHtml(ev.id)}" class="text-white/80 hover:text-white font-bold shrink-0 leading-none" title="Delete event">×</button>`}
-                </div>
-                <div class="text-[10px] opacity-90">${escapeHtml(timeLabel)}</div>
-                ${ev.location ? `<div class="text-[10px] opacity-80 truncate">${escapeHtml(ev.location)}</div>` : ''}
+        // Slightly inset layered shorter events so background block peeks out nicely
+        const leftInset = idx > 0 ? Math.min(20, idx * 8) : 0;
+
+        html += `
+          <div
+            style="position:absolute; top:${topPx + 1}px; height:${heightPx}px; left:calc(58px + 6px + ${leftInset}px); right:8px; z-index:${10 + idx};"
+            class="rounded-lg border ${blockClasses} px-2.5 py-1.5 text-[11px] leading-snug shadow-lg overflow-hidden flex flex-col justify-between"
+          >
+            <div class="min-w-0">
+              <div class="flex items-start justify-between gap-1">
+                <span class="font-bold truncate">${escapeHtml(ev.summary || '(No title)')}</span>
+                ${isFiancee ? '' : `<button type="button" data-del-ev="${escapeHtml(ev.id)}" class="text-white/80 hover:text-white font-bold shrink-0 leading-none" title="Delete event">×</button>`}
               </div>
+              <div class="text-[10px] opacity-90">${escapeHtml(timeLabel)}</div>
+              ${ev.location ? `<div class="text-[10px] opacity-80 truncate">${escapeHtml(ev.location)}</div>` : ''}
             </div>
-          `;
-        }).join('');
-      };
-
-      html += renderColumnTimedEvents('mine', 0, 0.5);
-      html += renderColumnTimedEvents('fiancee', 0.5, 0.5);
+          </div>
+        `;
+      });
 
       container.innerHTML = html;
 
@@ -1452,12 +1450,12 @@
         const isToday = isoDate === todayIso;
 
         return `
-          <div data-open-day="${isoDate}" class="group cursor-pointer rounded-xl border border-line ${inMonth ? 'bg-canvas hover:border-accent/60' : 'bg-subtle/50 opacity-50'} p-2.5 min-h-[115px] flex flex-col gap-1.5 transition">
+          <div role="button" tabindex="0" data-open-day="${isoDate}" class="group cursor-pointer rounded-xl border border-line ${inMonth ? 'bg-canvas hover:border-accent/60' : 'bg-subtle/50 opacity-50'} p-2.5 min-h-[115px] flex flex-col gap-1.5 transition">
             <div class="flex items-center justify-between">
               <span class="inline-flex items-center justify-center text-xs font-semibold ${isToday ? 'w-6 h-6 rounded-full bg-accent text-white' : 'text-ink'}">${date.getDate()}</span>
               <button type="button" data-add-cal="${isoDate}" class="opacity-0 group-hover:opacity-100 focus:opacity-100 text-xs font-semibold w-5 h-5 rounded-full hover:bg-surface border border-transparent hover:border-line flex items-center justify-center transition" title="Add event">+</button>
             </div>
-            <div class="space-y-1 overflow-y-auto">
+            <div class="space-y-1 overflow-y-auto pointer-events-none">
               ${dayEvents.map((ev) => {
                 const isFiancee = ev._source === 'fiancee';
                 const timePrefix = ev.start?.dateTime
@@ -1469,7 +1467,7 @@
                 return `
                   <div class="flex items-start justify-between gap-1 rounded-md border ${pillStyle} px-1.5 py-1 text-[11px] leading-tight">
                     <span class="truncate" title="${escapeHtml((isFiancee ? 'Brianna: ' : '') + timePrefix + (ev.summary || ''))}">${timePrefix ? `<span class="opacity-70">${escapeHtml(timePrefix)}</span>` : ''}${escapeHtml(ev.summary || '(No title)')}</span>
-                    ${isFiancee ? '' : `<button type="button" data-del-ev="${escapeHtml(ev.id)}" class="text-muted hover:text-ink shrink-0" title="Delete from Google Calendar">×</button>`}
+                    ${isFiancee ? '' : `<button type="button" data-del-ev="${escapeHtml(ev.id)}" class="pointer-events-auto text-muted hover:text-ink shrink-0" title="Delete from Google Calendar">×</button>`}
                   </div>
                 `;
               }).join('')}
@@ -1481,6 +1479,12 @@
       grid.querySelectorAll('[data-open-day]').forEach((cell) => {
         cell.addEventListener('click', () => {
           openDayTimeline(cell.dataset.openDay);
+        });
+        cell.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openDayTimeline(cell.dataset.openDay);
+          }
         });
       });
 
