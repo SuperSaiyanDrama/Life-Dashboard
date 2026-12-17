@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060B26" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Life Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,6 +29,12 @@
     };
   </script>
   <style>
+    html, body {
+      background-color: #060B26;
+      overscroll-behavior: none;
+      overscroll-behavior-y: none;
+      min-height: 100%;
+    }
     body {
       background:
         radial-gradient(circle at 12% 10%, rgba(0, 117, 255, 0.28), transparent 40%),
@@ -63,6 +71,13 @@
     input, select, textarea {
       color: #FFFFFF;
       color-scheme: dark;
+      max-width: 100%;
+    }
+    input[type="date"], input[type="time"] {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+      -webkit-appearance: none;
     }
     input::placeholder, textarea::placeholder {
       color: #718096;
@@ -213,9 +228,9 @@
         </div>
       </div>
 
-      <div class="panel p-2 sm:p-5">
+      <div class="panel p-1 sm:p-5 -mx-1 sm:mx-0">
         <div class="w-full sm:min-w-[700px]">
-          <div class="grid grid-cols-7 gap-1 sm:gap-2 mb-1.5 sm:mb-2 px-0.5 sm:px-1">
+          <div class="grid grid-cols-7 gap-px sm:gap-2 mb-1 sm:mb-2 px-0.5 sm:px-1">
             <div class="text-[11px] sm:text-xs font-semibold text-muted text-center"><span class="sm:hidden">M</span><span class="hidden sm:inline">Mon</span></div>
             <div class="text-[11px] sm:text-xs font-semibold text-muted text-center"><span class="sm:hidden">T</span><span class="hidden sm:inline">Tue</span></div>
             <div class="text-[11px] sm:text-xs font-semibold text-muted text-center"><span class="sm:hidden">W</span><span class="hidden sm:inline">Wed</span></div>
@@ -224,7 +239,7 @@
             <div class="text-[11px] sm:text-xs font-semibold text-muted text-center"><span class="sm:hidden">S</span><span class="hidden sm:inline">Sat</span></div>
             <div class="text-[11px] sm:text-xs font-semibold text-muted text-center"><span class="sm:hidden">S</span><span class="hidden sm:inline">Sun</span></div>
           </div>
-          <div id="calendar-grid" class="grid grid-cols-7 gap-1 sm:gap-2"></div>
+          <div id="calendar-grid" class="grid grid-cols-7 gap-px sm:gap-2"></div>
         </div>
       </div>
     </section>
@@ -264,44 +279,44 @@
       </div>
     </div>
 
-    <!-- ADD EVENT MODAL -->
+    <!-- ADD EVENT MODAL (Mobile-friendly stacked fields, side-by-side on desktop) -->
     <div id="event-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div class="panel w-full max-w-sm p-6 space-y-4">
+      <div class="panel w-full max-w-sm p-5 sm:p-6 space-y-4 overflow-hidden">
         <div class="flex items-center justify-between">
           <h3 class="text-base font-bold">New Calendar Event</h3>
-          <button type="button" id="close-event-modal" class="text-muted hover:text-ink text-lg leading-none">×</button>
+          <button type="button" id="close-event-modal" class="w-8 h-8 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-subtle text-lg leading-none">×</button>
         </div>
-        <form id="event-modal-form" class="space-y-3.5">
-          <div>
+        <form id="event-modal-form" class="space-y-3.5 w-full min-w-0">
+          <div class="w-full min-w-0">
             <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Title</label>
-            <input id="event-title-input" type="text" required placeholder="e.g. Gym, Dentist, Dinner" class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2 text-sm focus:outline-none focus:border-accent" />
+            <input id="event-title-input" type="text" required placeholder="e.g. Gym, Dentist, Dinner" class="w-full min-w-0 rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm focus:outline-none focus:border-accent" />
           </div>
-          <div>
+          <div class="w-full min-w-0">
             <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Date</label>
-            <input id="event-date-input" type="date" required class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2 text-sm focus:outline-none focus:border-accent" />
+            <input id="event-date-input" type="date" required class="w-full min-w-0 rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm focus:outline-none focus:border-accent" />
           </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full min-w-0">
+            <div class="w-full min-w-0">
               <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Start Time</label>
-              <input id="event-start-time-input" type="time" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-accent" />
+              <input id="event-start-time-input" type="time" class="w-full min-w-0 rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm focus:outline-none focus:border-accent" />
             </div>
-            <div>
+            <div class="w-full min-w-0">
               <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">End Time</label>
-              <input id="event-end-time-input" type="time" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-accent" />
+              <input id="event-end-time-input" type="time" class="w-full min-w-0 rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm focus:outline-none focus:border-accent" />
             </div>
           </div>
-          <div>
+          <div class="w-full min-w-0">
             <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Repeat</label>
-            <select id="event-repeat-input" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-accent">
+            <select id="event-repeat-input" class="w-full min-w-0 rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm focus:outline-none focus:border-accent">
               <option value="never" selected>Never</option>
               <option value="weekly">Every week</option>
               <option value="biweekly">Every 2 weeks</option>
               <option value="yearly">Yearly</option>
             </select>
           </div>
-          <div class="flex justify-end gap-2 pt-1">
-            <button type="button" id="cancel-event-modal" class="px-4 py-2 rounded-xl border border-line text-xs font-semibold hover:bg-subtle">Cancel</button>
-            <button type="submit" id="save-event-modal-btn" class="px-4 py-2 rounded-xl bg-ink text-white text-xs font-semibold hover:opacity-90">Save Event</button>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="cancel-event-modal" class="px-4 py-2.5 rounded-xl border border-line text-xs font-semibold hover:bg-subtle">Cancel</button>
+            <button type="submit" id="save-event-modal-btn" class="px-5 py-2.5 rounded-xl bg-ink text-white text-xs font-semibold hover:opacity-90">Save Event</button>
           </div>
         </form>
       </div>
@@ -1496,29 +1511,33 @@
       grid.innerHTML = cells.map(({ date, isoDate, inMonth }) => {
         const dayEvents = gcalEvents.filter((ev) => eventOccursOnIsoDate(ev, isoDate));
         const isToday = isoDate === todayIso;
+        const maxMobileVisible = 3;
+        const extraMobileCount = Math.max(0, dayEvents.length - maxMobileVisible);
 
         return `
-          <div role="button" tabindex="0" data-open-day="${isoDate}" class="group cursor-pointer rounded-lg sm:rounded-xl border border-line ${inMonth ? 'bg-canvas hover:border-accent/60' : 'bg-subtle/50 opacity-50'} p-1 sm:p-2.5 min-h-[68px] sm:min-h-[115px] flex flex-col gap-1 sm:gap-1.5 transition overflow-hidden">
-            <div class="flex items-center justify-between">
-              <span class="inline-flex items-center justify-center text-[11px] sm:text-xs font-semibold ${isToday ? 'w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-accent text-white' : 'text-ink'}">${date.getDate()}</span>
+          <div role="button" tabindex="0" data-open-day="${isoDate}" class="group cursor-pointer rounded-md sm:rounded-xl border border-line/70 sm:border-line ${inMonth ? 'bg-canvas hover:border-accent/60' : 'bg-subtle/40 opacity-50'} px-0.5 py-1 sm:p-2.5 min-h-[96px] sm:min-h-[115px] flex flex-col gap-0.5 sm:gap-1.5 transition overflow-hidden">
+            <div class="flex items-center justify-center sm:justify-between">
+              <span class="inline-flex items-center justify-center text-[11px] sm:text-xs font-bold sm:font-semibold ${isToday ? 'w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-accent text-white' : 'text-ink'}">${date.getDate()}</span>
               <button type="button" data-add-cal="${isoDate}" class="hidden sm:flex opacity-0 group-hover:opacity-100 focus:opacity-100 text-xs font-semibold w-5 h-5 rounded-full hover:bg-surface border border-transparent hover:border-line items-center justify-center transition" title="Add event">+</button>
             </div>
-            <div class="space-y-0.5 sm:space-y-1 overflow-hidden pointer-events-none">
-              ${dayEvents.map((ev) => {
+            <div class="space-y-0.5 sm:space-y-1 overflow-hidden pointer-events-none flex-1">
+              ${dayEvents.map((ev, i) => {
                 const isFiancee = ev._source === 'fiancee';
                 const timePrefix = ev.start?.dateTime
                   ? new Date(ev.start.dateTime).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).replace(':00', '') + ' '
                   : '';
                 const pillStyle = isFiancee
-                  ? 'bg-rose-500/20 border-rose-400/40 text-rose-100'
-                  : 'bg-surface border-line text-ink';
+                  ? 'bg-rose-500/25 border-rose-400/40 text-rose-100'
+                  : 'bg-[#0075FF]/25 sm:bg-surface border-[#0075FF]/40 sm:border-line text-ink';
+                const mobileHideClass = i >= maxMobileVisible ? 'hidden sm:flex' : 'flex';
                 return `
-                  <div class="flex items-start justify-between gap-0.5 sm:gap-1 rounded border ${pillStyle} px-1 sm:px-1.5 py-0.5 sm:py-1 text-[9px] sm:text-[11px] leading-tight">
-                    <span class="truncate" title="${escapeHtml((isFiancee ? 'Brianna: ' : '') + timePrefix + (ev.summary || ''))}">${timePrefix ? `<span class="hidden sm:inline opacity-70">${escapeHtml(timePrefix)}</span>` : ''}${escapeHtml(ev.summary || '(No title)')}</span>
+                  <div class="${mobileHideClass} items-start justify-between gap-0.5 sm:gap-1 rounded border ${pillStyle} px-0.5 sm:px-1.5 py-0.5 sm:py-1 text-[9.5px] sm:text-[11px] leading-[1.15] sm:leading-tight">
+                    <span class="truncate font-medium sm:font-normal" title="${escapeHtml((isFiancee ? 'Brianna: ' : '') + timePrefix + (ev.summary || ''))}">${timePrefix ? `<span class="hidden sm:inline opacity-70">${escapeHtml(timePrefix)}</span>` : ''}${escapeHtml(ev.summary || '(No title)')}</span>
                     ${isFiancee ? '' : `<button type="button" data-del-ev="${escapeHtml(ev.id)}" class="hidden sm:inline pointer-events-auto text-muted hover:text-ink shrink-0" title="Delete from Google Calendar">×</button>`}
                   </div>
                 `;
               }).join('')}
+              ${extraMobileCount > 0 ? `<div class="sm:hidden text-[8.5px] font-semibold text-muted text-center leading-none pt-0.5">+${extraMobileCount}</div>` : ''}
             </div>
           </div>
         `;
