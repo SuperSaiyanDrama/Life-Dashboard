@@ -279,39 +279,9 @@
         </div>
       </div>
 
-      <!-- Main Grid: Spending Form (Left) | Monthly Bills (Middle) | Debt Left Over + Income (Right) -->
+      <!-- Main 3-Column Grid: Col 1 = Monthly Bills | Col 2 = Debt Left Over + Savings/Card Debt + Income | Col 3 = Spending -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <!-- Spending Card -->
-        <div class="panel p-5 sm:p-6 lg:col-span-4 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-bold">Spending</h3>
-            <span id="spending-card-total" class="text-xs font-semibold text-muted">$0.00</span>
-          </div>
-
-          <form id="money-expense-form" class="space-y-3">
-            <div class="grid grid-cols-2 gap-2">
-              <input id="exp-amount" type="number" step="0.01" min="0.01" required placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm font-semibold focus:outline-none focus:border-ink" />
-              <input id="exp-desc" type="text" placeholder="What for (optional)" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-ink" />
-            </div>
-            <input id="exp-date" type="date" required class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-ink" />
-
-            <!-- Excel Category Pills -->
-            <div class="space-y-1.5">
-              <span class="block text-[11px] font-semibold uppercase tracking-wider text-muted">Category</span>
-              <div id="category-pills" class="flex flex-wrap gap-1.5"></div>
-            </div>
-
-            <!-- Payment Method Pills -->
-            <div class="space-y-1.5">
-              <span class="block text-[11px] font-semibold uppercase tracking-wider text-muted">Payment Method</span>
-              <div id="payment-pills" class="flex flex-wrap gap-1.5"></div>
-            </div>
-
-            <button type="submit" class="w-full rounded-xl bg-ink text-white py-2.5 text-sm font-semibold hover:opacity-90 transition">Add expense</button>
-          </form>
-        </div>
-
-        <!-- Monthly Bills Card (Expands to show all bills without scrolling) -->
+        <!-- Column 1: Monthly Bills Card -->
         <div class="panel p-5 sm:p-6 lg:col-span-4 space-y-4">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -340,7 +310,7 @@
           <div id="money-bills-list" class="divide-y divide-line"></div>
         </div>
 
-        <!-- Right Column: Debt Left Over (Directly Above Income) + Income -->
+        <!-- Column 2: Debt Left Over + Savings & Card Debt Summary + Income -->
         <div class="lg:col-span-4 space-y-4">
           <!-- Debt Left Over From Previous Month Card -->
           <div class="panel p-5 sm:p-6 space-y-4">
@@ -357,6 +327,45 @@
                 <span class="text-[11px] font-semibold text-muted">Discover Carryover</span>
                 <input id="debt-discover" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
               </label>
+            </div>
+          </div>
+
+          <!-- New Summary Card: Savings & Credit Card Balances -->
+          <div class="panel p-5 sm:p-6 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold">Savings &amp; Card Debt</h3>
+              <button id="toggle-add-transfer" class="w-7 h-7 rounded-full bg-ink text-white flex items-center justify-center text-sm font-semibold hover:opacity-90" title="Add savings or card payment">+</button>
+            </div>
+
+            <form id="money-transfer-form" class="hidden space-y-2 p-3 rounded-xl bg-canvas border border-line">
+              <div class="grid grid-cols-2 gap-2">
+                <select id="tr-type" class="rounded-lg border border-line bg-surface px-2 py-1.5 text-xs font-semibold focus:outline-none focus:border-ink">
+                  <option value="Savings">Savings</option>
+                  <option value="Chase Payment">Chase Payment</option>
+                  <option value="Discover Payment">Discover Payment</option>
+                </select>
+                <input id="tr-amount" type="number" step="0.01" min="0.01" required placeholder="Amount ($)" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-ink" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="tr-date" type="date" class="rounded-lg border border-line bg-surface px-2 py-1.5 text-xs focus:outline-none focus:border-ink" />
+                <input id="tr-note" type="text" placeholder="Note (optional)" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-ink" />
+              </div>
+              <button type="submit" class="w-full rounded-lg bg-ink text-white py-1.5 text-xs font-semibold">Save entry</button>
+            </form>
+
+            <div class="space-y-2 text-xs sm:text-sm">
+              <div class="flex items-center justify-between py-1.5 border-b border-line">
+                <span class="text-muted font-medium">Sent to Savings</span>
+                <span id="summary-savings-total" class="font-bold text-ink">$0.00</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5 border-b border-line">
+                <span class="text-muted font-medium">Chase Card Debt</span>
+                <span id="summary-chase-debt" class="font-bold">$0.00</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5">
+                <span class="text-muted font-medium">Discover Card Debt</span>
+                <span id="summary-discover-debt" class="font-bold">$0.00</span>
+              </div>
             </div>
           </div>
 
@@ -378,6 +387,36 @@
 
             <div id="money-income-list" class="divide-y divide-line max-h-96 overflow-y-auto"></div>
           </div>
+        </div>
+
+        <!-- Column 3: Spending Card -->
+        <div class="panel p-5 sm:p-6 lg:col-span-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold">Spending</h3>
+            <span id="spending-card-total" class="text-xs font-semibold text-muted">$0.00</span>
+          </div>
+
+          <form id="money-expense-form" class="space-y-3">
+            <div class="grid grid-cols-2 gap-2">
+              <input id="exp-amount" type="number" step="0.01" min="0.01" required placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm font-semibold focus:outline-none focus:border-ink" />
+              <input id="exp-desc" type="text" placeholder="What for (optional)" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-ink" />
+            </div>
+            <input id="exp-date" type="date" required class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-ink" />
+
+            <!-- Excel Category Pills -->
+            <div class="space-y-1.5">
+              <span class="block text-[11px] font-semibold uppercase tracking-wider text-muted">Category</span>
+              <div id="category-pills" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <!-- Payment Method Pills -->
+            <div class="space-y-1.5">
+              <span class="block text-[11px] font-semibold uppercase tracking-wider text-muted">Payment Method</span>
+              <div id="payment-pills" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <button type="submit" class="w-full rounded-xl bg-ink text-white py-2.5 text-sm font-semibold hover:opacity-90 transition">Add expense</button>
+          </form>
         </div>
       </div>
 
@@ -438,7 +477,7 @@
         </div>
       </div>
 
-      <!-- Full-Width Expenses List Directly Under Account Balances -->
+      <!-- Expenses This Month Card -->
       <div class="panel p-5 sm:p-6 space-y-3">
         <div class="flex items-center justify-between">
           <div>
@@ -448,6 +487,18 @@
           <span id="expenses-table-total" class="text-sm font-bold">$0.00</span>
         </div>
         <div id="money-expense-list" class="divide-y divide-line max-h-96 overflow-y-auto"></div>
+      </div>
+
+      <!-- Lowest Card: Savings & Credit Card Payments List -->
+      <div class="panel p-5 sm:p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-bold">Savings &amp; Card Payments</h3>
+            <p class="text-xs text-muted">Money sent to savings and payments toward Chase &amp; Discover</p>
+          </div>
+          <span id="transfers-table-total" class="text-sm font-bold">$0.00</span>
+        </div>
+        <div id="money-transfers-list" class="divide-y divide-line max-h-96 overflow-y-auto"></div>
       </div>
     </section>
 
@@ -528,6 +579,7 @@
         income: [],
         bills: [],
         expenses: [],
+        transfers: [],
         debtCarryover: { chase: 0, discover: 0 },
         accounts: {
           ccuChecking: 0,
@@ -587,8 +639,10 @@
     const eventDurationInput = document.getElementById('event-duration-input');
     const saveEventModalBtn = document.getElementById('save-event-modal-btn');
 
-    document.getElementById('exp-date').value = toLocalIsoDate(new Date());
-    document.getElementById('inc-date').value = toLocalIsoDate(new Date());
+    const todayIsoStr = toLocalIsoDate(new Date());
+    document.getElementById('exp-date').value = todayIsoStr;
+    document.getElementById('inc-date').value = todayIsoStr;
+    document.getElementById('tr-date').value = todayIsoStr;
 
     function getMonthKey(d) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
@@ -634,6 +688,7 @@
       if (!Array.isArray(m.income)) m.income = [];
       if (!Array.isArray(m.bills)) m.bills = [];
       if (!Array.isArray(m.expenses)) m.expenses = [];
+      if (!Array.isArray(m.transfers)) m.transfers = [];
       if (!m.debtCarryover) m.debtCarryover = { chase: 0, discover: 0 };
       m.accounts = { ...emptyMonthData().accounts, ...(m.accounts || {}) };
       if (created && persistIfNew && currentUser) {
@@ -1016,7 +1071,8 @@
       const inc = m.income.reduce((s, i) => s + Number(i.amount || 0), 0);
       const billsTotal = m.bills.reduce((s, b) => s + Number(b.amount || 0), 0);
       const spendingTotal = m.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
-      const totalOut = billsTotal + spendingTotal;
+      const savingsTotal = m.transfers.filter((t) => t.type === 'Savings').reduce((s, t) => s + Number(t.amount || 0), 0);
+      const totalOut = billsTotal + spendingTotal + savingsTotal;
       const left = inc - totalOut;
 
       document.getElementById('today-budget-left').textContent = fmtMoney(left);
@@ -1156,6 +1212,9 @@
     document.getElementById('toggle-add-income').addEventListener('click', () => {
       document.getElementById('money-income-form').classList.toggle('hidden');
     });
+    document.getElementById('toggle-add-transfer').addEventListener('click', () => {
+      document.getElementById('money-transfer-form').classList.toggle('hidden');
+    });
 
     function renderMoneyPills() {
       const catWrap = document.getElementById('category-pills');
@@ -1183,6 +1242,17 @@
       });
     }
 
+    function styleCardBalanceEl(el, balance) {
+      el.classList.remove('text-red-600', 'text-emerald-600', 'text-ink');
+      if (balance > 0.004) {
+        el.classList.add('text-red-600');
+      } else if (balance < -0.004) {
+        el.classList.add('text-emerald-600');
+      } else {
+        el.classList.add('text-ink');
+      }
+    }
+
     function renderMoney() {
       renderMoneyPills();
       document.getElementById('money-month-label').textContent = moneyViewDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
@@ -1193,9 +1263,15 @@
       const billsPaidTotal = m.bills.filter((b) => b.paid).reduce((s, b) => s + Number(b.amount || 0), 0);
       const billsUnpaidTotal = billsTotal - billsPaidTotal;
       const spendingTotal = m.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
-      const totalOut = billsTotal + spendingTotal;
+      const savingsTotal = m.transfers.filter((t) => t.type === 'Savings').reduce((s, t) => s + Number(t.amount || 0), 0);
+      const chasePaidTotal = m.transfers.filter((t) => t.type === 'Chase Payment').reduce((s, t) => s + Number(t.amount || 0), 0);
+      const discoverPaidTotal = m.transfers.filter((t) => t.type === 'Discover Payment').reduce((s, t) => s + Number(t.amount || 0), 0);
+      const transfersAllTotal = m.transfers.reduce((s, t) => s + Number(t.amount || 0), 0);
+
+      const totalOut = billsTotal + spendingTotal + savingsTotal;
       const left = incomeTotal - totalOut;
 
+      // Top pill totals (expenses + bills per payment method)
       const byCard = { Chase: 0, Discover: 0, Cash: 0 };
       m.expenses.forEach((e) => {
         const key = PAYMENT_METHODS.includes(e.payment) ? e.payment : 'Cash';
@@ -1209,7 +1285,7 @@
         `Chase: ${fmtMoney(byCard.Chase)} • Discover: ${fmtMoney(byCard.Discover)} • Cash: ${fmtMoney(byCard.Cash)}`;
 
       document.getElementById('money-left').textContent = fmtMoney(left);
-      document.getElementById('money-left-meta').textContent = `Income ${fmtMoney(incomeTotal)} − spent ${fmtMoney(totalOut)} (Bills + Spending)`;
+      document.getElementById('money-left-meta').textContent = `Income ${fmtMoney(incomeTotal)} − spent ${fmtMoney(totalOut)} (Bills + Spending + Savings)`;
       document.getElementById('money-summary-income').textContent = fmtMoney(incomeTotal);
       document.getElementById('money-summary-bills').textContent = fmtMoney(billsTotal);
       document.getElementById('money-summary-spending').textContent = fmtMoney(spendingTotal);
@@ -1217,6 +1293,8 @@
       document.getElementById('expenses-table-total').textContent = fmtMoney(spendingTotal);
       document.getElementById('bills-paid-meta').textContent = `${fmtMoney(billsPaidTotal)} paid • ${fmtMoney(billsUnpaidTotal)} unpaid`;
 
+      // Stacked colored percentage bar (Excel categories + Bills)
+      const barBaseTotal = billsTotal + spendingTotal;
       const segments = [];
       if (billsTotal > 0) segments.push({ label: 'Bills', amount: billsTotal, color: BILLS_COLOR });
       EXCEL_CATEGORIES.forEach((c) => {
@@ -1226,13 +1304,13 @@
 
       const barEl = document.getElementById('money-stacked-bar');
       const legendEl = document.getElementById('money-stacked-legend');
-      if (totalOut > 0 && segments.length > 0) {
+      if (barBaseTotal > 0 && segments.length > 0) {
         barEl.innerHTML = segments.map((seg) => {
-          const pct = (seg.amount / totalOut) * 100;
+          const pct = (seg.amount / barBaseTotal) * 100;
           return `<div title="${escapeHtml(seg.label)}: ${fmtMoney(seg.amount)} (${pct.toFixed(1)}%)" style="width:${pct}%; background:${seg.color}; height:100%;"></div>`;
         }).join('');
         legendEl.innerHTML = segments.map((seg) => {
-          const pct = Math.round((seg.amount / totalOut) * 100);
+          const pct = Math.round((seg.amount / barBaseTotal) * 100);
           return `<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:${seg.color}"></span><strong class="text-ink">${escapeHtml(seg.label)}</strong> ${fmtMoney(seg.amount)} (${pct}%)</span>`;
         }).join('');
       } else {
@@ -1240,31 +1318,41 @@
         legendEl.innerHTML = `<span>Add bills or expenses to see the category breakdown bar.</span>`;
       }
 
-      // Full-width Expense list directly under Account Balances
-      const expList = document.getElementById('money-expense-list');
-      expList.innerHTML = m.expenses.map((e) => `
-        <div class="py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm">
-          <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 flex-1 min-w-0">
-            <span class="text-muted shrink-0 w-24">${escapeHtml(e.date || '')}</span>
-            <span class="font-semibold text-ink truncate">${escapeHtml(e.desc || e.category)}</span>
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-canvas border border-line text-muted w-fit">${escapeHtml(e.category)}</span>
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-subtle text-ink font-medium w-fit">${escapeHtml(e.payment || 'Cash')}</span>
-          </div>
-          <div class="flex items-center gap-3 shrink-0">
-            <span class="font-bold text-ink">${fmtMoney(e.amount)}</span>
-            <button data-del-exp="${e.id}" class="text-muted hover:text-ink text-sm leading-none" title="Delete expense">×</button>
-          </div>
-        </div>
-      `).join('') || `<p class="text-xs text-muted py-4 text-center">No expenses logged this month yet.</p>`;
+      // Debt Left Over (Previous Month)
+      const dc = m.debtCarryover || { chase: 0, discover: 0 };
+      const setVal = (id, v) => {
+        const el = document.getElementById(id);
+        if (el && document.activeElement !== el) el.value = v ?? 0;
+      };
+      const setMoneyVal = (id, v) => {
+        const el = document.getElementById(id);
+        if (el && document.activeElement !== el) el.value = fmtMoney(v ?? 0);
+      };
 
-      expList.querySelectorAll('[data-del-exp]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          m.expenses = m.expenses.filter((x) => x.id !== btn.dataset.delExp);
-          saveState();
-        });
-      });
+      setVal('debt-chase', dc.chase);
+      setVal('debt-discover', dc.discover);
+      const debtCarryoverTotal = Number(dc.chase || 0) + Number(dc.discover || 0);
+      document.getElementById('debt-carryover-total').textContent = fmtMoney(debtCarryoverTotal);
 
-      // Bills list sorted ascending by due date
+      // New Summary Card: Savings + Current Chase & Discover Card Debt (red = owed, green = overpaid)
+      const chaseCurrentDebt = (Number(dc.chase || 0) + byCard.Chase) - chasePaidTotal;
+      const discoverCurrentDebt = (Number(dc.discover || 0) + byCard.Discover) - discoverPaidTotal;
+
+      document.getElementById('summary-savings-total').textContent = fmtMoney(savingsTotal);
+
+      const chaseDebtEl = document.getElementById('summary-chase-debt');
+      chaseDebtEl.textContent = chaseCurrentDebt < -0.004
+        ? `${fmtMoney(Math.abs(chaseCurrentDebt))} credit`
+        : fmtMoney(chaseCurrentDebt);
+      styleCardBalanceEl(chaseDebtEl, chaseCurrentDebt);
+
+      const discoverDebtEl = document.getElementById('summary-discover-debt');
+      discoverDebtEl.textContent = discoverCurrentDebt < -0.004
+        ? `${fmtMoney(Math.abs(discoverCurrentDebt))} credit`
+        : fmtMoney(discoverCurrentDebt);
+      styleCardBalanceEl(discoverDebtEl, discoverCurrentDebt);
+
+      // Bills list sorted ascending by due date (no scroll bar, expands to fit all)
       const sortedBills = [...m.bills].sort((a, b) => {
         const diff = parseDueDay(a.due) - parseDueDay(b.due);
         return diff !== 0 ? diff : String(a.name || '').localeCompare(String(b.name || ''));
@@ -1329,21 +1417,7 @@
         });
       });
 
-      const dc = m.debtCarryover || { chase: 0, discover: 0 };
-      const setVal = (id, v) => {
-        const el = document.getElementById(id);
-        if (el && document.activeElement !== el) el.value = v ?? 0;
-      };
-      const setMoneyVal = (id, v) => {
-        const el = document.getElementById(id);
-        if (el && document.activeElement !== el) el.value = fmtMoney(v ?? 0);
-      };
-
-      setVal('debt-chase', dc.chase);
-      setVal('debt-discover', dc.discover);
-      const debtCarryoverTotal = Number(dc.chase || 0) + Number(dc.discover || 0);
-      document.getElementById('debt-carryover-total').textContent = fmtMoney(debtCarryoverTotal);
-
+      // Account Balances (Total Cash excludes Penelope & Cecilia; Net Worth = Total Cash + 401(K) - Debt Left Over)
       const acc = m.accounts;
       setMoneyVal('acc-ccu-checking', acc.ccuChecking);
       setMoneyVal('acc-ccu-funds', acc.ccuFunds);
@@ -1369,6 +1443,60 @@
 
       document.getElementById('accounts-total-cash').textContent = fmtMoney(totalCash);
       document.getElementById('acc-networth-display').textContent = fmtMoney(netWorth);
+
+      // Expenses This Month list
+      const expList = document.getElementById('money-expense-list');
+      expList.innerHTML = m.expenses.map((e) => `
+        <div class="py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 flex-1 min-w-0">
+            <span class="text-muted shrink-0 w-24">${escapeHtml(e.date || '')}</span>
+            <span class="font-semibold text-ink truncate">${escapeHtml(e.desc || e.category)}</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-canvas border border-line text-muted w-fit">${escapeHtml(e.category)}</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-subtle text-ink font-medium w-fit">${escapeHtml(e.payment || 'Cash')}</span>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="font-bold text-ink">${fmtMoney(e.amount)}</span>
+            <button data-del-exp="${e.id}" class="text-muted hover:text-ink text-sm leading-none" title="Delete expense">×</button>
+          </div>
+        </div>
+      `).join('') || `<p class="text-xs text-muted py-4 text-center">No expenses logged this month yet.</p>`;
+
+      expList.querySelectorAll('[data-del-exp]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          m.expenses = m.expenses.filter((x) => x.id !== btn.dataset.delExp);
+          saveState();
+        });
+      });
+
+      // Lowest Card: Savings & Card Payments list (sorted by date)
+      document.getElementById('transfers-table-total').textContent = fmtMoney(transfersAllTotal);
+      const sortedTransfers = [...m.transfers].sort((a, b) => {
+        const da = a.date || '9999-12-31';
+        const db = b.date || '9999-12-31';
+        return da.localeCompare(db);
+      });
+
+      const trList = document.getElementById('money-transfers-list');
+      trList.innerHTML = sortedTransfers.map((t) => `
+        <div class="py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 flex-1 min-w-0">
+            <span class="text-muted shrink-0 w-24">${escapeHtml(t.date || '')}</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-subtle text-ink font-semibold w-fit">${escapeHtml(t.type || 'Savings')}</span>
+            <span class="font-medium text-ink truncate">${escapeHtml(t.note || '—')}</span>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="font-bold text-ink">${fmtMoney(t.amount)}</span>
+            <button data-del-tr="${t.id}" class="text-muted hover:text-ink text-sm leading-none" title="Delete entry">×</button>
+          </div>
+        </div>
+      `).join('') || `<p class="text-xs text-muted py-4 text-center">No savings or card payments logged this month yet.</p>`;
+
+      trList.querySelectorAll('[data-del-tr]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          m.transfers = m.transfers.filter((x) => x.id !== btn.dataset.delTr);
+          saveState();
+        });
+      });
     }
 
     document.getElementById('money-expense-form').addEventListener('submit', (e) => {
@@ -1407,6 +1535,20 @@
       m.income.push({ id: String(Date.now()), label, amount, date });
       e.target.reset();
       document.getElementById('inc-date').value = toLocalIsoDate(new Date());
+      saveState();
+    });
+
+    document.getElementById('money-transfer-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const type = document.getElementById('tr-type').value;
+      const amount = Number(document.getElementById('tr-amount').value);
+      const date = document.getElementById('tr-date').value;
+      const note = document.getElementById('tr-note').value.trim();
+      if (!amount || amount <= 0) return;
+      const m = getMoneyData();
+      m.transfers.push({ id: String(Date.now()), type, amount, date, note });
+      e.target.reset();
+      document.getElementById('tr-date').value = toLocalIsoDate(new Date());
       saveState();
     });
 
