@@ -187,7 +187,7 @@
       </div>
     </section>
 
-    <!-- CALENDAR VIEW (Full Month Grid + Google Calendar Two-Way Sync) -->
+    <!-- CALENDAR VIEW (Full Month Grid + Google Calendar Two-Way Sync + View-Only Shared Calendar) -->
     <section id="tab-calendar" class="tab-panel hidden space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
@@ -585,6 +585,8 @@
       measurementId: "G-L46X1G00SH"
     };
 
+    const FIANCEE_CAL_ID = 'briannagphotography@gmail.com';
+
     const app = initializeApp(firebaseConfig);
     try { getAnalytics(app); } catch (_) {}
     const auth = getAuth(app);
@@ -592,6 +594,7 @@
 
     const googleProvider = new GoogleAuthProvider();
     googleProvider.addScope('https://www.googleapis.com/auth/calendar.events');
+    googleProvider.addScope('https://www.googleapis.com/auth/calendar.readonly');
 
     const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
@@ -975,6 +978,23 @@
       return cells;
     }
 
+    async function fetchSingleCalendar(calendarId, timeMin, timeMax, sourceTag) {
+      const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events?singleEvents=true&orderBy=startTime&maxResults=250&timeMin=${encodeURIComponent(timeMin)}&timeMax=${encodeURIComponent(timeMax)}`;
+      const res = await fetch(url, {
+        headers: { Authorization: `Bearer ${googleAccessToken}` }
+      });
+      if (res.status === 401) {
+        const err = new Error('UNAUTHORIZED');
+        err.code = 401;
+        throw err;
+      }
+      if (!res.ok) {
+        throw new Error(`API error (${res.status})`);
+      }
+      const data = await res.json();
+      return (data.items || []).map((ev) => ({ ...ev, _source: sourceTag }));
+    }
+
     async function fetchGoogleCalendarMonth() {
       if (!googleAccessToken) {
         calSyncStatus.textContent = 'Not connected';
@@ -989,24 +1009,32 @@
 
       calSyncStatus.textContent = 'Syncing...';
       try {
-        const url = `https://www.googleapis.com/calendar/v3/calendars/primary/events?singleEvents=true&orderBy=startTime&maxResults=250&timeMin=${encodeURIComponent(timeMin)}&timeMax=${encodeURIComponent(timeMax)}`;
-        const res = await fetch(url, {
-          headers: { Authorization: `Bearer ${googleAccessToken}` }
+        const [myEvents, fianceeEvents] = await Promise.all([
+          fetchSingleCalendar('primary', timeMin, timeMax, 'mine'),
+          fetchSingleCalendar(FIANCEE_CAL_ID, timeMin, timeMax, 'fiancee').catch((err) => {
+            if (err.code === 401) throw err;
+            console.warn('Could not load shared calendar:', err);
+            return [];
+          })
+        ]);
+
+        gcalEvents = [...myEvents, ...fianceeEvents].sort((a, b) => {
+          const sa = a.start?.dateTime || a.start?.date || '';
+          const sb = b.start?.dateTime || b.start?.date || '';
+          return sa.localeCompare(sb);
         });
-        if (res.status === 401) {
+
+        calSyncStatus.textContent = `Synced (${myEvents.length} mine • ${fianceeEvents.length} Brianna)`;
+        document.getElementById('connect-gcal-btn').textContent = 'Reconnect Calendar';
+        renderCalendar();
+      } catch (err) {
+        if (err.code === 401) {
           clearGCalToken();
           calSyncStatus.textContent = 'Session expired';
           document.getElementById('connect-gcal-btn').textContent = 'Connect Calendar';
           renderCalendar();
           return;
         }
-        if (!res.ok) throw new Error(`API error (${res.status})`);
-        const data = await res.json();
-        gcalEvents = data.items || [];
-        calSyncStatus.textContent = `Synced (${gcalEvents.length} events)`;
-        document.getElementById('connect-gcal-btn').textContent = 'Reconnect Calendar';
-        renderCalendar();
-      } catch (err) {
         calSyncStatus.textContent = `Error: ${err.message}`;
         console.error(err);
       }
@@ -1192,13 +1220,17 @@
             </div>
             <div class="space-y-1 overflow-y-auto">
               ${dayEvents.map((ev) => {
+                const isFiancee = ev._source === 'fiancee';
                 const timePrefix = ev.start?.dateTime
                   ? new Date(ev.start.dateTime).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ' '
                   : '';
+                const pillStyle = isFiancee
+                  ? 'bg-rose-500/20 border-rose-400/40 text-rose-100'
+                  : 'bg-surface border-line text-ink';
                 return `
-                  <div class="flex items-start justify-between gap-1 rounded-md bg-surface border border-line px-1.5 py-1 text-[11px] leading-tight">
-                    <span class="truncate" title="${escapeHtml(timePrefix + (ev.summary || ''))}">${timePrefix ? `<span class="text-muted">${escapeHtml(timePrefix)}</span>` : ''}${escapeHtml(ev.summary || '(No title)')}</span>
-                    <button data-del-ev="${escapeHtml(ev.id)}" class="text-muted hover:text-ink shrink-0" title="Delete from Google Calendar">×</button>
+                  <div class="flex items-start justify-between gap-1 rounded-md border ${pillStyle} px-1.5 py-1 text-[11px] leading-tight">
+                    <span class="truncate" title="${escapeHtml((isFiancee ? 'Brianna: ' : '') + timePrefix + (ev.summary || ''))}">${timePrefix ? `<span class="opacity-70">${escapeHtml(timePrefix)}</span>` : ''}${escapeHtml(ev.summary || '(No title)')}</span>
+                    ${isFiancee ? '' : `<button data-del-ev="${escapeHtml(ev.id)}" class="text-muted hover:text-ink shrink-0" title="Delete from Google Calendar">×</button>`}
                   </div>
                 `;
               }).join('')}
