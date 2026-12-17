@@ -279,7 +279,7 @@
         </div>
       </div>
 
-      <!-- Main 3-Column Grid: Col 1 = Monthly Bills | Col 2 = Debt Left Over + Savings/Card Debt + Income | Col 3 = Spending -->
+      <!-- Main 3-Column Grid: Col 1 = Monthly Bills | Col 2 = Savings & Card Debt + Income | Col 3 = Debt Left Over + Spending -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         <!-- Column 1: Monthly Bills Card -->
         <div class="panel p-5 sm:p-6 lg:col-span-4 space-y-4">
@@ -310,27 +310,9 @@
           <div id="money-bills-list" class="divide-y divide-line"></div>
         </div>
 
-        <!-- Column 2: Debt Left Over + Savings & Card Debt Summary + Income -->
+        <!-- Column 2: Savings & Card Debt Summary + Income -->
         <div class="lg:col-span-4 space-y-4">
-          <!-- Debt Left Over From Previous Month Card -->
-          <div class="panel p-5 sm:p-6 space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-base font-bold">Debt Left Over</h3>
-              <span id="debt-carryover-total" class="text-xs font-bold text-ink">$0.00</span>
-            </div>
-            <div class="grid grid-cols-2 gap-3 text-sm">
-              <label class="space-y-1">
-                <span class="text-[11px] font-semibold text-muted">Chase Carryover</span>
-                <input id="debt-chase" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
-              </label>
-              <label class="space-y-1">
-                <span class="text-[11px] font-semibold text-muted">Discover Carryover</span>
-                <input id="debt-discover" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
-              </label>
-            </div>
-          </div>
-
-          <!-- New Summary Card: Savings & Credit Card Balances -->
+          <!-- Savings & Credit Card Balances Summary Card -->
           <div class="panel p-5 sm:p-6 space-y-3.5">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-base font-bold">Savings &amp; Card Debt</h3>
@@ -389,34 +371,55 @@
           </div>
         </div>
 
-        <!-- Column 3: Spending Card -->
-        <div class="panel p-5 sm:p-6 lg:col-span-4 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-bold">Spending</h3>
-            <span id="spending-card-total" class="text-xs font-semibold text-muted">$0.00</span>
+        <!-- Column 3: Debt Left Over + Spending Card -->
+        <div class="lg:col-span-4 space-y-4">
+          <!-- Debt Left Over From Previous Month Card -->
+          <div class="panel p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold">Debt Left Over</h3>
+              <span id="debt-carryover-total" class="text-xs font-bold text-ink">$0.00</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-sm">
+              <label class="space-y-1">
+                <span class="text-[11px] font-semibold text-muted">Chase Carryover</span>
+                <input id="debt-chase" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-[11px] font-semibold text-muted">Discover Carryover</span>
+                <input id="debt-discover" type="number" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 font-semibold focus:outline-none focus:border-ink" />
+              </label>
+            </div>
           </div>
 
-          <form id="money-expense-form" class="space-y-3">
-            <div class="grid grid-cols-2 gap-2">
-              <input id="exp-amount" type="number" step="0.01" min="0.01" required placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm font-semibold focus:outline-none focus:border-ink" />
-              <input id="exp-desc" type="text" placeholder="What for (optional)" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-ink" />
-            </div>
-            <input id="exp-date" type="date" required class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-ink" />
-
-            <!-- Excel Category Pills -->
-            <div class="space-y-1.5">
-              <span class="block text-[11px] font-semibold uppercase tracking-wider text-muted">Category</span>
-              <div id="category-pills" class="flex flex-wrap gap-1.5"></div>
+          <!-- Spending Card -->
+          <div class="panel p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold">Spending</h3>
+              <span id="spending-card-total" class="text-xs font-semibold text-muted">$0.00</span>
             </div>
 
-            <!-- Payment Method Pills -->
-            <div class="space-y-1.5">
-              <span class="block text-[11px] font-semibold uppercase tracking-wider text-muted">Payment Method</span>
-              <div id="payment-pills" class="flex flex-wrap gap-1.5"></div>
-            </div>
+            <form id="money-expense-form" class="space-y-3">
+              <div class="grid grid-cols-2 gap-2">
+                <input id="exp-amount" type="number" step="0.01" min="0.01" required placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm font-semibold focus:outline-none focus:border-ink" />
+                <input id="exp-desc" type="text" placeholder="What for (optional)" class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-ink" />
+              </div>
+              <input id="exp-date" type="date" required class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-ink" />
 
-            <button type="submit" class="w-full rounded-xl bg-ink text-white py-2.5 text-sm font-semibold hover:opacity-90 transition">Add expense</button>
-          </form>
+              <!-- Excel Category Pills -->
+              <div class="space-y-1.5">
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-muted">Category</span>
+                <div id="category-pills" class="flex flex-wrap gap-1.5"></div>
+              </div>
+
+              <!-- Payment Method Pills -->
+              <div class="space-y-1.5">
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-muted">Payment Method</span>
+                <div id="payment-pills" class="flex flex-wrap gap-1.5"></div>
+              </div>
+
+              <button type="submit" class="w-full rounded-xl bg-ink text-white py-2.5 text-sm font-semibold hover:opacity-90 transition">Add expense</button>
+            </form>
+          </div>
         </div>
       </div>
 
@@ -1271,7 +1274,6 @@
       const totalOut = billsTotal + spendingTotal + savingsTotal;
       const left = incomeTotal - totalOut;
 
-      // Top pill totals (expenses + bills per payment method)
       const byCard = { Chase: 0, Discover: 0, Cash: 0 };
       m.expenses.forEach((e) => {
         const key = PAYMENT_METHODS.includes(e.payment) ? e.payment : 'Cash';
@@ -1293,7 +1295,6 @@
       document.getElementById('expenses-table-total').textContent = fmtMoney(spendingTotal);
       document.getElementById('bills-paid-meta').textContent = `${fmtMoney(billsPaidTotal)} paid • ${fmtMoney(billsUnpaidTotal)} unpaid`;
 
-      // Stacked colored percentage bar (Excel categories + Bills)
       const barBaseTotal = billsTotal + spendingTotal;
       const segments = [];
       if (billsTotal > 0) segments.push({ label: 'Bills', amount: billsTotal, color: BILLS_COLOR });
@@ -1318,7 +1319,6 @@
         legendEl.innerHTML = `<span>Add bills or expenses to see the category breakdown bar.</span>`;
       }
 
-      // Debt Left Over (Previous Month)
       const dc = m.debtCarryover || { chase: 0, discover: 0 };
       const setVal = (id, v) => {
         const el = document.getElementById(id);
@@ -1334,7 +1334,6 @@
       const debtCarryoverTotal = Number(dc.chase || 0) + Number(dc.discover || 0);
       document.getElementById('debt-carryover-total').textContent = fmtMoney(debtCarryoverTotal);
 
-      // New Summary Card: Savings + Current Chase & Discover Card Debt (red = owed, green = overpaid)
       const chaseCurrentDebt = (Number(dc.chase || 0) + byCard.Chase) - chasePaidTotal;
       const discoverCurrentDebt = (Number(dc.discover || 0) + byCard.Discover) - discoverPaidTotal;
 
@@ -1352,7 +1351,6 @@
         : fmtMoney(discoverCurrentDebt);
       styleCardBalanceEl(discoverDebtEl, discoverCurrentDebt);
 
-      // Bills list sorted ascending by due date (no scroll bar, expands to fit all)
       const sortedBills = [...m.bills].sort((a, b) => {
         const diff = parseDueDay(a.due) - parseDueDay(b.due);
         return diff !== 0 ? diff : String(a.name || '').localeCompare(String(b.name || ''));
@@ -1388,7 +1386,6 @@
         });
       });
 
-      // Income list sorted ascending by date
       const sortedIncome = [...m.income].sort((a, b) => {
         const da = a.date || '9999-12-31';
         const db = b.date || '9999-12-31';
@@ -1417,7 +1414,6 @@
         });
       });
 
-      // Account Balances (Total Cash excludes Penelope & Cecilia; Net Worth = Total Cash + 401(K) - Debt Left Over)
       const acc = m.accounts;
       setMoneyVal('acc-ccu-checking', acc.ccuChecking);
       setMoneyVal('acc-ccu-funds', acc.ccuFunds);
@@ -1444,7 +1440,6 @@
       document.getElementById('accounts-total-cash').textContent = fmtMoney(totalCash);
       document.getElementById('acc-networth-display').textContent = fmtMoney(netWorth);
 
-      // Expenses This Month list
       const expList = document.getElementById('money-expense-list');
       expList.innerHTML = m.expenses.map((e) => `
         <div class="py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm">
@@ -1468,7 +1463,6 @@
         });
       });
 
-      // Lowest Card: Savings & Card Payments list (sorted by date)
       document.getElementById('transfers-table-total').textContent = fmtMoney(transfersAllTotal);
       const sortedTransfers = [...m.transfers].sort((a, b) => {
         const da = a.date || '9999-12-31';
