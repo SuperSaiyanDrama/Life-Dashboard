@@ -187,7 +187,7 @@
       </div>
     </section>
 
-    <!-- CALENDAR VIEW (Full Month Grid + Google Apps Script Persistent Sync) -->
+    <!-- CALENDAR VIEW (Full Month Grid + Google Calendar Two-Way Sync) -->
     <section id="tab-calendar" class="tab-panel hidden space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
@@ -198,9 +198,9 @@
         </div>
 
         <div class="flex items-center gap-2 flex-wrap">
-          <span id="cal-sync-status" class="text-xs text-muted mr-1">Ready</span>
+          <span id="cal-sync-status" class="text-xs text-muted mr-1">Not connected</span>
           <button id="refresh-gcal-btn" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-surface hover:bg-subtle transition">Refresh</button>
-          <button id="set-script-url-btn" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-surface hover:bg-subtle transition">Script URL</button>
+          <button id="connect-gcal-btn" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-surface hover:bg-subtle transition">Connect Calendar</button>
           <button id="quick-add-event-btn" class="w-8 h-8 rounded-full bg-ink text-white hover:opacity-90 flex items-center justify-center text-base font-semibold transition" title="Add event">+</button>
         </div>
       </div>
@@ -263,6 +263,7 @@
 
     <!-- MONEY VIEW -->
     <section id="tab-money" class="tab-panel hidden space-y-5">
+      <!-- Month Switcher Header -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
           <button id="money-prev-month" class="w-8 h-8 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-sm font-semibold transition" title="Previous month">&lt;</button>
@@ -275,13 +276,16 @@
         </div>
       </div>
 
+      <!-- Top Row: Left This Month + Income/Bills/Spending Cards + Stacked Colored Bar -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left This Month Hero Card -->
         <div class="panel p-5 sm:p-6 lg:col-span-4 flex flex-col justify-center">
           <span class="text-xs font-semibold text-muted">Left this month</span>
           <p id="money-left" class="text-3xl sm:text-4xl font-bold tracking-tight mt-2">$0.00</p>
           <p id="money-left-meta" class="text-xs text-muted mt-2">Income $0.00 − spent $0.00</p>
         </div>
 
+        <!-- 3 Summary Cards + Colored Stacked Category Bar -->
         <div class="panel p-5 sm:p-6 lg:col-span-8 flex flex-col justify-between gap-4">
           <div class="grid grid-cols-3 gap-3">
             <div class="rounded-xl bg-canvas border border-line p-3.5">
@@ -305,7 +309,9 @@
         </div>
       </div>
 
+      <!-- Main 3-Column Grid: Col 1 = Monthly Bills | Col 2 = Savings & Card Debt + Income | Col 3 = Debt Left Over + Spending -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Column 1: Monthly Bills Card -->
         <div class="panel p-5 sm:p-6 lg:col-span-4 space-y-4">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -334,7 +340,9 @@
           <div id="money-bills-list" class="divide-y divide-line"></div>
         </div>
 
+        <!-- Column 2: Savings & Card Debt Summary + Income -->
         <div class="lg:col-span-4 space-y-4">
+          <!-- Savings & Credit Card Balances Summary Card -->
           <div class="panel p-5 sm:p-6 space-y-3.5">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-base font-bold">Savings &amp; Card Debt</h3>
@@ -373,6 +381,7 @@
             </div>
           </div>
 
+          <!-- Income Card -->
           <div class="panel p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-base font-bold">Income</h3>
@@ -392,7 +401,9 @@
           </div>
         </div>
 
+        <!-- Column 3: Debt Left Over + Spending Card -->
         <div class="lg:col-span-4 space-y-4">
+          <!-- Debt Left Over From Previous Month Card -->
           <div class="panel p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-base font-bold">Debt Left Over</h3>
@@ -410,6 +421,7 @@
             </div>
           </div>
 
+          <!-- Spending Card -->
           <div class="panel p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between">
               <h3 class="text-base font-bold">Spending</h3>
@@ -423,11 +435,13 @@
               </div>
               <input id="exp-date" type="date" required class="w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm focus:outline-none focus:border-accent" />
 
+              <!-- Excel Category Pills -->
               <div class="space-y-1.5">
                 <span class="block text-[11px] font-semibold uppercase tracking-wider text-muted">Category</span>
                 <div id="category-pills" class="flex flex-wrap gap-1.5"></div>
               </div>
 
+              <!-- Payment Method Pills -->
               <div class="space-y-1.5">
                 <span class="block text-[11px] font-semibold uppercase tracking-wider text-muted">Payment Method</span>
                 <div id="payment-pills" class="flex flex-wrap gap-1.5"></div>
@@ -439,6 +453,7 @@
         </div>
       </div>
 
+      <!-- Account Balances Card -->
       <div class="panel p-5 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <h3 class="text-base font-bold">Account Balances</h3>
@@ -495,6 +510,7 @@
         </div>
       </div>
 
+      <!-- Expenses This Month Card -->
       <div class="panel p-5 sm:p-6 space-y-3">
         <div class="flex items-center justify-between">
           <div>
@@ -506,6 +522,7 @@
         <div id="money-expense-list" class="divide-y divide-line max-h-96 overflow-y-auto"></div>
       </div>
 
+      <!-- Lowest Card: Savings & Credit Card Payments List -->
       <div class="panel p-5 sm:p-6 space-y-3">
         <div class="flex items-center justify-between">
           <div>
@@ -568,14 +585,14 @@
       measurementId: "G-L46X1G00SH"
     };
 
-    const DEFAULT_GCAL_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZjPC3yzVMA0bs4g9-G7f0y8jkaghGVQJKJE8zeud0v2ixmPRequyIYLAi-an0b1QcsA/exec";
-
     const app = initializeApp(firebaseConfig);
     try { getAnalytics(app); } catch (_) {}
     const auth = getAuth(app);
     const db = getFirestore(app);
 
     const googleProvider = new GoogleAuthProvider();
+    googleProvider.addScope('https://www.googleapis.com/auth/calendar.events');
+
     const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
     const EXCEL_CATEGORIES = [
@@ -613,7 +630,6 @@
     }
 
     const DEFAULT_STATE = {
-      gcalScriptUrl: DEFAULT_GCAL_SCRIPT_URL,
       focusToday: 'Finish dashboard setup & hit today’s training session',
       todos: [
         { id: 't1', text: 'Add dashboard link to phone home screen', done: false },
@@ -632,6 +648,7 @@
     };
 
     let currentUser = null;
+    let googleAccessToken = sessionStorage.getItem('gcal_token') || null;
     let gcalEvents = [];
     let viewDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
     let moneyViewDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
@@ -659,16 +676,6 @@
     document.getElementById('exp-date').value = todayIsoStr;
     document.getElementById('inc-date').value = todayIsoStr;
     document.getElementById('tr-date').value = todayIsoStr;
-
-    function getScriptUrl() {
-      const saved = (state.gcalScriptUrl || '').trim();
-      if (saved) {
-        localStorage.setItem('life_dash_gcal_script_url', saved);
-        return saved;
-      }
-      const cached = (localStorage.getItem('life_dash_gcal_script_url') || '').trim();
-      return cached || DEFAULT_GCAL_SCRIPT_URL.trim();
-    }
 
     function getMonthKey(d) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
@@ -761,9 +768,28 @@
       authErrorEl.classList.add('hidden');
     }
 
-    getRedirectResult(auth).catch((err) => {
-      if (err?.message) showAuthError(err.message);
-    });
+    function saveGCalToken(token) {
+      if (!token) return;
+      googleAccessToken = token;
+      sessionStorage.setItem('gcal_token', token);
+    }
+
+    function clearGCalToken() {
+      googleAccessToken = null;
+      sessionStorage.removeItem('gcal_token');
+      gcalEvents = [];
+    }
+
+    getRedirectResult(auth)
+      .then((result) => {
+        if (result) {
+          const credential = GoogleAuthProvider.credentialFromResult(result);
+          if (credential?.accessToken) saveGCalToken(credential.accessToken);
+        }
+      })
+      .catch((err) => {
+        if (err?.message) showAuthError(err.message);
+      });
 
     function userDocRef(uid) {
       return doc(db, 'users', uid, 'dashboard', 'main');
@@ -781,10 +807,19 @@
       }
     }
 
+    async function connectGoogleWithCalendar() {
+      const result = await signInWithPopup(auth, googleProvider);
+      const credential = GoogleAuthProvider.credentialFromResult(result);
+      if (credential?.accessToken) {
+        saveGCalToken(credential.accessToken);
+        await fetchGoogleCalendarMonth();
+      }
+    }
+
     document.getElementById('google-login-btn').addEventListener('click', async () => {
       clearAuthError();
       try {
-        await signInWithPopup(auth, googleProvider);
+        await connectGoogleWithCalendar();
       } catch (err) {
         if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') {
           try {
@@ -798,19 +833,13 @@
       }
     });
 
-    document.getElementById('set-script-url-btn').addEventListener('click', async () => {
-      const currentUrl = getScriptUrl();
-      const nextUrl = prompt('Paste your Google Apps Script Web App URL:', currentUrl);
-      if (nextUrl === null) return;
-      const trimmed = nextUrl.trim();
-      state.gcalScriptUrl = trimmed;
-      if (trimmed) {
-        localStorage.setItem('life_dash_gcal_script_url', trimmed);
-      } else {
-        localStorage.removeItem('life_dash_gcal_script_url');
+    document.getElementById('connect-gcal-btn').addEventListener('click', async () => {
+      calSyncStatus.textContent = 'Connecting...';
+      try {
+        await connectGoogleWithCalendar();
+      } catch (err) {
+        calSyncStatus.textContent = `Could not connect: ${err.message}`;
       }
-      await saveState();
-      await fetchGoogleCalendarMonth();
     });
 
     document.getElementById('refresh-gcal-btn').addEventListener('click', () => {
@@ -820,20 +849,20 @@
     document.getElementById('prev-month-btn').addEventListener('click', () => {
       viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1);
       renderCalendar();
-      fetchGoogleCalendarMonth();
+      if (googleAccessToken) fetchGoogleCalendarMonth();
     });
 
     document.getElementById('next-month-btn').addEventListener('click', () => {
       viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1);
       renderCalendar();
-      fetchGoogleCalendarMonth();
+      if (googleAccessToken) fetchGoogleCalendarMonth();
     });
 
     document.getElementById('this-month-btn').addEventListener('click', () => {
       const now = new Date();
       viewDate = new Date(now.getFullYear(), now.getMonth(), 1);
       renderCalendar();
-      fetchGoogleCalendarMonth();
+      if (googleAccessToken) fetchGoogleCalendarMonth();
     });
 
     document.getElementById('quick-add-event-btn').addEventListener('click', () => {
@@ -873,6 +902,7 @@
 
     async function handleLogout() {
       if (unsubscribeDoc) unsubscribeDoc();
+      clearGCalToken();
       await signOut(auth);
     }
     document.getElementById('logout-btn').addEventListener('click', handleLogout);
@@ -903,9 +933,15 @@
           await saveState();
         }
         renderAll();
-        fetchGoogleCalendarMonth();
         syncStatus.textContent = `Signed in as ${user.email || user.displayName || 'User'}`;
       });
+
+      if (googleAccessToken) {
+        fetchGoogleCalendarMonth();
+      } else {
+        calSyncStatus.textContent = 'Not connected';
+        renderCalendar();
+      }
     });
 
     function toLocalIsoDate(d) {
@@ -940,13 +976,11 @@
     }
 
     async function fetchGoogleCalendarMonth() {
-      const scriptUrl = getScriptUrl();
-      if (!scriptUrl) {
-        calSyncStatus.textContent = 'Set Script URL to connect';
+      if (!googleAccessToken) {
+        calSyncStatus.textContent = 'Not connected';
         renderCalendar();
         return;
       }
-
       const cells = getMonthGridDates(viewDate.getFullYear(), viewDate.getMonth());
       const start = cells[0].date;
       const end = cells[cells.length - 1].date;
@@ -955,13 +989,22 @@
 
       calSyncStatus.textContent = 'Syncing...';
       try {
-        const url = `${scriptUrl}?timeMin=${encodeURIComponent(timeMin)}&timeMax=${encodeURIComponent(timeMax)}`;
-        const res = await fetch(url);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const url = `https://www.googleapis.com/calendar/v3/calendars/primary/events?singleEvents=true&orderBy=startTime&maxResults=250&timeMin=${encodeURIComponent(timeMin)}&timeMax=${encodeURIComponent(timeMax)}`;
+        const res = await fetch(url, {
+          headers: { Authorization: `Bearer ${googleAccessToken}` }
+        });
+        if (res.status === 401) {
+          clearGCalToken();
+          calSyncStatus.textContent = 'Session expired';
+          document.getElementById('connect-gcal-btn').textContent = 'Connect Calendar';
+          renderCalendar();
+          return;
+        }
+        if (!res.ok) throw new Error(`API error (${res.status})`);
         const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'Script error');
         gcalEvents = data.items || [];
         calSyncStatus.textContent = `Synced (${gcalEvents.length} events)`;
+        document.getElementById('connect-gcal-btn').textContent = 'Reconnect Calendar';
         renderCalendar();
       } catch (err) {
         calSyncStatus.textContent = `Error: ${err.message}`;
@@ -970,27 +1013,48 @@
     }
 
     async function createGoogleCalendarEvent(isoDate, title, timeStr = '', durationMins = 60) {
-      const scriptUrl = getScriptUrl();
-      if (!scriptUrl) {
-        alert('Please click "Script URL" first and paste your Google Apps Script Web App URL.');
+      if (!googleAccessToken) {
+        alert('Please click "Connect Calendar" first.');
         return false;
       }
 
+      let bodyPayload;
+      if (timeStr) {
+        const [hours, minutes] = timeStr.split(':').map(Number);
+        const [year, month, day] = isoDate.split('-').map(Number);
+        const startObj = new Date(year, month - 1, day, hours, minutes, 0);
+        const endObj = new Date(startObj.getTime() + durationMins * 60000);
+        const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        bodyPayload = {
+          summary: title,
+          start: { dateTime: startObj.toISOString(), timeZone },
+          end: { dateTime: endObj.toISOString(), timeZone }
+        };
+      } else {
+        const [year, month, day] = isoDate.split('-').map(Number);
+        const nextDay = new Date(year, month - 1, day + 1);
+        bodyPayload = {
+          summary: title,
+          start: { date: isoDate },
+          end: { date: toLocalIsoDate(nextDay) }
+        };
+      }
+
       try {
-        const res = await fetch(scriptUrl, {
+        const res = await fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events', {
           method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'create',
-            summary: title,
-            isoDate,
-            timeStr,
-            durationMins
-          })
+          headers: {
+            Authorization: `Bearer ${googleAccessToken}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(bodyPayload)
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'Failed to add');
+        if (res.status === 401) {
+          clearGCalToken();
+          calSyncStatus.textContent = 'Session expired';
+          return false;
+        }
+        if (!res.ok) throw new Error(`Failed to add (${res.status})`);
         await fetchGoogleCalendarMonth();
         return true;
       } catch (err) {
@@ -1000,17 +1064,18 @@
     }
 
     async function deleteGoogleCalendarEvent(eventId) {
-      const scriptUrl = getScriptUrl();
-      if (!scriptUrl) return;
+      if (!googleAccessToken) return;
       try {
-        const res = await fetch(scriptUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'delete', id: eventId })
+        const res = await fetch(`https://www.googleapis.com/calendar/v3/calendars/primary/events/${encodeURIComponent(eventId)}`, {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${googleAccessToken}` }
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'Failed to delete');
+        if (res.status === 401) {
+          clearGCalToken();
+          calSyncStatus.textContent = 'Session expired';
+          return;
+        }
+        if (!res.ok && res.status !== 204) throw new Error(`Failed to delete (${res.status})`);
         await fetchGoogleCalendarMonth();
       } catch (err) {
         alert(`Error deleting event: ${err.message}`);
@@ -1157,6 +1222,7 @@
       });
     }
 
+    // Money Month Switcher
     document.getElementById('money-prev-month').addEventListener('click', () => {
       moneyViewDate = new Date(moneyViewDate.getFullYear(), moneyViewDate.getMonth() - 1, 1);
       getMoneyData(getMonthKey(moneyViewDate), true);
@@ -1174,6 +1240,7 @@
       renderMoney();
     });
 
+    // Toggle inline forms
     document.getElementById('toggle-add-bill').addEventListener('click', () => {
       document.getElementById('money-bill-form').classList.toggle('hidden');
     });
