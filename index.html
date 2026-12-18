@@ -1602,10 +1602,9 @@
             const timeLabel = ev.start?.dateTime
               ? formatShortTime(new Date(ev.start.dateTime))
               : 'All day';
-            const owner = ev._source === 'fiancee' ? ' • Brianna' : '';
             return `
               <div class="flex items-center justify-between gap-2 py-1 border-b border-line/60 last:border-b-0 text-xs sm:text-sm">
-                <span class="font-medium text-ink truncate">${escapeHtml(ev.summary || '(No title)')}${escapeHtml(owner)}</span>
+                <span class="font-medium text-ink truncate">${escapeHtml(ev.summary || '(No title)')}</span>
                 <span class="text-muted text-xs shrink-0">${escapeHtml(timeLabel)}</span>
               </div>
             `;
