@@ -699,7 +699,7 @@
             <span id="session-history-count" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-surface border border-line whitespace-nowrap">0 sessions</span>
           </div>
         </div>
-        <div id="session-history-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
+        <div id="session-history-list" class="space-y-2.5"></div>
       </div>
     </section>
   </div>
@@ -801,6 +801,7 @@
     let activeTimelineIsoDate = null;
     let moneyViewDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
     let historyViewDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+    let historySelectedIdx = 0;
     let selectedCategory = EXCEL_CATEGORIES[0].key;
     let selectedPayment = PAYMENT_METHODS[0];
     let state = structuredClone(DEFAULT_STATE);
@@ -2215,48 +2216,46 @@
       if (!listEl) return;
 
       if (!filtered.length) {
+        historySelectedIdx = 0;
         listEl.innerHTML = `<p class="text-xs text-muted py-3 text-center">No sessions archived for ${HISTORY_MONTH_NAMES[selMonth]} ${selYear}.</p>`;
         return;
       }
 
-      listEl.innerHTML = filtered.map(({ entry, realIdx }) => {
-        const dt = entry.date ? parseIsoToDate(entry.date) : (entry.finishedAt ? new Date(entry.finishedAt) : new Date());
-        const dateStr = dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-        const movSummary = (entry.movements || []).map((m) => {
-          const setsTxt = (m.sets || []).map((s) => `${s.weight !== '' && s.weight !== undefined ? s.weight : 'BW'}×${s.reps || 0}`).join(', ');
-          return `<div class="text-[11px] text-muted flex flex-wrap justify-between gap-2"><span class="text-ink font-medium">${escapeHtml(m.name)}</span><span>${escapeHtml(setsTxt || '—')}</span></div>`;
-        }).join('');
+      historySelectedIdx = Math.max(0, Math.min(historySelectedIdx, filtered.length - 1));
+      const { entry, realIdx } = filtered[historySelectedIdx];
 
-        return `
-          <div class="rounded-xl border border-line bg-canvas p-3.5 space-y-2">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-bold text-ink">${escapeHtml(entry.title || 'Workout')}</span>
-                <button type="button" data-del-hist="${realIdx}" class="text-muted hover:text-red-400 text-xs font-bold leading-none px-1" title="Delete snapshot">×</button>
-                <button type="button" data-export-hist="${realIdx}" class="text-[10px] font-semibold px-2 py-0.5 rounded-full border border-line bg-surface hover:bg-subtle text-sky-300 transition" title="Download this session as JSON for ChatGPT">Export JSON</button>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <button type="button" data-hist-shift="${realIdx}" data-delta="-1" class="w-6 h-6 rounded-full border border-line bg-surface hover:bg-subtle text-[11px] font-semibold flex items-center justify-center transition" title="Previous day">&lt;</button>
-                <span class="text-[11px] text-muted min-w-[78px] text-center">${escapeHtml(dateStr)}</span>
-                <button type="button" data-hist-shift="${realIdx}" data-delta="1" class="w-6 h-6 rounded-full border border-line bg-surface hover:bg-subtle text-[11px] font-semibold flex items-center justify-center transition" title="Next day">&gt;</button>
-              </div>
-            </div>
-            <div class="space-y-1 border-t border-line/60 pt-2">${movSummary}</div>
-          </div>
-        `;
+      const dt = entry.date ? parseIsoToDate(entry.date) : (entry.finishedAt ? new Date(entry.finishedAt) : new Date());
+      const dateStr = dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      const movSummary = (entry.movements || []).map((m) => {
+        const setsTxt = (m.sets || []).map((s) => `${s.weight !== '' && s.weight !== undefined ? s.weight : 'BW'}×${s.reps || 0}`).join(', ');
+        return `<div class="text-[11px] text-muted flex flex-wrap justify-between gap-2"><span class="text-ink font-medium">${escapeHtml(m.name)}</span><span>${escapeHtml(setsTxt || '—')}</span></div>`;
       }).join('');
 
-      listEl.querySelectorAll('[data-hist-shift]').forEach((btn) => {
+      const atPrevEnd = historySelectedIdx <= 0;
+      const atNextEnd = historySelectedIdx >= filtered.length - 1;
+
+      listEl.innerHTML = `
+        <div class="rounded-xl border border-line bg-canvas p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-ink">${escapeHtml(entry.title || 'Workout')}</span>
+              <button type="button" data-del-hist="${realIdx}" class="text-muted hover:text-red-400 text-xs font-bold leading-none px-1" title="Delete snapshot">×</button>
+              <button type="button" data-export-hist="${realIdx}" class="text-[10px] font-semibold px-2 py-0.5 rounded-full border border-line bg-surface hover:bg-subtle text-sky-300 transition" title="Download this session as JSON for ChatGPT">Export JSON</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-hist-nav="-1" ${atPrevEnd ? 'disabled' : ''} class="w-6 h-6 rounded-full border border-line bg-surface hover:bg-subtle disabled:opacity-35 disabled:cursor-not-allowed text-[11px] font-semibold flex items-center justify-center transition" title="Newer session">&lt;</button>
+              <span class="text-[11px] text-muted min-w-[78px] text-center">${escapeHtml(dateStr)}</span>
+              <button type="button" data-hist-nav="1" ${atNextEnd ? 'disabled' : ''} class="w-6 h-6 rounded-full border border-line bg-surface hover:bg-subtle disabled:opacity-35 disabled:cursor-not-allowed text-[11px] font-semibold flex items-center justify-center transition" title="Older session">&gt;</button>
+            </div>
+          </div>
+          <div class="space-y-1 border-t border-line/60 pt-2">${movSummary}</div>
+        </div>
+      `;
+
+      listEl.querySelectorAll('[data-hist-nav]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const idx = Number(btn.dataset.histShift);
-          const delta = Number(btn.dataset.delta);
-          const item = state.sessionHistory[idx];
-          if (!item) return;
-          const baseIso = item.date || toLocalIsoDate(item.finishedAt ? new Date(item.finishedAt) : new Date());
-          const newIso = shiftIsoDate(baseIso, delta);
-          item.date = newIso;
-          item.finishedAt = parseIsoToDate(newIso).toISOString();
-          saveState();
+          const delta = Number(btn.dataset.histNav);
+          historySelectedIdx = Math.max(0, Math.min(historySelectedIdx + delta, filtered.length - 1));
           renderSessionHistory();
         });
       });
@@ -2271,6 +2270,7 @@
       listEl.querySelectorAll('[data-del-hist]').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.sessionHistory.splice(Number(btn.dataset.delHist), 1);
+          historySelectedIdx = Math.max(0, historySelectedIdx - 1);
           saveState();
           renderSessionHistory();
         });
@@ -2279,18 +2279,22 @@
 
     document.getElementById('history-month-select')?.addEventListener('change', (e) => {
       historyViewDate = new Date(historyViewDate.getFullYear(), Number(e.target.value), 1);
+      historySelectedIdx = 0;
       renderSessionHistory();
     });
     document.getElementById('history-year-select')?.addEventListener('change', (e) => {
       historyViewDate = new Date(Number(e.target.value), historyViewDate.getMonth(), 1);
+      historySelectedIdx = 0;
       renderSessionHistory();
     });
     document.getElementById('history-prev-month-btn')?.addEventListener('click', () => {
       historyViewDate = new Date(historyViewDate.getFullYear(), historyViewDate.getMonth() - 1, 1);
+      historySelectedIdx = 0;
       renderSessionHistory();
     });
     document.getElementById('history-next-month-btn')?.addEventListener('click', () => {
       historyViewDate = new Date(historyViewDate.getFullYear(), historyViewDate.getMonth() + 1, 1);
+      historySelectedIdx = 0;
       renderSessionHistory();
     });
 
@@ -2366,6 +2370,7 @@
             }))
           }))
         });
+        historySelectedIdx = 0;
       }
 
       const nextIncompleteIdx = movements.findIndex((m, i) => i > (activeDay.currentIndex || 0) && !isMovementComplete(m));
