@@ -436,7 +436,7 @@
               <input id="inc-label" type="text" required placeholder="Source (e.g. Paycheck, Extra)" class="w-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-accent" />
               <div class="grid grid-cols-2 gap-2">
                 <input id="inc-amount" type="number" step="0.01" min="0.01" required placeholder="Amount ($)" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-accent" />
-                <input id="inc-date" type="date" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-accent" />
+                <input id="inc-date" type="date" class="rounded-lg border border-line bg-surface px-2 py-1.5 text-xs focus:outline-none focus:border-accent" />
               </div>
               <button type="submit" class="w-full rounded-lg bg-ink text-white py-1.5 text-xs font-semibold">Save income</button>
             </form>
@@ -669,6 +669,57 @@
           <div id="workout-queue-list" class="space-y-2"></div>
         </div>
       </div>
+
+      <!-- IN-APP GEMINI COACH (PICCOLO) — SPARK FREE PLAN -->
+      <div class="panel p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div>
+            <h3 class="text-base font-bold">Coach Piccolo</h3>
+            <p class="text-xs text-muted">Reads your live logs &amp; profile from Firestore. Can propose routine adjustments.</p>
+          </div>
+          <button type="button" id="toggle-coach-profile-btn" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-surface hover:bg-subtle transition">
+            Settings &amp; Profile
+          </button>
+        </div>
+
+        <!-- Editable API Key & Coach Profile Drawer -->
+        <div id="coach-profile-panel" class="hidden space-y-3 p-3.5 rounded-xl bg-canvas border border-line">
+          <div class="space-y-1.5">
+            <label for="coach-api-key-input" class="block text-xs font-semibold uppercase tracking-wider text-muted">Gemini API Key (saved privately in Firestore)</label>
+            <input id="coach-api-key-input" type="password" class="w-full rounded-xl border border-line bg-surface px-3 py-2 text-xs font-mono focus:outline-none focus:border-accent" placeholder="AIza..." autocomplete="off" />
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-muted">Athlete &amp; Coaching Handover Profile</span>
+              <span id="coach-profile-status" class="text-[11px] text-muted"></span>
+            </div>
+            <textarea id="coach-profile-input" rows="8" class="w-full rounded-xl border border-line bg-surface p-3 text-xs font-mono focus:outline-none focus:border-accent" placeholder="Paste your full Markdown Athlete & Coaching Handover Profile here..."></textarea>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="button" id="save-coach-profile-btn" class="rounded-xl bg-ink text-white px-4 py-2 text-xs font-semibold hover:opacity-90">Save Settings to Cloud</button>
+          </div>
+        </div>
+
+        <!-- Chat History -->
+        <div id="coach-chat-log" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
+
+        <!-- Proposed Routine Update Banner -->
+        <div id="coach-proposal-box" class="hidden rounded-xl border border-accent/40 bg-accent/15 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p class="text-xs text-ink font-medium">Coach Piccolo proposed an updated training routine.</p>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="discard-coach-proposal-btn" class="px-3 py-1.5 rounded-lg border border-line text-xs font-semibold hover:bg-subtle">Dismiss</button>
+            <button type="button" id="apply-coach-proposal-btn" class="px-3.5 py-1.5 rounded-lg bg-ink text-white text-xs font-semibold hover:opacity-90">Apply Changes</button>
+          </div>
+        </div>
+
+        <!-- Input -->
+        <form id="coach-chat-form" class="flex gap-2">
+          <input id="coach-chat-input" type="text" placeholder="Ask Piccolo how your session went or adjust next week..." class="flex-1 min-w-0 rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm focus:outline-none focus:border-accent" />
+          <button type="submit" id="coach-send-btn" class="rounded-xl bg-ink text-white px-4 py-2.5 text-sm font-semibold hover:opacity-90 shrink-0">Send</button>
+        </form>
+      </div>
     </section>
   </div>
 
@@ -758,7 +809,10 @@
         { id: 't2', text: 'Meal prep high-protein lunches', done: false }
       ],
       moneyByMonth: {},
-      trainingProgram: emptyTrainingProgram()
+      trainingProgram: emptyTrainingProgram(),
+      geminiApiKey: '',
+      coachProfile: '',
+      coachHistory: []
     };
 
     let currentUser = null;
@@ -1266,7 +1320,10 @@
             ...structuredClone(DEFAULT_STATE),
             ...data,
             moneyByMonth: data.moneyByMonth || {},
-            trainingProgram: normalizeTrainingProgram(data.trainingProgram)
+            trainingProgram: normalizeTrainingProgram(data.trainingProgram),
+            geminiApiKey: typeof data.geminiApiKey === 'string' ? data.geminiApiKey : '',
+            coachProfile: typeof data.coachProfile === 'string' ? data.coachProfile : '',
+            coachHistory: Array.isArray(data.coachHistory) ? data.coachHistory : []
           };
         } else {
           state = structuredClone(DEFAULT_STATE);
@@ -1469,6 +1526,7 @@
       renderCalendar();
       renderMoney();
       renderTraining();
+      renderCoach();
     }
 
     function renderToday() {
@@ -2149,6 +2207,172 @@
       } catch (err) {
         statusEl.textContent = `Invalid JSON: ${err.message}`;
       }
+    });
+
+    // --- IN-APP COACH (PICCOLO — DIRECT CLIENT / SPARK PLAN) ---
+    let pendingProposedProgram = null;
+
+    function renderCoach() {
+      const apiKeyInput = document.getElementById('coach-api-key-input');
+      if (apiKeyInput && document.activeElement !== apiKeyInput) {
+        apiKeyInput.value = state.geminiApiKey || '';
+      }
+
+      const profileInput = document.getElementById('coach-profile-input');
+      if (profileInput && document.activeElement !== profileInput) {
+        profileInput.value = state.coachProfile || '';
+      }
+
+      const logEl = document.getElementById('coach-chat-log');
+      if (!logEl) return;
+      const chats = Array.isArray(state.coachHistory) ? state.coachHistory : [];
+      logEl.innerHTML = chats.length
+        ? chats.map((m) => `
+          <div class="rounded-xl px-3.5 py-2.5 text-xs sm:text-sm whitespace-pre-wrap ${m.role === 'user' ? 'bg-accent/25 border border-accent/40 ml-6' : 'bg-canvas border border-line mr-6'}">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-muted mb-1">${m.role === 'user' ? 'You' : 'Piccolo'}</span>
+            ${escapeHtml(m.text || '')}
+          </div>
+        `).join('')
+        : `<p class="text-xs text-muted py-2">No check-ins yet. Open Settings &amp; Profile to add your API key &amp; handover profile, then ask Piccolo for a review.</p>`;
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    document.getElementById('toggle-coach-profile-btn').addEventListener('click', () => {
+      document.getElementById('coach-profile-panel').classList.toggle('hidden');
+    });
+
+    document.getElementById('save-coach-profile-btn').addEventListener('click', async () => {
+      state.geminiApiKey = document.getElementById('coach-api-key-input').value.trim();
+      state.coachProfile = document.getElementById('coach-profile-input').value.trim();
+      document.getElementById('coach-profile-status').textContent = 'Saving...';
+      await saveState();
+      document.getElementById('coach-profile-status').textContent = 'Saved to cloud';
+    });
+
+    document.getElementById('coach-chat-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const apiKey = (state.geminiApiKey || '').trim();
+      if (!apiKey) {
+        document.getElementById('coach-profile-panel').classList.remove('hidden');
+        document.getElementById('coach-profile-status').textContent = 'Add your Gemini API key first.';
+        return;
+      }
+
+      const input = document.getElementById('coach-chat-input');
+      const sendBtn = document.getElementById('coach-send-btn');
+      const text = input.value.trim();
+      if (!text) return;
+
+      state.coachHistory = Array.isArray(state.coachHistory) ? state.coachHistory : [];
+      state.coachHistory.push({ role: 'user', text, at: new Date().toISOString() });
+      input.value = '';
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'Thinking...';
+      renderCoach();
+
+      try {
+        const coachProfile = state.coachProfile || 'No coach profile saved yet.';
+        const trainingProgram = state.trainingProgram || { activeDayKey: 'session_1', days: {} };
+
+        const systemInstruction = `
+You are "Piccolo," Drama's personal AI strength, hypertrophy, and athletic coach.
+Follow his Athlete & Coaching Handover Profile below strictly—direct, brotherly tone, evidence-based reasoning, honest critique, no automatic praise, respect all injury/medical/stimulant guardrails, and never invent completed sets or RPE.
+
+=== ATHLETE & COACHING HANDOVER PROFILE ===
+${coachProfile}
+
+=== OUTPUT RULES ===
+You MUST respond with valid JSON matching this exact shape:
+{
+  "reply": "Your coaching feedback, critique, and next-session guidance in clean markdown/plain text.",
+  "proposedProgram": null
+}
+- Set "proposedProgram" to null when you are only answering questions or giving feedback.
+- If the user asks you to adjust future sessions, weights, reps, or generate a new month's routine, set "proposedProgram" to the COMPLETE updated trainingProgram object with exact keys: { "activeDayKey": "...", "days": { ... } }.
+- Never overwrite already-completed logged sets unless explicitly asked.
+`;
+
+        const recentHistory = state.coachHistory.slice(-11, -1).map((m) => ({
+          role: m.role === 'assistant' ? 'model' : 'user',
+          parts: [{ text: String(m.text || '') }]
+        }));
+
+        const userPrompt = `CURRENT trainingProgram JSON FROM FIRESTORE:\n${JSON.stringify(trainingProgram)}\n\nATHLETE MESSAGE:\n${text}`;
+
+        const contents = [
+          ...recentHistory,
+          { role: 'user', parts: [{ text: userPrompt }] }
+        ];
+
+        const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(geminiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemInstruction }] },
+            contents,
+            generationConfig: {
+              responseMimeType: 'application/json',
+              temperature: 0.4
+            }
+          })
+        });
+
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(`Gemini API (${res.status}): ${errText}`);
+        }
+
+        const apiJson = await res.json();
+        const rawText = apiJson?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+
+        let parsed;
+        try {
+          parsed = JSON.parse(rawText);
+        } catch (_) {
+          parsed = { reply: rawText, proposedProgram: null };
+        }
+
+        state.coachHistory.push({
+          role: 'assistant',
+          text: parsed.reply || 'No response generated.',
+          at: new Date().toISOString()
+        });
+
+        if (parsed.proposedProgram && parsed.proposedProgram.days) {
+          pendingProposedProgram = parsed.proposedProgram;
+          document.getElementById('coach-proposal-box').classList.remove('hidden');
+        }
+
+        await saveState();
+        renderCoach();
+      } catch (err) {
+        state.coachHistory.push({
+          role: 'assistant',
+          text: `Error: ${err.message}`,
+          at: new Date().toISOString()
+        });
+        renderCoach();
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'Send';
+      }
+    });
+
+    document.getElementById('discard-coach-proposal-btn').addEventListener('click', () => {
+      pendingProposedProgram = null;
+      document.getElementById('coach-proposal-box').classList.add('hidden');
+    });
+
+    document.getElementById('apply-coach-proposal-btn').addEventListener('click', async () => {
+      if (!pendingProposedProgram) return;
+      state.trainingProgram = normalizeTrainingProgram(pendingProposedProgram);
+      pendingProposedProgram = null;
+      document.getElementById('coach-proposal-box').classList.add('hidden');
+      await saveState();
+      renderTraining();
     });
 
     function escapeHtml(str) {
