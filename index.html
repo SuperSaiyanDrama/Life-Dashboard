@@ -691,10 +691,10 @@
           </div>
           <div class="flex items-center gap-2 flex-wrap">
             <div class="flex items-center gap-1">
-              <button type="button" id="history-prev-month-btn" class="w-7 h-7 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-xs font-semibold transition" title="Previous month">&lt;</button>
+              <button type="button" id="history-prev-month-btn" class="w-7 h-7 rounded-full border border-line bg-surface hover:bg-subtle text-xs font-semibold flex items-center justify-center transition" title="Previous month">&lt;</button>
               <select id="history-month-select" class="rounded-full border border-line bg-surface px-2.5 py-1 text-xs font-semibold focus:outline-none focus:border-accent"></select>
               <select id="history-year-select" class="rounded-full border border-line bg-surface px-2.5 py-1 text-xs font-semibold focus:outline-none focus:border-accent"></select>
-              <button type="button" id="history-next-month-btn" class="w-7 h-7 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-xs font-semibold transition" title="Next month">&gt;</button>
+              <button type="button" id="history-next-month-btn" class="w-7 h-7 rounded-full border border-line bg-surface hover:bg-subtle text-xs font-semibold flex items-center justify-center transition" title="Next month">&gt;</button>
             </div>
             <span id="session-history-count" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-surface border border-line whitespace-nowrap">0 sessions</span>
           </div>
@@ -2161,10 +2161,6 @@
 
     function exportSessionToJson(entry) {
       const safeDate = (entry.date || toLocalIsoDate(entry.finishedAt ? new Date(entry.finishedAt) : new Date())).slice(0, 10);
-      const safeSlug = String(entry.title || 'session')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '') || 'session';
 
       const payload = {
         id: entry.id || String(Date.now()),
@@ -2188,7 +2184,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${safeDate}-${safeSlug}.json`;
+      a.download = `${safeDate}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();
