@@ -60,7 +60,7 @@
     .pill-btn:hover:not(.active) {
       background-color: rgba(255, 255, 255, 0.08);
     }
-    .cat-pill.active, .pay-pill.active, .shift-pill.active {
+    .cat-pill.active, .pay-pill.active {
       background-color: #0075FF;
       color: #FFFFFF;
       border-color: #0075FF;
@@ -611,15 +611,27 @@
         </div>
       </div>
 
-      <!-- Optional Routine JSON Drawer -->
+      <!-- Routine JSON Upload / Paste Drawer -->
       <div id="routine-json-panel" class="panel p-5 sm:p-6 space-y-3 hidden">
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
           <div>
-            <h3 class="text-sm font-bold uppercase tracking-wider text-muted">Sync AI-Programmed Routine</h3>
-            <p class="text-xs text-muted">Paste JSON for the active day (or full <code>trainingProgram</code>) and save to Firestore.</p>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-muted">Import Training Routine</h3>
+            <p class="text-xs text-muted">Upload a <code>.json</code> file from ChatGPT (or paste JSON below) and save to Firestore.</p>
           </div>
           <button type="button" id="close-routine-json-btn" class="text-xs text-muted hover:text-ink">Close</button>
         </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <input type="file" id="routine-json-file" accept=".json,application/json" class="hidden" />
+          <button type="button" id="trigger-routine-file-btn" class="rounded-xl border border-accent/50 bg-accent/15 hover:bg-accent/25 text-sky-200 px-3.5 py-2 text-xs font-semibold transition">
+            Upload .json File
+          </button>
+          <label class="inline-flex items-center gap-2 text-xs text-muted cursor-pointer select-none">
+            <input type="checkbox" id="routine-merge-toggle" checked class="rounded border-line" />
+            <span>Merge into existing routine (keep other days)</span>
+          </label>
+        </div>
+
         <textarea id="routine-json-input" rows="7" class="w-full rounded-xl border border-line bg-canvas p-3 text-xs font-mono focus:outline-none focus:border-accent" placeholder='{"title":"Push Day","focus":"Chest, Shoulders, Triceps","movements":[{"name":"Incline DB Press","muscle":"Upper Chest","sets":[{"weight":70,"reps":8,"target":"8-10 reps","done":false}]}]}'></textarea>
         <div class="flex items-center justify-between gap-3 flex-wrap">
           <span id="routine-json-status" class="text-xs text-muted"></span>
@@ -668,64 +680,6 @@
           </div>
           <div id="workout-queue-list" class="space-y-2"></div>
         </div>
-      </div>
-
-      <!-- IN-APP GEMINI COACH (PICCOLO) — SPARK FREE PLAN -->
-      <div class="panel p-5 sm:p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <h3 class="text-base font-bold">Coach Piccolo</h3>
-          <div class="flex items-center gap-2">
-            <button type="button" id="clear-coach-chat-btn" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-surface hover:bg-subtle transition text-muted hover:text-ink">
-              Clear Chat
-            </button>
-            <button type="button" id="toggle-coach-profile-btn" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-surface hover:bg-subtle transition">
-              Settings &amp; Profile
-            </button>
-          </div>
-        </div>
-
-        <!-- Editable API Key, Coach Profile & Long-Term Memory Drawer -->
-        <div id="coach-profile-panel" class="hidden space-y-3 p-3.5 rounded-xl bg-canvas border border-line">
-          <div class="space-y-1.5">
-            <label for="coach-api-key-input" class="block text-xs font-semibold uppercase tracking-wider text-muted">Gemini API Key (saved privately in Firestore)</label>
-            <input id="coach-api-key-input" type="password" class="w-full rounded-xl border border-line bg-surface px-3 py-2 text-xs font-mono focus:outline-none focus:border-accent" placeholder="AQ... or AIza..." autocomplete="off" />
-          </div>
-
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold uppercase tracking-wider text-muted">Athlete &amp; Coaching Handover Profile</span>
-              <span id="coach-profile-status" class="text-[11px] text-muted"></span>
-            </div>
-            <textarea id="coach-profile-input" rows="7" class="w-full rounded-xl border border-line bg-surface p-3 text-xs font-mono focus:outline-none focus:border-accent" placeholder="Paste your full Markdown Athlete & Coaching Handover Profile here..."></textarea>
-          </div>
-
-          <div class="space-y-1.5">
-            <span class="text-xs font-semibold uppercase tracking-wider text-muted">Long-Term Coach Memory (kept even if you clear chat)</span>
-            <textarea id="coach-memories-input" rows="4" class="w-full rounded-xl border border-line bg-surface p-3 text-xs font-mono focus:outline-none focus:border-accent" placeholder="Piccolo can save notes here about how weights felt, fatigue trends, injuries, weaknesses, and coaching style preferences..."></textarea>
-          </div>
-
-          <div class="flex justify-end">
-            <button type="button" id="save-coach-profile-btn" class="rounded-xl bg-ink text-white px-4 py-2 text-xs font-semibold hover:opacity-90">Save Settings to Cloud</button>
-          </div>
-        </div>
-
-        <!-- Chat History -->
-        <div id="coach-chat-log" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
-
-        <!-- Proposed Routine Update Banner -->
-        <div id="coach-proposal-box" class="hidden rounded-xl border border-accent/40 bg-accent/15 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <p class="text-xs text-ink font-medium">Coach Piccolo proposed an updated training routine.</p>
-          <div class="flex items-center gap-2 shrink-0">
-            <button type="button" id="discard-coach-proposal-btn" class="px-3 py-1.5 rounded-lg border border-line text-xs font-semibold hover:bg-subtle">Dismiss</button>
-            <button type="button" id="apply-coach-proposal-btn" class="px-3.5 py-1.5 rounded-lg bg-ink text-white text-xs font-semibold hover:opacity-90">Apply Changes</button>
-          </div>
-        </div>
-
-        <!-- Input -->
-        <form id="coach-chat-form" class="flex gap-2">
-          <input id="coach-chat-input" type="text" placeholder="Ask Piccolo how your session went or adjust next week..." class="flex-1 min-w-0 rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm focus:outline-none focus:border-accent" />
-          <button type="submit" id="coach-send-btn" class="rounded-xl bg-ink text-white px-4 py-2.5 text-sm font-semibold hover:opacity-90 shrink-0">Send</button>
-        </form>
       </div>
 
       <!-- PERMANENT SESSION HISTORY -->
@@ -837,11 +791,7 @@
       ],
       moneyByMonth: {},
       trainingProgram: emptyTrainingProgram(),
-      sessionHistory: [],
-      geminiApiKey: '',
-      coachProfile: '',
-      coachMemories: '',
-      coachHistory: []
+      sessionHistory: []
     };
 
     let currentUser = null;
@@ -1357,11 +1307,7 @@
             ...data,
             moneyByMonth: data.moneyByMonth || {},
             trainingProgram: normalizeTrainingProgram(data.trainingProgram),
-            sessionHistory: Array.isArray(data.sessionHistory) ? data.sessionHistory : [],
-            geminiApiKey: typeof data.geminiApiKey === 'string' ? data.geminiApiKey : '',
-            coachProfile: typeof data.coachProfile === 'string' ? data.coachProfile : '',
-            coachMemories: typeof data.coachMemories === 'string' ? data.coachMemories : '',
-            coachHistory: Array.isArray(data.coachHistory) ? data.coachHistory : []
+            sessionHistory: Array.isArray(data.sessionHistory) ? data.sessionHistory : []
           };
         } else {
           state = structuredClone(DEFAULT_STATE);
@@ -1568,7 +1514,6 @@
       renderMoney();
       renderTraining();
       renderSessionHistory();
-      renderCoach();
     }
 
     function matchesTodayLabel(dayKey, dayObj, now) {
@@ -2213,6 +2158,42 @@
       ).join('');
     }
 
+    function exportSessionToJson(entry) {
+      const safeDate = (entry.date || toLocalIsoDate(entry.finishedAt ? new Date(entry.finishedAt) : new Date())).slice(0, 10);
+      const safeSlug = String(entry.title || 'session')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '') || 'session';
+
+      const payload = {
+        id: entry.id || String(Date.now()),
+        date: safeDate,
+        finishedAt: entry.finishedAt || new Date().toISOString(),
+        dayKey: entry.dayKey || '',
+        title: entry.title || 'Workout',
+        movements: (entry.movements || []).map((m) => ({
+          name: m.name || 'Exercise',
+          muscle: m.muscle || '',
+          sets: (m.sets || []).map((s) => ({
+            weight: s.weight ?? '',
+            reps: s.reps ?? '',
+            target: s.target || '',
+            done: Boolean(s.done)
+          }))
+        }))
+      };
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${safeDate}-${safeSlug}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
     function renderSessionHistory() {
       const allHistory = Array.isArray(state.sessionHistory) ? state.sessionHistory : [];
       populateHistorySelectors(allHistory);
@@ -2252,6 +2233,7 @@
               <div class="flex items-center gap-2">
                 <span class="text-xs font-bold text-ink">${escapeHtml(entry.title || 'Workout')}</span>
                 <button type="button" data-del-hist="${realIdx}" class="text-muted hover:text-red-400 text-xs font-bold leading-none px-1" title="Delete snapshot">×</button>
+                <button type="button" data-export-hist="${realIdx}" class="text-[10px] font-semibold px-2 py-0.5 rounded-full border border-line bg-surface hover:bg-subtle text-sky-300 transition" title="Download this session as JSON for ChatGPT">Export JSON</button>
               </div>
               <div class="flex items-center gap-1.5">
                 <button type="button" data-hist-shift="${realIdx}" data-delta="-1" class="w-6 h-6 rounded-full border border-line bg-surface hover:bg-subtle text-[11px] font-semibold flex items-center justify-center transition" title="Previous day">&lt;</button>
@@ -2276,6 +2258,13 @@
           item.finishedAt = parseIsoToDate(newIso).toISOString();
           saveState();
           renderSessionHistory();
+        });
+      });
+
+      listEl.querySelectorAll('[data-export-hist]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = state.sessionHistory[Number(btn.dataset.exportHist)];
+          if (item) exportSessionToJson(item);
         });
       });
 
@@ -2397,6 +2386,7 @@
       });
     });
 
+    // --- ROUTINE IMPORT (FILE UPLOAD + PASTE + SMART MERGE) ---
     document.getElementById('toggle-routine-json-btn').addEventListener('click', () => {
       document.getElementById('routine-json-panel').classList.toggle('hidden');
     });
@@ -2404,9 +2394,29 @@
       document.getElementById('routine-json-panel').classList.add('hidden');
     });
 
+    document.getElementById('trigger-routine-file-btn').addEventListener('click', () => {
+      document.getElementById('routine-json-file').click();
+    });
+
+    document.getElementById('routine-json-file').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const statusEl = document.getElementById('routine-json-status');
+      try {
+        const text = await file.text();
+        document.getElementById('routine-json-input').value = text;
+        statusEl.textContent = `Loaded "${file.name}". Click "Save Routine to Cloud" to apply.`;
+      } catch (err) {
+        statusEl.textContent = `Could not read file: ${err.message}`;
+      } finally {
+        e.target.value = '';
+      }
+    });
+
     document.getElementById('apply-routine-json-btn').addEventListener('click', async () => {
       const statusEl = document.getElementById('routine-json-status');
       const rawText = document.getElementById('routine-json-input').value.trim();
+      const shouldMerge = document.getElementById('routine-merge-toggle').checked;
       if (!rawText) return;
 
       try {
@@ -2414,10 +2424,22 @@
         const tp = normalizeTrainingProgram(state.trainingProgram);
 
         if (parsed && typeof parsed === 'object' && parsed.days && typeof parsed.days === 'object') {
-          state.trainingProgram = normalizeTrainingProgram(parsed);
+          const incoming = normalizeTrainingProgram(parsed);
+          if (shouldMerge) {
+            const mergedDays = { ...tp.days };
+            for (const [k, v] of Object.entries(incoming.days)) {
+              mergedDays[k] = v;
+            }
+            const nextActive = parsed.activeDayKey && mergedDays[parsed.activeDayKey]
+              ? parsed.activeDayKey
+              : (tp.activeDayKey && mergedDays[tp.activeDayKey] ? tp.activeDayKey : Object.keys(mergedDays)[0]);
+            state.trainingProgram = { activeDayKey: nextActive, days: mergedDays };
+          } else {
+            state.trainingProgram = incoming;
+          }
         } else if (parsed && typeof parsed === 'object' && Array.isArray(parsed.movements)) {
           const targetKey = parsed.dayKey || tp.activeDayKey || 'session_1';
-          tp.days[targetKey] = {
+          const newDay = {
             title: String(parsed.title || tp.days[targetKey]?.title || 'Workout'),
             focus: String(parsed.focus || ''),
             date: parsed.date ? String(parsed.date) : (tp.days[targetKey]?.date || ''),
@@ -2436,214 +2458,26 @@
               })) : []
             }))
           };
-          tp.activeDayKey = targetKey;
-          state.trainingProgram = tp;
+          if (shouldMerge) {
+            tp.days[targetKey] = newDay;
+            tp.activeDayKey = targetKey;
+            state.trainingProgram = tp;
+          } else {
+            state.trainingProgram = { activeDayKey: targetKey, days: { [targetKey]: newDay } };
+          }
         } else {
           throw new Error('JSON must have "movements" or "days".');
         }
 
         await saveState();
         renderTraining();
-        statusEl.textContent = 'Saved routine to cloud.';
+        renderToday();
+        statusEl.textContent = shouldMerge
+          ? 'Merged routine updates into cloud.'
+          : 'Replaced full routine in cloud.';
       } catch (err) {
         statusEl.textContent = `Invalid JSON: ${err.message}`;
       }
-    });
-
-    // --- IN-APP COACH (PICCOLO — DIRECT CLIENT / SPARK PLAN) ---
-    let pendingProposedProgram = null;
-
-    function renderCoach() {
-      const apiKeyInput = document.getElementById('coach-api-key-input');
-      if (apiKeyInput && document.activeElement !== apiKeyInput) {
-        apiKeyInput.value = state.geminiApiKey || '';
-      }
-
-      const profileInput = document.getElementById('coach-profile-input');
-      if (profileInput && document.activeElement !== profileInput) {
-        profileInput.value = state.coachProfile || '';
-      }
-
-      const memoriesInput = document.getElementById('coach-memories-input');
-      if (memoriesInput && document.activeElement !== memoriesInput) {
-        memoriesInput.value = state.coachMemories || '';
-      }
-
-      const logEl = document.getElementById('coach-chat-log');
-      if (!logEl) return;
-      const chats = Array.isArray(state.coachHistory) ? state.coachHistory : [];
-      logEl.innerHTML = chats.length
-        ? chats.map((m) => `
-          <div class="rounded-xl px-3.5 py-2.5 text-xs sm:text-sm whitespace-pre-wrap ${m.role === 'user' ? 'bg-accent/25 border border-accent/40 ml-6' : 'bg-canvas border border-line mr-6'}">
-            <span class="block text-[10px] font-bold uppercase tracking-wider text-muted mb-1">${m.role === 'user' ? 'You' : 'Piccolo'}</span>
-            ${escapeHtml(m.text || '')}
-          </div>
-        `).join('')
-        : '';
-      logEl.scrollTop = logEl.scrollHeight;
-    }
-
-    document.getElementById('clear-coach-chat-btn').addEventListener('click', async () => {
-      if (!confirm('Clear visible chat messages? Your Athlete Profile, Long-Term Memory, and Session History will be kept.')) return;
-      state.coachHistory = [];
-      await saveState();
-      renderCoach();
-    });
-
-    document.getElementById('toggle-coach-profile-btn').addEventListener('click', () => {
-      document.getElementById('coach-profile-panel').classList.toggle('hidden');
-    });
-
-    document.getElementById('save-coach-profile-btn').addEventListener('click', async () => {
-      state.geminiApiKey = document.getElementById('coach-api-key-input').value.trim();
-      state.coachProfile = document.getElementById('coach-profile-input').value.trim();
-      state.coachMemories = document.getElementById('coach-memories-input').value.trim();
-      document.getElementById('coach-profile-status').textContent = 'Saving...';
-      await saveState();
-      document.getElementById('coach-profile-status').textContent = 'Saved to cloud';
-    });
-
-    document.getElementById('coach-chat-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!currentUser) return;
-
-      const apiKey = (state.geminiApiKey || '').trim();
-      if (!apiKey) {
-        document.getElementById('coach-profile-panel').classList.remove('hidden');
-        document.getElementById('coach-profile-status').textContent = 'Add your Gemini API key first.';
-        return;
-      }
-
-      const input = document.getElementById('coach-chat-input');
-      const sendBtn = document.getElementById('coach-send-btn');
-      const text = input.value.trim();
-      if (!text) return;
-
-      state.coachHistory = Array.isArray(state.coachHistory) ? state.coachHistory : [];
-      state.coachHistory.push({ role: 'user', text, at: new Date().toISOString() });
-      input.value = '';
-      sendBtn.disabled = true;
-      sendBtn.textContent = 'Thinking...';
-      renderCoach();
-
-      try {
-        const coachProfile = state.coachProfile || 'No coach profile saved yet.';
-        const coachMemories = state.coachMemories || 'No long-term memories saved yet.';
-        const trainingProgram = state.trainingProgram || { activeDayKey: 'session_1', days: {} };
-        const recentSessions = (Array.isArray(state.sessionHistory) ? state.sessionHistory : []).slice(0, 5);
-        const todayLabel = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
-
-        const systemInstruction = `
-You are "Piccolo," Drama's personal AI strength, hypertrophy, and athletic coach.
-Follow his Athlete & Coaching Handover Profile below strictly—direct, brotherly tone, evidence-based reasoning, honest critique, no automatic praise, respect all injury/medical/stimulant guardrails, and never invent completed sets or RPE.
-Adapt naturally over time using Long-Term Coach Memory and Session History.
-
-=== ATHLETE & COACHING HANDOVER PROFILE ===
-${coachProfile}
-
-=== LONG-TERM COACH MEMORY (PERSISTENT ACROSS CHAT CLEARS) ===
-${coachMemories}
-
-=== OUTPUT RULES ===
-You MUST respond with valid JSON matching this exact shape:
-{
-  "reply": "Your coaching feedback, critique, and next-session guidance in clean markdown/plain text.",
-  "proposedProgram": null,
-  "memoryUpdate": null
-}
-- Set "proposedProgram" to null when you are only answering questions or giving feedback.
-- If the user asks you to adjust future sessions, weights, reps, or generate a new month's routine, set "proposedProgram" to the COMPLETE updated trainingProgram object with exact keys: { "activeDayKey": "...", "days": { ... } }.
-- Never overwrite already-completed logged sets unless explicitly asked.
-- Set "memoryUpdate" to a short, dated bullet note (e.g., "- Dec 18: Neutral DB bench felt solid on right shoulder") ONLY when the athlete shares durable new context (how a weight felt, fatigue/sleep trend, injury flare-up, new weakness, or coaching preference). Otherwise keep it null.
-`;
-
-        const recentHistory = state.coachHistory.slice(-11, -1).map((m) => ({
-          role: m.role === 'assistant' ? 'model' : 'user',
-          parts: [{ text: String(m.text || '') }]
-        }));
-
-        const userPrompt = `TODAY'S DATE: ${todayLabel}\n\nRECENT SESSION HISTORY (ARCHIVE):\n${JSON.stringify(recentSessions)}\n\nCURRENT trainingProgram JSON FROM FIRESTORE:\n${JSON.stringify(trainingProgram)}\n\nATHLETE MESSAGE:\n${text}`;
-
-        const contents = [
-          ...recentHistory,
-          { role: 'user', parts: [{ text: userPrompt }] }
-        ];
-
-        const geminiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent';
-        const res = await fetch(geminiUrl, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-goog-api-key': apiKey
-          },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemInstruction }] },
-            contents,
-            generationConfig: {
-              responseMimeType: 'application/json',
-              temperature: 0.4
-            }
-          })
-        });
-
-        if (!res.ok) {
-          const errText = await res.text();
-          throw new Error(`Gemini API (${res.status}): ${errText}`);
-        }
-
-        const apiJson = await res.json();
-        const rawText = apiJson?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-
-        let parsed;
-        try {
-          parsed = JSON.parse(rawText);
-        } catch (_) {
-          parsed = { reply: rawText, proposedProgram: null, memoryUpdate: null };
-        }
-
-        state.coachHistory.push({
-          role: 'assistant',
-          text: parsed.reply || 'No response generated.',
-          at: new Date().toISOString()
-        });
-
-        if (parsed.memoryUpdate && typeof parsed.memoryUpdate === 'string' && parsed.memoryUpdate.trim()) {
-          const line = parsed.memoryUpdate.trim();
-          state.coachMemories = state.coachMemories ? `${state.coachMemories.trim()}\n${line}` : line;
-        }
-
-        if (parsed.proposedProgram && parsed.proposedProgram.days) {
-          pendingProposedProgram = parsed.proposedProgram;
-          document.getElementById('coach-proposal-box').classList.remove('hidden');
-        }
-
-        await saveState();
-        renderCoach();
-      } catch (err) {
-        state.coachHistory.push({
-          role: 'assistant',
-          text: `Error: ${err.message}`,
-          at: new Date().toISOString()
-        });
-        renderCoach();
-      } finally {
-        sendBtn.disabled = false;
-        sendBtn.textContent = 'Send';
-      }
-    });
-
-    document.getElementById('discard-coach-proposal-btn').addEventListener('click', () => {
-      pendingProposedProgram = null;
-      document.getElementById('coach-proposal-box').classList.add('hidden');
-    });
-
-    document.getElementById('apply-coach-proposal-btn').addEventListener('click', async () => {
-      if (!pendingProposedProgram) return;
-      state.trainingProgram = normalizeTrainingProgram(pendingProposedProgram);
-      pendingProposedProgram = null;
-      document.getElementById('coach-proposal-box').classList.add('hidden');
-      await saveState();
-      renderTraining();
     });
 
     function escapeHtml(str) {
