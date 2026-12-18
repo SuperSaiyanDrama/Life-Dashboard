@@ -2306,7 +2306,7 @@ You MUST respond with valid JSON matching this exact shape:
           { role: 'user', parts: [{ text: userPrompt }] }
         ];
 
-        const geminiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
+        const geminiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent';
         const res = await fetch(geminiUrl, {
           method: 'POST',
           headers: {
