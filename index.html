@@ -686,7 +686,7 @@
         <div id="coach-profile-panel" class="hidden space-y-3 p-3.5 rounded-xl bg-canvas border border-line">
           <div class="space-y-1.5">
             <label for="coach-api-key-input" class="block text-xs font-semibold uppercase tracking-wider text-muted">Gemini API Key (saved privately in Firestore)</label>
-            <input id="coach-api-key-input" type="password" class="w-full rounded-xl border border-line bg-surface px-3 py-2 text-xs font-mono focus:outline-none focus:border-accent" placeholder="AIza..." autocomplete="off" />
+            <input id="coach-api-key-input" type="password" class="w-full rounded-xl border border-line bg-surface px-3 py-2 text-xs font-mono focus:outline-none focus:border-accent" placeholder="AQ... or AIza..." autocomplete="off" />
           </div>
 
           <div class="space-y-1.5">
@@ -2306,10 +2306,13 @@ You MUST respond with valid JSON matching this exact shape:
           { role: 'user', parts: [{ text: userPrompt }] }
         ];
 
-        const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const geminiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
         const res = await fetch(geminiUrl, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey
+          },
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: systemInstruction }] },
             contents,
