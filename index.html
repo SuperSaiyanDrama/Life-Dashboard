@@ -60,7 +60,7 @@
     .pill-btn:hover:not(.active) {
       background-color: rgba(255, 255, 255, 0.08);
     }
-    .cat-pill.active, .pay-pill.active, .shift-pill.active {
+    .cat-pill.active, .pay-pill.active {
       background-color: #0075FF;
       color: #FFFFFF;
       border-color: #0075FF;
@@ -673,10 +673,7 @@
       <!-- IN-APP GEMINI COACH (PICCOLO) — SPARK FREE PLAN -->
       <div class="panel p-5 sm:p-6 space-y-4">
         <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div>
-            <h3 class="text-base font-bold">Coach Piccolo</h3>
-            <p class="text-xs text-muted">Knows today's date, your shift status, long-term memory, and permanent session history.</p>
-          </div>
+          <h3 class="text-base font-bold">Coach Piccolo</h3>
           <div class="flex items-center gap-2">
             <button type="button" id="clear-coach-chat-btn" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-surface hover:bg-subtle transition text-muted hover:text-ink">
               Clear Chat
@@ -685,17 +682,6 @@
               Settings &amp; Profile
             </button>
           </div>
-        </div>
-
-        <!-- Shift-Aware Quick Check-In -->
-        <div class="flex flex-wrap items-center gap-2 p-3 rounded-xl bg-canvas border border-line">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-muted mr-1">Shift Check-In:</span>
-          <div id="shift-pills" class="flex flex-wrap gap-1.5">
-            <button type="button" data-shift-pill="Off Day" class="shift-pill px-2.5 py-1 rounded-full border border-line bg-surface text-[11px] font-semibold transition">Off Day</button>
-            <button type="button" data-shift-pill="Work Shift (12hr)" class="shift-pill px-2.5 py-1 rounded-full border border-line bg-surface text-[11px] font-semibold transition">Work Shift (12hr)</button>
-            <button type="button" data-shift-pill="Post-Shift" class="shift-pill px-2.5 py-1 rounded-full border border-line bg-surface text-[11px] font-semibold transition">Post-Shift</button>
-          </div>
-          <input id="shift-note-input" type="text" placeholder="Optional: sleep, energy, or soreness note..." class="flex-1 min-w-[180px] rounded-lg border border-line bg-surface px-2.5 py-1 text-xs focus:outline-none focus:border-accent" />
         </div>
 
         <!-- Editable API Key, Coach Profile & Long-Term Memory Drawer -->
@@ -855,8 +841,7 @@
       geminiApiKey: '',
       coachProfile: '',
       coachMemories: '',
-      coachHistory: [],
-      shiftCheckIn: { status: 'Off Day', note: '', date: '' }
+      coachHistory: []
     };
 
     let currentUser = null;
@@ -1376,10 +1361,7 @@
             geminiApiKey: typeof data.geminiApiKey === 'string' ? data.geminiApiKey : '',
             coachProfile: typeof data.coachProfile === 'string' ? data.coachProfile : '',
             coachMemories: typeof data.coachMemories === 'string' ? data.coachMemories : '',
-            coachHistory: Array.isArray(data.coachHistory) ? data.coachHistory : [],
-            shiftCheckIn: (data.shiftCheckIn && typeof data.shiftCheckIn === 'object')
-              ? { status: data.shiftCheckIn.status || 'Off Day', note: data.shiftCheckIn.note || '', date: data.shiftCheckIn.date || '' }
-              : { status: 'Off Day', note: '', date: '' }
+            coachHistory: Array.isArray(data.coachHistory) ? data.coachHistory : []
           };
         } else {
           state = structuredClone(DEFAULT_STATE);
@@ -2217,7 +2199,6 @@
       listEl.innerHTML = filtered.map(({ entry, realIdx }) => {
         const dt = entry.date ? parseIsoToDate(entry.date) : (entry.finishedAt ? new Date(entry.finishedAt) : new Date());
         const dateStr = dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-        const shiftTag = entry.shiftStatus ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-surface border border-line text-muted">${escapeHtml(entry.shiftStatus)}</span>` : '';
         const movSummary = (entry.movements || []).map((m) => {
           const setsTxt = (m.sets || []).map((s) => `${s.weight !== '' && s.weight !== undefined ? s.weight : 'BW'}×${s.reps || 0}`).join(', ');
           return `<div class="text-[11px] text-muted flex flex-wrap justify-between gap-2"><span class="text-ink font-medium">${escapeHtml(m.name)}</span><span>${escapeHtml(setsTxt || '—')}</span></div>`;
@@ -2228,13 +2209,12 @@
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <div class="flex items-center gap-2">
                 <span class="text-xs font-bold text-ink">${escapeHtml(entry.title || 'Workout')}</span>
-                ${shiftTag}
+                <button type="button" data-del-hist="${realIdx}" class="text-muted hover:text-red-400 text-xs font-bold leading-none px-1" title="Delete snapshot">×</button>
               </div>
               <div class="flex items-center gap-1.5">
                 <button type="button" data-hist-shift="${realIdx}" data-delta="-1" class="w-6 h-6 rounded-full border border-line bg-surface hover:bg-subtle text-[11px] font-semibold flex items-center justify-center transition" title="Previous day">&lt;</button>
                 <span class="text-[11px] text-muted min-w-[78px] text-center">${escapeHtml(dateStr)}</span>
                 <button type="button" data-hist-shift="${realIdx}" data-delta="1" class="w-6 h-6 rounded-full border border-line bg-surface hover:bg-subtle text-[11px] font-semibold flex items-center justify-center transition" title="Next day">&gt;</button>
-                <button type="button" data-del-hist="${realIdx}" class="text-muted hover:text-ink text-xs ml-1" title="Delete snapshot">×</button>
               </div>
             </div>
             <div class="space-y-1 border-t border-line/60 pt-2">${movSummary}</div>
@@ -2344,7 +2324,6 @@
           finishedAt: new Date().toISOString(),
           dayKey: tp.activeDayKey,
           title: activeDay.title || 'Workout',
-          shiftStatus: state.shiftCheckIn?.status || 'Off Day',
           movements: movements.map((m) => ({
             name: m.name,
             muscle: m.muscle || '',
@@ -2448,15 +2427,6 @@
         memoriesInput.value = state.coachMemories || '';
       }
 
-      const activeShift = state.shiftCheckIn?.status || 'Off Day';
-      document.querySelectorAll('[data-shift-pill]').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.shiftPill === activeShift);
-      });
-      const shiftNoteInput = document.getElementById('shift-note-input');
-      if (shiftNoteInput && document.activeElement !== shiftNoteInput) {
-        shiftNoteInput.value = state.shiftCheckIn?.note || '';
-      }
-
       const logEl = document.getElementById('coach-chat-log');
       if (!logEl) return;
       const chats = Array.isArray(state.coachHistory) ? state.coachHistory : [];
@@ -2467,30 +2437,9 @@
             ${escapeHtml(m.text || '')}
           </div>
         `).join('')
-        : `<p class="text-xs text-muted py-2">No check-ins yet. Open Settings &amp; Profile to add your API key &amp; handover profile, then ask Piccolo for a review.</p>`;
+        : '';
       logEl.scrollTop = logEl.scrollHeight;
     }
-
-    document.querySelectorAll('[data-shift-pill]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.shiftCheckIn = {
-          ...(state.shiftCheckIn || {}),
-          status: btn.dataset.shiftPill,
-          date: toLocalIsoDate(new Date())
-        };
-        saveState();
-        renderCoach();
-      });
-    });
-
-    document.getElementById('shift-note-input').addEventListener('change', (e) => {
-      state.shiftCheckIn = {
-        ...(state.shiftCheckIn || {}),
-        note: e.target.value.trim(),
-        date: toLocalIsoDate(new Date())
-      };
-      saveState();
-    });
 
     document.getElementById('clear-coach-chat-btn').addEventListener('click', async () => {
       if (!confirm('Clear visible chat messages? Your Athlete Profile, Long-Term Memory, and Session History will be kept.')) return;
@@ -2540,7 +2489,6 @@
         const coachMemories = state.coachMemories || 'No long-term memories saved yet.';
         const trainingProgram = state.trainingProgram || { activeDayKey: 'session_1', days: {} };
         const recentSessions = (Array.isArray(state.sessionHistory) ? state.sessionHistory : []).slice(0, 5);
-        const shiftInfo = state.shiftCheckIn || { status: 'Off Day', note: '' };
         const todayLabel = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
 
         const systemInstruction = `
@@ -2564,7 +2512,7 @@ You MUST respond with valid JSON matching this exact shape:
 - Set "proposedProgram" to null when you are only answering questions or giving feedback.
 - If the user asks you to adjust future sessions, weights, reps, or generate a new month's routine, set "proposedProgram" to the COMPLETE updated trainingProgram object with exact keys: { "activeDayKey": "...", "days": { ... } }.
 - Never overwrite already-completed logged sets unless explicitly asked.
-- Set "memoryUpdate" to a short, dated bullet note (e.g., "- Dec 18: Neutral DB bench felt solid on right shoulder; slight fatigue after 12hr shift") ONLY when the athlete shares durable new context (how a weight felt, fatigue/sleep trend, injury flare-up, new weakness, or coaching preference). Otherwise keep it null.
+- Set "memoryUpdate" to a short, dated bullet note (e.g., "- Dec 18: Neutral DB bench felt solid on right shoulder") ONLY when the athlete shares durable new context (how a weight felt, fatigue/sleep trend, injury flare-up, new weakness, or coaching preference). Otherwise keep it null.
 `;
 
         const recentHistory = state.coachHistory.slice(-11, -1).map((m) => ({
@@ -2572,7 +2520,7 @@ You MUST respond with valid JSON matching this exact shape:
           parts: [{ text: String(m.text || '') }]
         }));
 
-        const userPrompt = `TODAY'S DATE: ${todayLabel}\nSHIFT CHECK-IN: ${shiftInfo.status}${shiftInfo.note ? ` — ${shiftInfo.note}` : ''}\n\nRECENT SESSION HISTORY (ARCHIVE):\n${JSON.stringify(recentSessions)}\n\nCURRENT trainingProgram JSON FROM FIRESTORE:\n${JSON.stringify(trainingProgram)}\n\nATHLETE MESSAGE:\n${text}`;
+        const userPrompt = `TODAY'S DATE: ${todayLabel}\n\nRECENT SESSION HISTORY (ARCHIVE):\n${JSON.stringify(recentSessions)}\n\nCURRENT trainingProgram JSON FROM FIRESTORE:\n${JSON.stringify(trainingProgram)}\n\nATHLETE MESSAGE:\n${text}`;
 
         const contents = [
           ...recentHistory,
