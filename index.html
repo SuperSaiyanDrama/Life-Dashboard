@@ -744,12 +744,20 @@
 
       <!-- PERMANENT SESSION HISTORY -->
       <div class="panel p-5 sm:p-6 space-y-4">
-        <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 flex-wrap">
           <div>
             <h3 class="text-base font-bold">Session History</h3>
             <p class="text-xs text-muted">Permanent archive of finished workouts so you can track where you started and where you're going.</p>
           </div>
-          <span id="session-history-count" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-surface border border-line whitespace-nowrap">0 sessions</span>
+          <div class="flex items-center gap-2 flex-wrap">
+            <div class="flex items-center gap-1">
+              <button type="button" id="history-prev-month-btn" class="w-7 h-7 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-xs font-semibold transition" title="Previous month">&lt;</button>
+              <select id="history-month-select" class="rounded-full border border-line bg-surface px-2.5 py-1 text-xs font-semibold focus:outline-none focus:border-accent"></select>
+              <select id="history-year-select" class="rounded-full border border-line bg-surface px-2.5 py-1 text-xs font-semibold focus:outline-none focus:border-accent"></select>
+              <button type="button" id="history-next-month-btn" class="w-7 h-7 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-xs font-semibold transition" title="Next month">&gt;</button>
+            </div>
+            <span id="session-history-count" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-surface border border-line whitespace-nowrap">0 sessions</span>
+          </div>
         </div>
         <div id="session-history-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
       </div>
@@ -857,10 +865,16 @@
     let viewDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
     let activeTimelineIsoDate = null;
     let moneyViewDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+    let historyViewDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
     let selectedCategory = EXCEL_CATEGORIES[0].key;
     let selectedPayment = PAYMENT_METHODS[0];
     let state = structuredClone(DEFAULT_STATE);
     let unsubscribeDoc = null;
+
+    const HISTORY_MONTH_NAMES = [
+      'January','February','March','April','May','June',
+      'July','August','September','October','November','December'
+    ];
 
     const authScreen = document.getElementById('auth-screen');
     const appScreen = document.getElementById('app-screen');
@@ -905,6 +919,7 @@
         days[k] = {
           title: String(v?.title || k),
           focus: String(v?.focus || ''),
+          date: v?.date ? String(v.date) : '',
           currentIndex: Number.isFinite(Number(v?.currentIndex)) ? Number(v.currentIndex) : 0,
           completedSessions: Array.isArray(v?.completedSessions) ? v.completedSessions : [],
           movements
@@ -1985,6 +2000,29 @@
       return Array.isArray(mov.sets) && mov.sets.length > 0 && mov.sets.every((s) => Boolean(s.done));
     }
 
+    function getSessionSortTime(dayKey, dayObj) {
+      const title = String(dayObj?.title || dayKey || '');
+      const m = title.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{1,2})(?:,?\s*(\d{4}))?/i);
+      if (m) {
+        const year = m[3] ? Number(m[3]) : new Date().getFullYear();
+        const dt = new Date(`${m[1]} ${m[2]}, ${year}`);
+        if (!isNaN(dt.getTime())) return dt.getTime();
+      }
+      if (dayObj?.date) {
+        const dt = parseIsoToDate(dayObj.date);
+        if (!isNaN(dt.getTime())) return dt.getTime();
+      }
+      const numMatch = String(dayKey || '').match(/\d+/);
+      return numMatch ? Number(numMatch[0]) : Number.MAX_SAFE_INTEGER;
+    }
+
+    function getSortedDayKeys(tp) {
+      return Object.keys(tp.days || {}).sort((a, b) => {
+        const diff = getSessionSortTime(a, tp.days[a]) - getSessionSortTime(b, tp.days[b]);
+        return diff !== 0 ? diff : a.localeCompare(b);
+      });
+    }
+
     function bindSetInputs(container, curMov) {
       container.querySelectorAll('[data-set-weight]').forEach((inp) => {
         inp.addEventListener('change', () => {
@@ -2012,7 +2050,7 @@
     function renderTraining() {
       const tp = normalizeTrainingProgram(state.trainingProgram);
       state.trainingProgram = tp;
-      const dayKeys = Object.keys(tp.days);
+      const dayKeys = getSortedDayKeys(tp);
       const activeDay = tp.days[tp.activeDayKey];
       const movements = activeDay.movements || [];
 
@@ -2132,20 +2170,53 @@
       });
     }
 
+    function populateHistorySelectors(allHistory) {
+      const monthSel = document.getElementById('history-month-select');
+      const yearSel = document.getElementById('history-year-select');
+      if (!monthSel || !yearSel) return;
+
+      monthSel.innerHTML = HISTORY_MONTH_NAMES.map((name, i) =>
+        `<option value="${i}" ${i === historyViewDate.getMonth() ? 'selected' : ''}>${name}</option>`
+      ).join('');
+
+      const years = new Set([new Date().getFullYear(), historyViewDate.getFullYear()]);
+      allHistory.forEach((e) => {
+        const dt = e.date ? parseIsoToDate(e.date) : (e.finishedAt ? new Date(e.finishedAt) : null);
+        if (dt && !isNaN(dt.getTime())) years.add(dt.getFullYear());
+      });
+      yearSel.innerHTML = [...years].sort((a, b) => b - a).map((y) =>
+        `<option value="${y}" ${y === historyViewDate.getFullYear() ? 'selected' : ''}>${y}</option>`
+      ).join('');
+    }
+
     function renderSessionHistory() {
-      const history = Array.isArray(state.sessionHistory) ? state.sessionHistory : [];
-      document.getElementById('session-history-count').textContent = `${history.length} session${history.length === 1 ? '' : 's'}`;
+      const allHistory = Array.isArray(state.sessionHistory) ? state.sessionHistory : [];
+      populateHistorySelectors(allHistory);
+
+      const selYear = historyViewDate.getFullYear();
+      const selMonth = historyViewDate.getMonth();
+
+      const filtered = allHistory
+        .map((entry, realIdx) => ({ entry, realIdx }))
+        .filter(({ entry }) => {
+          const dt = entry.date ? parseIsoToDate(entry.date) : (entry.finishedAt ? new Date(entry.finishedAt) : null);
+          return dt && !isNaN(dt.getTime()) && dt.getFullYear() === selYear && dt.getMonth() === selMonth;
+        });
+
+      const countEl = document.getElementById('session-history-count');
+      if (countEl) countEl.textContent = `${filtered.length} session${filtered.length === 1 ? '' : 's'}`;
+
       const listEl = document.getElementById('session-history-list');
       if (!listEl) return;
 
-      if (!history.length) {
-        listEl.innerHTML = `<p class="text-xs text-muted py-3 text-center">No archived sessions yet. Click "Finish Session" when all movements are complete to save a permanent snapshot here.</p>`;
+      if (!filtered.length) {
+        listEl.innerHTML = `<p class="text-xs text-muted py-3 text-center">No sessions archived for ${HISTORY_MONTH_NAMES[selMonth]} ${selYear}.</p>`;
         return;
       }
 
-      listEl.innerHTML = history.map((entry, idx) => {
-        const dt = entry.finishedAt ? new Date(entry.finishedAt) : null;
-        const dateStr = dt ? dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : (entry.date || '—');
+      listEl.innerHTML = filtered.map(({ entry, realIdx }) => {
+        const dt = entry.date ? parseIsoToDate(entry.date) : (entry.finishedAt ? new Date(entry.finishedAt) : new Date());
+        const dateStr = dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
         const shiftTag = entry.shiftStatus ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-surface border border-line text-muted">${escapeHtml(entry.shiftStatus)}</span>` : '';
         const movSummary = (entry.movements || []).map((m) => {
           const setsTxt = (m.sets || []).map((s) => `${s.weight !== '' && s.weight !== undefined ? s.weight : 'BW'}×${s.reps || 0}`).join(', ');
@@ -2159,15 +2230,32 @@
                 <span class="text-xs font-bold text-ink">${escapeHtml(entry.title || 'Workout')}</span>
                 ${shiftTag}
               </div>
-              <div class="flex items-center gap-2">
-                <span class="text-[11px] text-muted">${escapeHtml(dateStr)}</span>
-                <button type="button" data-del-hist="${idx}" class="text-muted hover:text-ink text-xs" title="Delete snapshot">×</button>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-hist-shift="${realIdx}" data-delta="-1" class="w-6 h-6 rounded-full border border-line bg-surface hover:bg-subtle text-[11px] font-semibold flex items-center justify-center transition" title="Previous day">&lt;</button>
+                <span class="text-[11px] text-muted min-w-[78px] text-center">${escapeHtml(dateStr)}</span>
+                <button type="button" data-hist-shift="${realIdx}" data-delta="1" class="w-6 h-6 rounded-full border border-line bg-surface hover:bg-subtle text-[11px] font-semibold flex items-center justify-center transition" title="Next day">&gt;</button>
+                <button type="button" data-del-hist="${realIdx}" class="text-muted hover:text-ink text-xs ml-1" title="Delete snapshot">×</button>
               </div>
             </div>
             <div class="space-y-1 border-t border-line/60 pt-2">${movSummary}</div>
           </div>
         `;
       }).join('');
+
+      listEl.querySelectorAll('[data-hist-shift]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.histShift);
+          const delta = Number(btn.dataset.delta);
+          const item = state.sessionHistory[idx];
+          if (!item) return;
+          const baseIso = item.date || toLocalIsoDate(item.finishedAt ? new Date(item.finishedAt) : new Date());
+          const newIso = shiftIsoDate(baseIso, delta);
+          item.date = newIso;
+          item.finishedAt = parseIsoToDate(newIso).toISOString();
+          saveState();
+          renderSessionHistory();
+        });
+      });
 
       listEl.querySelectorAll('[data-del-hist]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -2177,6 +2265,23 @@
         });
       });
     }
+
+    document.getElementById('history-month-select')?.addEventListener('change', (e) => {
+      historyViewDate = new Date(historyViewDate.getFullYear(), Number(e.target.value), 1);
+      renderSessionHistory();
+    });
+    document.getElementById('history-year-select')?.addEventListener('change', (e) => {
+      historyViewDate = new Date(Number(e.target.value), historyViewDate.getMonth(), 1);
+      renderSessionHistory();
+    });
+    document.getElementById('history-prev-month-btn')?.addEventListener('click', () => {
+      historyViewDate = new Date(historyViewDate.getFullYear(), historyViewDate.getMonth() - 1, 1);
+      renderSessionHistory();
+    });
+    document.getElementById('history-next-month-btn')?.addEventListener('click', () => {
+      historyViewDate = new Date(historyViewDate.getFullYear(), historyViewDate.getMonth() + 1, 1);
+      renderSessionHistory();
+    });
 
     document.getElementById('workout-day-select').addEventListener('change', (e) => {
       const tp = normalizeTrainingProgram(state.trainingProgram);
@@ -2188,7 +2293,7 @@
 
     document.getElementById('workout-prev-day-btn').addEventListener('click', () => {
       const tp = normalizeTrainingProgram(state.trainingProgram);
-      const dayKeys = Object.keys(tp.days);
+      const dayKeys = getSortedDayKeys(tp);
       const idx = dayKeys.indexOf(tp.activeDayKey);
       if (idx > 0) {
         tp.activeDayKey = dayKeys[idx - 1];
@@ -2200,7 +2305,7 @@
 
     document.getElementById('workout-next-day-btn').addEventListener('click', () => {
       const tp = normalizeTrainingProgram(state.trainingProgram);
-      const dayKeys = Object.keys(tp.days);
+      const dayKeys = getSortedDayKeys(tp);
       const idx = dayKeys.indexOf(tp.activeDayKey);
       if (idx >= 0 && idx < dayKeys.length - 1) {
         tp.activeDayKey = dayKeys[idx + 1];
@@ -2294,6 +2399,7 @@
           tp.days[targetKey] = {
             title: String(parsed.title || tp.days[targetKey]?.title || 'Workout'),
             focus: String(parsed.focus || ''),
+            date: parsed.date ? String(parsed.date) : (tp.days[targetKey]?.date || ''),
             currentIndex: 0,
             completedSessions: tp.days[targetKey]?.completedSessions || [],
             movements: parsed.movements.map((m, idx) => ({
