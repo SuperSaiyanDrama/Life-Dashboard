@@ -60,7 +60,7 @@
     .pill-btn:hover:not(.active) {
       background-color: rgba(255, 255, 255, 0.08);
     }
-    .cat-pill.active, .pay-pill.active {
+    .cat-pill.active, .pay-pill.active, .shift-pill.active {
       background-color: #0075FF;
       color: #FFFFFF;
       border-color: #0075FF;
@@ -170,18 +170,21 @@
 
     <!-- TODAY VIEW -->
     <section id="tab-today" class="tab-panel space-y-6">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="panel p-5">
-          <span class="text-xs font-semibold uppercase tracking-wider text-muted">Left This Month</span>
-          <p id="today-budget-left" class="text-3xl font-bold tracking-tight mt-2">$0.00</p>
-          <p id="today-budget-meta" class="text-xs text-muted mt-1">Income $0.00 − Spent $0.00</p>
-        </div>
-        <div class="panel p-5 md:col-span-2">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div class="panel p-5 md:col-span-5 space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold uppercase tracking-wider text-muted">Today's One Thing</span>
-            <span class="text-xs text-muted">Saved to cloud</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-muted">Today's Schedule</span>
+            <span id="today-date-label" class="text-xs font-semibold text-sky-300"></span>
           </div>
-          <input id="today-focus-input" type="text" class="mt-2 w-full text-lg font-semibold bg-transparent border-b border-transparent focus:border-line focus:outline-none pb-1" placeholder="What is your main priority today?" />
+          <div id="today-calendar-events" class="space-y-1.5 text-sm"></div>
+        </div>
+
+        <div class="panel p-5 md:col-span-7 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-muted">Today's Training</span>
+            <span id="today-training-session" class="text-xs font-semibold text-sky-300">Rest Day</span>
+          </div>
+          <div id="today-training-exercises" class="space-y-1 text-sm text-muted"></div>
         </div>
       </div>
 
@@ -578,21 +581,21 @@
       <!-- Top Row: Workout Card (Compact Dropdown Switcher) + Session Progress Card -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         <div class="panel p-5 sm:p-6 lg:col-span-8 flex flex-col justify-between gap-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center justify-between gap-2">
             <span class="inline-block whitespace-nowrap text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-accent/20 text-sky-300 border border-accent/30">Active Workout</span>
-            <div class="flex items-center gap-2 flex-wrap">
-              <div class="flex items-center gap-1">
-                <button type="button" id="workout-prev-day-btn" class="w-8 h-8 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-xs font-semibold transition" title="Previous session">&lt;</button>
-                <select id="workout-day-select" class="rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-accent max-w-[230px] sm:max-w-[280px] truncate"></select>
-                <button type="button" id="workout-next-day-btn" class="w-8 h-8 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-xs font-semibold transition" title="Next session">&gt;</button>
-              </div>
-              <button type="button" id="toggle-routine-json-btn" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-surface hover:bg-subtle transition whitespace-nowrap">Import Routine</button>
-            </div>
+            <button type="button" id="toggle-routine-json-btn" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-surface hover:bg-subtle transition whitespace-nowrap">Import Routine</button>
           </div>
 
-          <div class="space-y-1">
-            <h2 id="workout-card-title" class="text-2xl sm:text-3xl font-bold tracking-tight">Push Day</h2>
-            <p id="workout-card-meta" class="text-sm text-muted">0 movements • 0/0 sets done</p>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1 min-w-0">
+              <h2 id="workout-card-title" class="text-2xl sm:text-3xl font-bold tracking-tight">Push Day</h2>
+              <p id="workout-card-meta" class="text-sm text-muted">0 movements • 0/0 sets done</p>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" id="workout-prev-day-btn" class="w-8 h-8 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-xs font-semibold transition" title="Previous session">&lt;</button>
+              <select id="workout-day-select" class="rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-accent max-w-[210px] sm:max-w-[280px] truncate"></select>
+              <button type="button" id="workout-next-day-btn" class="w-8 h-8 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-xs font-semibold transition" title="Next session">&gt;</button>
+            </div>
           </div>
         </div>
 
@@ -660,10 +663,7 @@
 
         <div class="panel p-5 sm:p-6 lg:col-span-4 space-y-4">
           <div class="flex items-center justify-between gap-2">
-            <div>
-              <h3 class="text-base font-bold">Workout Queue</h3>
-              <p id="queue-next-label" class="text-xs text-muted">Up next: —</p>
-            </div>
+            <h3 class="text-base font-bold">Workout Queue</h3>
             <span id="queue-completed-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-surface border border-line whitespace-nowrap">0 completed</span>
           </div>
           <div id="workout-queue-list" class="space-y-2"></div>
@@ -733,7 +733,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 flex-wrap">
           <div>
             <h3 class="text-base font-bold">Session History</h3>
-            <p class="text-xs text-muted">Permanent archive of finished workouts so you can track where you started and where you're going.</p>
+            <p class="text-xs text-muted">Permanent archive of finished workouts.</p>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
             <div class="flex items-center gap-1">
@@ -1423,6 +1423,7 @@
       if (!googleAccessToken) {
         calSyncStatus.textContent = 'Not connected';
         renderCalendar();
+        renderToday();
         return;
       }
       const cells = getMonthGridDates(viewDate.getFullYear(), viewDate.getMonth());
@@ -1450,12 +1451,14 @@
 
         calSyncStatus.textContent = `Synced (${myEvents.length} mine • ${fianceeEvents.length} Brianna)`;
         renderCalendar();
+        renderToday();
         if (activeTimelineIsoDate) renderDayTimelineContent();
       } catch (err) {
         if (err.code === 401) {
           clearGCalToken();
           calSyncStatus.textContent = 'Session expired';
           renderCalendar();
+          renderToday();
           return;
         }
         calSyncStatus.textContent = `Error: ${err.message}`;
@@ -1568,23 +1571,69 @@
       renderCoach();
     }
 
+    function matchesTodayLabel(dayKey, dayObj, now) {
+      const isoToday = toLocalIsoDate(now);
+      if (dayObj?.date && dayObj.date.slice(0, 10) === isoToday) return true;
+      const title = String(dayObj?.title || dayKey || '');
+      const shortMonth = now.toLocaleDateString('en-US', { month: 'short' }).toLowerCase();
+      const longMonth = now.toLocaleDateString('en-US', { month: 'long' }).toLowerCase();
+      const dayNum = String(now.getDate());
+      const re = new RegExp(`\\b(${shortMonth}|${longMonth})\\s+0?${dayNum}\\b`, 'i');
+      return re.test(title);
+    }
+
     function renderToday() {
-      const m = getMoneyData(getMonthKey(new Date()));
-      const inc = m.income.reduce((s, i) => s + Number(i.amount || 0), 0);
-      const billsTotal = m.bills.reduce((s, b) => s + Number(b.amount || 0), 0);
-      const spendingTotal = m.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
-      const savingsTotal = m.transfers.filter((t) => t.type === 'Savings').reduce((s, t) => s + Number(t.amount || 0), 0);
-      const dc = m.debtCarryover || { chase: 0, discover: 0 };
-      const debtCarryoverTotal = Number(dc.chase || 0) + Number(dc.discover || 0);
-      const totalOut = billsTotal + spendingTotal + savingsTotal + debtCarryoverTotal;
-      const left = inc - totalOut;
+      const now = new Date();
+      const todayIso = toLocalIsoDate(now);
+      const m = getMoneyData(getMonthKey(now));
 
-      document.getElementById('today-budget-left').textContent = fmtMoney(left);
-      document.getElementById('today-budget-meta').textContent = `Income ${fmtMoney(inc)} − spent ${fmtMoney(totalOut)}`;
+      // 1. Today's Schedule card
+      const dateEl = document.getElementById('today-date-label');
+      if (dateEl) {
+        dateEl.textContent = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      }
+      const eventsEl = document.getElementById('today-calendar-events');
+      const todayEvents = gcalEvents.filter((ev) => eventOccursOnIsoDate(ev, todayIso));
+      if (eventsEl) {
+        if (!todayEvents.length) {
+          eventsEl.innerHTML = `<p class="text-muted text-xs py-1">${googleAccessToken ? 'No activities or appointments scheduled today.' : 'Reconnect Google Calendar to view today’s events.'}</p>`;
+        } else {
+          eventsEl.innerHTML = todayEvents.map((ev) => {
+            const timeLabel = ev.start?.dateTime
+              ? formatShortTime(new Date(ev.start.dateTime))
+              : 'All day';
+            const owner = ev._source === 'fiancee' ? ' • Brianna' : '';
+            return `
+              <div class="flex items-center justify-between gap-2 py-1 border-b border-line/60 last:border-b-0 text-xs sm:text-sm">
+                <span class="font-medium text-ink truncate">${escapeHtml(ev.summary || '(No title)')}${escapeHtml(owner)}</span>
+                <span class="text-muted text-xs shrink-0">${escapeHtml(timeLabel)}</span>
+              </div>
+            `;
+          }).join('');
+        }
+      }
 
-      const focusInput = document.getElementById('today-focus-input');
-      if (document.activeElement !== focusInput) focusInput.value = state.focusToday || '';
+      // 2. Today's Training card (exercise names only, or Rest Day)
+      const tp = normalizeTrainingProgram(state.trainingProgram);
+      const matchingDay = Object.entries(tp.days || {}).find(([k, v]) => matchesTodayLabel(k, v, now));
+      const sessionLabelEl = document.getElementById('today-training-session');
+      const exercisesEl = document.getElementById('today-training-exercises');
 
+      if (!matchingDay) {
+        if (sessionLabelEl) sessionLabelEl.textContent = 'Rest Day';
+        if (exercisesEl) exercisesEl.innerHTML = `<p class="text-xs sm:text-sm text-muted">No training session scheduled for today.</p>`;
+      } else {
+        const [, dayObj] = matchingDay;
+        if (sessionLabelEl) sessionLabelEl.textContent = dayObj.title || 'Scheduled Session';
+        const movs = dayObj.movements || [];
+        if (exercisesEl) {
+          exercisesEl.innerHTML = movs.length
+            ? `<ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-xs sm:text-sm text-ink">${movs.map((mov) => `<li class="truncate">• ${escapeHtml(mov.name)}</li>`).join('')}</ul>`
+            : `<p class="text-xs sm:text-sm text-muted">Rest Day</p>`;
+        }
+      }
+
+      // 3. To-Do List
       const todoList = document.getElementById('todo-list');
       todoList.innerHTML = (state.todos || []).map((t) => `
         <div class="flex items-center justify-between py-2.5 gap-3">
@@ -1609,16 +1658,12 @@
         });
       });
 
+      // 4. Bills Unpaid
       const unpaid = m.bills.filter((b) => !b.paid);
       document.getElementById('today-unpaid-bills').innerHTML = unpaid.length
         ? unpaid.map((b) => `<div class="flex justify-between"><span>${escapeHtml(b.name)}</span><span class="font-semibold">${fmtMoney(b.amount)}</span></div>`).join('')
         : `<p class="text-muted">No unpaid bills for this month.</p>`;
     }
-
-    document.getElementById('today-focus-input').addEventListener('change', (e) => {
-      state.focusToday = e.target.value;
-      saveState();
-    });
 
     document.getElementById('todo-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -2124,8 +2169,6 @@
         bindSetInputs(setsMobile, curMov);
       }
 
-      const nextMov = movements.find((m, i) => i !== safeIdx && !isMovementComplete(m)) || movements[safeIdx + 1] || null;
-      document.getElementById('queue-next-label').textContent = nextMov ? `Up next: ${nextMov.name}` : 'Up next: All movements done';
       document.getElementById('queue-completed-badge').textContent = `${completedCount} completed`;
 
       const queueList = document.getElementById('workout-queue-list');
