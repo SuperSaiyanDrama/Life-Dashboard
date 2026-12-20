@@ -46,37 +46,55 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
     .panel {
-      background: linear-gradient(127.09deg, rgba(6, 11, 40, 0.90) 19.41%, rgba(10, 14, 35, 0.55) 76.65%);
+      background: linear-gradient(127.09deg, rgba(6, 11, 40, 0.92) 19.41%, rgba(10, 14, 35, 0.62) 76.65%);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
       border-radius: 18px;
-      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.45);
+      box-shadow:
+        0 0 0 1px rgba(0, 117, 255, 0.14),
+        0 0 22px -6px rgba(0, 117, 255, 0.28),
+        0 18px 32px -14px rgba(0, 0, 0, 0.55);
+    }
+    .stat-glow-card {
+      background: linear-gradient(145deg, rgba(11, 20, 55, 0.92) 0%, rgba(6, 11, 40, 0.85) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.30);
+      border-radius: 16px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 0 16px -6px rgba(0, 117, 255, 0.35);
     }
 
-    /* Daily Briefing card with subtle time-of-day scenery */
-    .briefing-card {
+    /* Daily Briefing & Financial Overview cards with subtle time-of-day scenery */
+    .briefing-card, .overview-card {
       position: relative;
       overflow: hidden;
-      border-color: rgba(56, 189, 248, 0.25);
+      border-color: rgba(56, 189, 248, 0.42);
+      box-shadow:
+        0 0 0 1px rgba(56, 189, 248, 0.18),
+        0 0 28px -6px rgba(56, 189, 248, 0.35),
+        0 18px 32px -14px rgba(0, 0, 0, 0.55);
     }
-    .briefing-scenery {
+    .briefing-scenery, .overview-scenery {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
       background-size: cover;
       background-position: right center;
-      opacity: 0.45;
+      background-repeat: no-repeat;
+      opacity: 0.48;
       pointer-events: none;
-      -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.4) 45%, rgba(0, 0, 0, 0.95) 100%);
-      mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.4) 45%, rgba(0, 0, 0, 0.95) 100%);
+      -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0.35) 42%, rgba(0, 0, 0, 0.98) 100%);
+      mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0.35) 42%, rgba(0, 0, 0, 0.98) 100%);
     }
-    .briefing-scenery[data-period="morning"] {
+    .briefing-scenery[data-period="morning"], .overview-scenery[data-period="morning"] {
       --briefing-fallback: radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.45), transparent 55%), linear-gradient(135deg, #0b1437 0%, #164e63 100%);
     }
-    .briefing-scenery[data-period="afternoon"] {
+    .briefing-scenery[data-period="afternoon"], .overview-scenery[data-period="afternoon"] {
       --briefing-fallback: radial-gradient(circle at 85% 25%, rgba(59, 130, 246, 0.5), transparent 55%), linear-gradient(135deg, #0b1437 0%, #1d4ed8 100%);
     }
-    .briefing-scenery[data-period="night"] {
+    .briefing-scenery[data-period="night"], .overview-scenery[data-period="night"] {
       --briefing-fallback: radial-gradient(circle at 85% 25%, rgba(129, 140, 248, 0.35), transparent 55%), linear-gradient(135deg, #060b26 0%, #1e1b4b 100%);
     }
     .briefing-icon-glow {
@@ -226,15 +244,15 @@
   </div>
 
   <!-- MAIN APP -->
-  <div id="app-screen" class="hidden max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-6">
+  <div id="app-screen" class="hidden max-w-7xl mx-auto px-3 sm:px-6 pt-3 sm:pt-5 pb-6 sm:pb-8 space-y-4 sm:space-y-5">
     <!-- Top Bar -->
-    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-line">
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 pb-3 border-b border-line">
       <div class="flex items-center justify-between gap-3">
         <div>
-          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">The Iron Forge</h1>
-          <p id="sync-status" class="text-xs text-muted mt-0.5">Connected to Firestore</p>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight leading-tight">The Iron Forge</h1>
+          <p id="sync-status" class="text-xs text-muted leading-tight mt-0.5">Connected to Firestore</p>
         </div>
-        <button id="connect-gcal-btn-mobile" class="md:hidden text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-surface hover:bg-subtle">Reconnect</button>
+        <button id="connect-gcal-btn-mobile" class="md:hidden text-xs font-semibold px-3 py-1.5 rounded-full border border-sky-400/35 bg-surface hover:bg-subtle">Reconnect</button>
       </div>
 
       <div class="flex items-center justify-between md:justify-end gap-2.5 flex-wrap">
@@ -260,19 +278,19 @@
             <span>Home</span>
           </button>
         </nav>
-        <button id="connect-gcal-btn" class="hidden md:inline-block text-xs font-semibold px-3.5 py-2 rounded-full border border-line bg-surface hover:bg-subtle transition">Reconnect</button>
+        <button id="connect-gcal-btn" class="hidden md:inline-block text-xs font-semibold px-3.5 py-2 rounded-full border border-sky-400/35 bg-surface hover:bg-subtle transition">Reconnect</button>
       </div>
     </header>
 
     <!-- TODAY VIEW -->
-    <section id="tab-today" class="tab-panel space-y-6">
+    <section id="tab-today" class="tab-panel space-y-5">
       <!-- Daily Briefing Card -->
       <div class="panel briefing-card p-5 sm:p-6">
-        <div id="briefing-scenery" class="briefing-scenery" data-period="night"></div>
+        <div id="briefing-scenery" class="briefing-scenery time-scenery" data-period="night"></div>
         <div class="relative z-10 space-y-3.5">
           <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-3.5 min-w-0">
-              <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center shrink-0 briefing-icon-glow">
+              <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center shrink-0 briefing-icon-glow">
                 <i id="briefing-icon" data-lucide="moon" class="w-6 h-6 text-sky-300"></i>
               </div>
               <div class="min-w-0">
@@ -293,7 +311,7 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <!-- To-Do Card -->
         <div class="panel p-5 sm:p-6 space-y-4">
           <h2 class="text-sm font-bold uppercase tracking-wider text-muted">To-Do List</h2>
@@ -423,60 +441,105 @@
     </div>
 
     <!-- MONEY VIEW -->
-    <section id="tab-money" class="tab-panel hidden space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
-          <button id="money-prev-month" class="w-8 h-8 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-sm font-semibold transition" title="Previous month">&lt;</button>
-          <h2 id="money-month-label" class="text-xl sm:text-2xl font-bold tracking-tight min-w-[165px] text-center">December 2026</h2>
-          <button id="money-next-month" class="w-8 h-8 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-sm font-semibold transition" title="Next month">&gt;</button>
-          <button id="money-this-month" class="px-3 py-1 rounded-full border border-line bg-surface hover:bg-subtle text-xs font-semibold transition">This month</button>
-        </div>
-        <div class="flex items-center gap-2 text-xs text-muted">
-          <span id="money-card-summary" class="px-3 py-1.5 rounded-full bg-surface border border-line font-medium text-ink">Chase: $0.00 • Discover: $0.00 • Cash: $0.00</span>
+    <section id="tab-money" class="tab-panel hidden space-y-4">
+      <!-- Financial Overview Card -->
+      <div class="panel overview-card p-4 sm:p-5">
+        <div class="overview-scenery time-scenery" data-period="night"></div>
+        <div class="relative z-10 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center shrink-0 briefing-icon-glow">
+              <i data-lucide="coins" class="w-6 h-6 text-sky-300"></i>
+            </div>
+            <div class="min-w-0">
+              <h2 class="text-lg sm:text-xl font-bold tracking-tight truncate">Financial Overview</h2>
+              <p id="overview-month-year" class="text-xs sm:text-sm text-sky-200/90 font-medium truncate">December 2026</p>
+            </div>
+          </div>
+          <span class="time-period-badge text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-canvas/80 border border-line text-sky-300 shrink-0">Night</span>
         </div>
       </div>
 
+      <!-- Month Arrows + Dropdown Selector (No "This month" button) -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-center justify-between sm:justify-start gap-2.5 w-full sm:w-auto">
+          <div class="flex items-center gap-2">
+            <button id="money-prev-month" class="w-8 h-8 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-sm font-semibold transition" title="Previous month">&lt;</button>
+            <h2 id="money-month-label" class="text-lg sm:text-2xl font-bold tracking-tight min-w-[140px] sm:min-w-[165px] text-center">December 2026</h2>
+            <button id="money-next-month" class="w-8 h-8 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-sm font-semibold transition" title="Next month">&gt;</button>
+          </div>
+          <select id="money-month-select" aria-label="Select month" class="rounded-full border border-sky-400/30 bg-surface px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-accent"></select>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-muted">
+          <span id="money-card-summary" class="px-3 py-1.5 rounded-full bg-surface border border-sky-400/25 font-medium text-ink">Chase: $0.00 • Discover: $0.00 • Cash: $0.00</span>
+        </div>
+      </div>
+
+      <!-- Left This Month + 3 Individual Stat Cards + Category Bar -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div class="panel p-5 sm:p-6 lg:col-span-4 flex flex-col justify-center">
-          <span class="text-xs font-semibold text-muted">Left this month</span>
-          <p id="money-left" class="text-3xl sm:text-4xl font-bold tracking-tight mt-2">$0.00</p>
-          <p id="money-left-meta" class="text-xs text-muted mt-2">Income $0.00 − spent $0.00</p>
+        <div class="panel p-5 sm:p-6 lg:col-span-4 flex items-center justify-between gap-4">
+          <div class="min-w-0">
+            <span class="text-xs font-semibold text-muted">Left this month</span>
+            <p id="money-left" class="text-3xl sm:text-4xl font-bold tracking-tight mt-1.5">$0.00</p>
+          </div>
+          <svg class="w-20 h-14 shrink-0 briefing-icon-glow" viewBox="0 0 96 64" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="leftBarGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38BDF8" />
+                <stop offset="100%" stop-color="#0075FF" stop-opacity="0.35" />
+              </linearGradient>
+            </defs>
+            <rect x="4" y="42" width="10" height="18" rx="3" fill="url(#leftBarGrad)" />
+            <rect x="20" y="34" width="10" height="26" rx="3" fill="url(#leftBarGrad)" />
+            <rect x="36" y="25" width="10" height="35" rx="3" fill="url(#leftBarGrad)" />
+            <rect x="52" y="18" width="10" height="42" rx="3" fill="url(#leftBarGrad)" />
+            <rect x="68" y="11" width="10" height="49" rx="3" fill="url(#leftBarGrad)" />
+            <rect x="84" y="4" width="8" height="56" rx="3" fill="#7DD3FC" />
+          </svg>
         </div>
 
-        <div class="panel p-5 sm:p-6 lg:col-span-8 flex flex-col justify-between gap-4">
-          <div class="grid grid-cols-3 gap-3">
-            <div class="rounded-xl bg-canvas border border-line p-3.5">
-              <span class="text-xs text-muted">Income</span>
-              <p id="money-summary-income" class="text-lg sm:text-2xl font-bold tracking-tight mt-1">$0.00</p>
+        <div class="panel p-4 sm:p-5 lg:col-span-8 flex flex-col justify-between gap-4">
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+            <div class="stat-glow-card p-3 sm:p-4 space-y-1.5">
+              <div class="flex items-center gap-1.5 text-emerald-300">
+                <i data-lucide="wallet" class="w-4 h-4 shrink-0"></i>
+                <span class="text-xs font-medium text-muted truncate">Income</span>
+              </div>
+              <p id="money-summary-income" class="text-base sm:text-2xl font-bold tracking-tight truncate">$0.00</p>
             </div>
-            <div class="rounded-xl bg-canvas border border-line p-3.5">
-              <span class="text-xs text-muted">Bills</span>
-              <p id="money-summary-bills" class="text-lg sm:text-2xl font-bold tracking-tight mt-1">$0.00</p>
+            <div class="stat-glow-card p-3 sm:p-4 space-y-1.5">
+              <div class="flex items-center gap-1.5 text-sky-300">
+                <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
+                <span class="text-xs font-medium text-muted truncate">Bills</span>
+              </div>
+              <p id="money-summary-bills" class="text-base sm:text-2xl font-bold tracking-tight truncate">$0.00</p>
             </div>
-            <div class="rounded-xl bg-canvas border border-line p-3.5">
-              <span class="text-xs text-muted">Spending</span>
-              <p id="money-summary-spending" class="text-lg sm:text-2xl font-bold tracking-tight mt-1">$0.00</p>
+            <div class="stat-glow-card p-3 sm:p-4 space-y-1.5">
+              <div class="flex items-center gap-1.5 text-pink-400">
+                <i data-lucide="shopping-cart" class="w-4 h-4 shrink-0"></i>
+                <span class="text-xs font-medium text-muted truncate">Spending</span>
+              </div>
+              <p id="money-summary-spending" class="text-base sm:text-2xl font-bold tracking-tight truncate">$0.00</p>
             </div>
           </div>
 
           <div class="space-y-2.5">
-            <div id="money-stacked-bar" class="h-4 w-full rounded-full bg-subtle overflow-hidden flex"></div>
-            <div id="money-stacked-legend" class="flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-muted"></div>
+            <div id="money-stacked-bar" class="h-3.5 w-full rounded-full bg-subtle overflow-hidden flex"></div>
+            <div id="money-stacked-legend" class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-1.5 text-[11px] text-muted"></div>
           </div>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <div class="panel p-5 sm:p-6 lg:col-span-4 space-y-4">
+        <div class="panel p-4 sm:p-5 lg:col-span-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <h3 class="text-base font-bold">Monthly bills</h3>
+              <h3 class="text-base font-bold leading-tight">Monthly bills</h3>
               <p id="bills-paid-meta" class="text-[11px] text-muted">$0.00 paid • $0.00 unpaid</p>
             </div>
             <button id="toggle-add-bill" class="w-7 h-7 rounded-full bg-ink text-white flex items-center justify-center text-sm font-semibold hover:opacity-90" title="Add bill">+</button>
           </div>
 
-          <form id="money-bill-form" class="hidden space-y-2 p-3 rounded-xl bg-canvas border border-line">
+          <form id="money-bill-form" class="hidden space-y-2 p-2.5 rounded-xl bg-canvas border border-line">
             <div class="grid grid-cols-2 gap-2">
               <input id="bill-name" type="text" required placeholder="Bill name" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-accent" />
               <input id="bill-amount" type="number" step="0.01" min="0" required placeholder="Amount ($)" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-accent" />
@@ -963,6 +1026,25 @@
       return { key: 'night', label: 'Night', icon: 'moon', image: BRIEFING_SCENERY.night };
     }
 
+    function applyTimeOfDayScenery(now = new Date()) {
+      const theme = getTimeOfDayTheme(now.getHours());
+      document.querySelectorAll('.time-scenery').forEach((el) => {
+        el.dataset.period = theme.key;
+        el.style.backgroundImage = `url('${theme.image}'), var(--briefing-fallback, none)`;
+      });
+      document.querySelectorAll('.time-period-badge').forEach((el) => {
+        el.textContent = theme.label;
+      });
+      const badgeEl = document.getElementById('briefing-period-badge');
+      if (badgeEl) badgeEl.textContent = theme.label;
+
+      const iconEl = document.getElementById('briefing-icon');
+      if (iconEl) {
+        iconEl.setAttribute('data-lucide', theme.icon);
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
     function normalizeTrainingProgram(raw) {
       const base = emptyTrainingProgram();
       if (!raw || typeof raw !== 'object' || !raw.days || typeof raw.days !== 'object') {
@@ -1050,6 +1132,25 @@
         saveState();
       }
       return m;
+    }
+
+    function populateMoneyMonthSelect() {
+      const sel = document.getElementById('money-month-select');
+      if (!sel) return;
+      const currentKey = getMonthKey(moneyViewDate);
+      const now = new Date();
+      const keys = new Set(Object.keys(state.moneyByMonth || {}));
+      for (let offset = -6; offset <= 6; offset++) {
+        const dt = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+        keys.add(getMonthKey(dt));
+      }
+      keys.add(currentKey);
+      const sorted = [...keys].sort();
+      sel.innerHTML = sorted.map((k) => {
+        const [y, mo] = k.split('-').map(Number);
+        const label = new Date(y, (mo || 1) - 1, 1).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+        return `<option value="${k}" ${k === currentKey ? 'selected' : ''}>${escapeHtml(label)}</option>`;
+      }).join('');
     }
 
     function fmtMoney(n) {
@@ -1633,10 +1734,12 @@
         btn.classList.add('active');
         btn.setAttribute('aria-current', 'page');
         document.getElementById(`tab-${btn.dataset.tab}`).classList.remove('hidden');
+        applyTimeOfDayScenery(new Date());
       });
     });
 
     function renderAll() {
+      applyTimeOfDayScenery(new Date());
       renderToday();
       renderCalendar();
       renderMoney();
@@ -1672,28 +1775,12 @@
       const todayIso = toLocalIsoDate(now);
       const m = getMoneyData(getMonthKey(now));
 
-      // Time-of-day scenery + icon for Daily Briefing
-      const theme = getTimeOfDayTheme(now.getHours());
-      const sceneryEl = document.getElementById('briefing-scenery');
-      if (sceneryEl) {
-        sceneryEl.dataset.period = theme.key;
-        sceneryEl.style.backgroundImage = `url('${theme.image}'), var(--briefing-fallback, none)`;
-      }
-      const badgeEl = document.getElementById('briefing-period-badge');
-      if (badgeEl) badgeEl.textContent = theme.label;
+      applyTimeOfDayScenery(now);
 
-      const iconEl = document.getElementById('briefing-icon');
-      if (iconEl) {
-        iconEl.setAttribute('data-lucide', theme.icon);
-        if (window.lucide) window.lucide.createIcons();
-      }
-
-      // Date next to Daily Briefing title
       const dateStr = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
       const metaEl = document.getElementById('briefing-meta');
       if (metaEl) metaEl.textContent = dateStr;
 
-      // Calendar events for today (above Training, no heading label)
       const eventsEl = document.getElementById('briefing-events-list');
       const todayEvents = gcalEvents.filter((ev) => eventOccursOnIsoDate(ev, todayIso));
       if (eventsEl) {
@@ -1714,7 +1801,6 @@
         }
       }
 
-      // Training session for today (Rest Day, or Session N — Title)
       const tp = normalizeTrainingProgram(state.trainingProgram);
       const matchingDay = Object.entries(tp.days || {}).find(([k, v]) => matchesTodayLabel(k, v, now));
       const trainingTextEl = document.getElementById('briefing-training-text');
@@ -1727,7 +1813,6 @@
         }
       }
 
-      // To-Do List (Today-only state, × remove button)
       const todoList = document.getElementById('todo-list');
       todoList.innerHTML = (state.todos || []).map((t) => `
         <div class="flex items-center justify-between py-2.5 gap-3">
@@ -1752,7 +1837,6 @@
         });
       });
 
-      // Bills Unpaid
       const unpaid = m.bills.filter((b) => !b.paid);
       document.getElementById('today-unpaid-bills').innerHTML = unpaid.length
         ? unpaid.map((b) => `<div class="flex justify-between"><span>${escapeHtml(b.name)}</span><span class="font-semibold">${fmtMoney(b.amount)}</span></div>`).join('')
@@ -1846,11 +1930,13 @@
       getMoneyData(getMonthKey(moneyViewDate), true);
       renderMoney();
     });
-    document.getElementById('money-this-month').addEventListener('click', () => {
-      const now = new Date();
-      moneyViewDate = new Date(now.getFullYear(), now.getMonth(), 1);
-      getMoneyData(getMonthKey(moneyViewDate), true);
-      renderMoney();
+    document.getElementById('money-month-select').addEventListener('change', (e) => {
+      const [y, mo] = String(e.target.value).split('-').map(Number);
+      if (y && mo) {
+        moneyViewDate = new Date(y, mo - 1, 1);
+        getMoneyData(getMonthKey(moneyViewDate), true);
+        renderMoney();
+      }
     });
 
     document.getElementById('toggle-add-bill').addEventListener('click', () => document.getElementById('money-bill-form').classList.toggle('hidden'));
@@ -1882,7 +1968,11 @@
 
     function renderMoney() {
       renderMoneyPills();
-      document.getElementById('money-month-label').textContent = moneyViewDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      populateMoneyMonthSelect();
+      const monthLabel = moneyViewDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      document.getElementById('money-month-label').textContent = monthLabel;
+      const overviewMY = document.getElementById('overview-month-year');
+      if (overviewMY) overviewMY.textContent = monthLabel;
       const m = getMoneyData();
 
       const dc = m.debtCarryover || { chase: 0, discover: 0 };
@@ -1905,7 +1995,6 @@
       document.getElementById('money-card-summary').textContent = `Chase: ${fmtMoney(byCard.Chase)} • Discover: ${fmtMoney(byCard.Discover)} • Cash: ${fmtMoney(byCard.Cash)}`;
 
       document.getElementById('money-left').textContent = fmtMoney(left);
-      document.getElementById('money-left-meta').textContent = `Income ${fmtMoney(incomeTotal)} − spent ${fmtMoney(totalOut)} (Bills + Spending + Savings + Debt Carryover)`;
       document.getElementById('money-summary-income').textContent = fmtMoney(incomeTotal);
       document.getElementById('money-summary-bills').textContent = fmtMoney(billsTotal);
       document.getElementById('money-summary-spending').textContent = fmtMoney(spendingTotal);
@@ -1925,7 +2014,7 @@
       const legendEl = document.getElementById('money-stacked-legend');
       if (barBaseTotal > 0 && segments.length > 0) {
         barEl.innerHTML = segments.map((seg) => `<div title="${escapeHtml(seg.label)}: ${fmtMoney(seg.amount)} (${((seg.amount / barBaseTotal) * 100).toFixed(1)}%)" style="width:${(seg.amount / barBaseTotal) * 100}%; background:${seg.color}; height:100%;"></div>`).join('');
-        legendEl.innerHTML = segments.map((seg) => `<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:${seg.color}"></span><strong class="text-ink">${escapeHtml(seg.label)}</strong> ${fmtMoney(seg.amount)} (${((seg.amount / barBaseTotal) * 100).toFixed(1)}%)</span>`).join('');
+        legendEl.innerHTML = segments.map((seg) => `<span class="inline-flex items-center gap-1.5 min-w-0"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${seg.color}"></span><strong class="text-ink truncate">${escapeHtml(seg.label)}</strong> <span class="shrink-0">${fmtMoney(seg.amount)} (${((seg.amount / barBaseTotal) * 100).toFixed(1)}%)</span></span>`).join('');
       } else {
         barEl.innerHTML = '';
         legendEl.innerHTML = `<span>Add bills or expenses to see the category breakdown bar.</span>`;
@@ -1954,17 +2043,17 @@
       });
       const billsList = document.getElementById('money-bills-list');
       billsList.innerHTML = sortedBills.map((b) => `
-        <div class="py-2.5 flex items-center justify-between gap-2 text-xs">
-          <label class="flex items-center gap-2.5 cursor-pointer flex-1">
-            <input type="checkbox" ${b.paid ? 'checked' : ''} data-bill-toggle="${b.id}" class="rounded border-line" />
-            <div>
-              <p class="${b.paid ? 'line-through text-muted' : 'font-semibold text-ink'}">${escapeHtml(b.name)}</p>
-              <p class="text-[11px] text-muted">${escapeHtml(b.payment || 'Cash')}${b.due ? ` • Due ${escapeHtml(b.due)}` : ''}</p>
+        <div class="py-1.5 flex items-center justify-between gap-2 text-xs">
+          <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
+            <input type="checkbox" ${b.paid ? 'checked' : ''} data-bill-toggle="${b.id}" class="w-3.5 h-3.5 rounded border-line shrink-0" />
+            <div class="min-w-0 leading-tight">
+              <p class="${b.paid ? 'line-through text-muted' : 'font-semibold text-ink'} truncate">${escapeHtml(b.name)}</p>
+              <p class="text-[10px] text-muted truncate">${escapeHtml(b.payment || 'Cash')}${b.due ? ` • Due ${escapeHtml(b.due)}` : ''}</p>
             </div>
           </label>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1.5 shrink-0">
             <span class="font-bold">${fmtMoney(b.amount)}</span>
-            <button data-bill-del="${b.id}" class="text-muted hover:text-ink text-sm leading-none" title="Delete bill">×</button>
+            <button data-bill-del="${b.id}" class="text-muted hover:text-ink text-sm leading-none px-0.5" title="Delete bill">×</button>
           </div>
         </div>
       `).join('') || `<p class="text-xs text-muted py-3 text-center">Click + to add recurring monthly bills</p>`;
@@ -1974,7 +2063,7 @@
       const sortedIncome = [...m.income].sort((a, b) => (a.date || '9999-12-31').localeCompare(b.date || '9999-12-31'));
       const incList = document.getElementById('money-income-list');
       incList.innerHTML = sortedIncome.map((i) => `
-        <div class="py-2.5 flex items-center justify-between gap-2 text-xs">
+        <div class="py-2 flex items-center justify-between gap-2 text-xs">
           <div>
             <p class="font-semibold text-ink">${escapeHtml(i.label || 'Income')}</p>
             <p class="text-[11px] text-muted">${escapeHtml(i.date || '')}</p>
@@ -2010,7 +2099,7 @@
         const catObj = EXCEL_CATEGORIES.find((c) => c.key === e.category);
         const catDisplay = catObj ? catObj.label : (e.category || 'Other');
         return `
-          <div class="py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm">
+          <div class="py-2 flex items-center justify-between gap-3 text-xs sm:text-sm">
             <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 flex-1 min-w-0">
               <span class="text-muted shrink-0 w-24">${escapeHtml(e.date || '')}</span>
               <span class="font-semibold text-ink truncate">${escapeHtml(e.desc || catDisplay)}</span>
@@ -2030,7 +2119,7 @@
       const sortedTransfers = [...m.transfers].sort((a, b) => (b.date || '0000-00-00').localeCompare(a.date || '0000-00-00') || String(b.id || '').localeCompare(String(a.id || '')));
       const trList = document.getElementById('money-transfers-list');
       trList.innerHTML = sortedTransfers.map((t) => `
-        <div class="py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm">
+        <div class="py-2 flex items-center justify-between gap-3 text-xs sm:text-sm">
           <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 flex-1 min-w-0">
             <span class="text-muted shrink-0 w-24">${escapeHtml(t.date || '')}</span>
             <span class="text-[11px] px-2 py-0.5 rounded-full bg-subtle text-ink font-semibold w-fit">${escapeHtml(t.type || 'Savings')}</span>
@@ -2043,6 +2132,8 @@
         </div>
       `).join('') || `<p class="text-xs text-muted py-4 text-center">No savings or card payments logged this month yet.</p>`;
       trList.querySelectorAll('[data-del-tr]').forEach((btn) => btn.addEventListener('click', () => { m.transfers = m.transfers.filter((x) => x.id !== btn.dataset.delTr); saveState(); }));
+
+      if (window.lucide) window.lucide.createIcons();
     }
 
     document.getElementById('money-expense-form').addEventListener('submit', async (e) => {
