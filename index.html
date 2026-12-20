@@ -65,10 +65,19 @@
       inset: 0;
       background-size: cover;
       background-position: right center;
-      opacity: 0.34;
+      opacity: 0.45;
       pointer-events: none;
-      -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.95) 100%);
-      mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.95) 100%);
+      -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.4) 45%, rgba(0, 0, 0, 0.95) 100%);
+      mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.4) 45%, rgba(0, 0, 0, 0.95) 100%);
+    }
+    .briefing-scenery[data-period="morning"] {
+      --briefing-fallback: radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.45), transparent 55%), linear-gradient(135deg, #0b1437 0%, #164e63 100%);
+    }
+    .briefing-scenery[data-period="afternoon"] {
+      --briefing-fallback: radial-gradient(circle at 85% 25%, rgba(59, 130, 246, 0.5), transparent 55%), linear-gradient(135deg, #0b1437 0%, #1d4ed8 100%);
+    }
+    .briefing-scenery[data-period="night"] {
+      --briefing-fallback: radial-gradient(circle at 85% 25%, rgba(129, 140, 248, 0.35), transparent 55%), linear-gradient(135deg, #060b26 0%, #1e1b4b 100%);
     }
     .briefing-icon-glow {
       filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.65));
@@ -259,7 +268,7 @@
     <section id="tab-today" class="tab-panel space-y-6">
       <!-- Daily Briefing Card -->
       <div class="panel briefing-card p-5 sm:p-6">
-        <div id="briefing-scenery" class="briefing-scenery"></div>
+        <div id="briefing-scenery" class="briefing-scenery" data-period="night"></div>
         <div class="relative z-10 flex flex-col sm:flex-row sm:items-start gap-4">
           <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center shrink-0 briefing-icon-glow">
             <i id="briefing-icon" data-lucide="moon" class="w-6 h-6 text-sky-300"></i>
@@ -830,9 +839,9 @@
     const HOUR_ROW_HEIGHT = 48;
 
     const BRIEFING_SCENERY = {
-      morning: './assets/briefing-morning.jpg',
-      afternoon: './assets/briefing-afternoon.jpg',
-      night: './assets/briefing-night.jpg'
+      morning: './assets/briefing-morning.jpeg',
+      afternoon: './assets/briefing-afternoon.jpeg',
+      night: './assets/briefing-night.jpeg'
     };
 
     const app = initializeApp(firebaseConfig);
@@ -1658,7 +1667,8 @@
       const theme = getTimeOfDayTheme(now.getHours());
       const sceneryEl = document.getElementById('briefing-scenery');
       if (sceneryEl) {
-        sceneryEl.style.backgroundImage = `url('${theme.image}')`;
+        sceneryEl.dataset.period = theme.key;
+        sceneryEl.style.backgroundImage = `url('${theme.image}'), var(--briefing-fallback, none)`;
       }
       const badgeEl = document.getElementById('briefing-period-badge');
       if (badgeEl) badgeEl.textContent = theme.label;
