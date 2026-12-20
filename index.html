@@ -54,6 +54,26 @@
       box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.45);
     }
 
+    /* Daily Briefing card with subtle time-of-day scenery */
+    .briefing-card {
+      position: relative;
+      overflow: hidden;
+      border-color: rgba(56, 189, 248, 0.25);
+    }
+    .briefing-scenery {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: right center;
+      opacity: 0.34;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.95) 100%);
+      mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.95) 100%);
+    }
+    .briefing-icon-glow {
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.65));
+    }
+
     /* Desktop navigation pills */
     .pill-btn {
       display: inline-flex;
@@ -211,23 +231,23 @@
       <div class="flex items-center justify-between md:justify-end gap-2.5 flex-wrap">
         <nav id="main-nav" aria-label="Primary Navigation" class="flex items-center gap-1.5 bg-subtle p-1 rounded-full overflow-x-auto border border-line">
           <button class="pill-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="today" aria-current="page">
-            <i data-lucide="sun" class="w-3.5 h-3.5 md:w-3.5 md:h-3.5"></i>
+            <i data-lucide="sun" class="w-3.5 h-3.5"></i>
             <span>Today</span>
           </button>
           <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="calendar">
-            <i data-lucide="calendar" class="w-3.5 h-3.5 md:w-3.5 md:h-3.5"></i>
+            <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
             <span>Calendar</span>
           </button>
           <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="money">
-            <i data-lucide="wallet" class="w-3.5 h-3.5 md:w-3.5 md:h-3.5"></i>
+            <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
             <span>Money</span>
           </button>
           <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="training">
-            <i data-lucide="dumbbell" class="w-3.5 h-3.5 md:w-3.5 md:h-3.5"></i>
+            <i data-lucide="dumbbell" class="w-3.5 h-3.5"></i>
             <span>Training</span>
           </button>
           <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="home">
-            <i data-lucide="home" class="w-3.5 h-3.5 md:w-3.5 md:h-3.5"></i>
+            <i data-lucide="home" class="w-3.5 h-3.5"></i>
             <span>Home</span>
           </button>
         </nav>
@@ -237,21 +257,33 @@
 
     <!-- TODAY VIEW -->
     <section id="tab-today" class="tab-panel space-y-6">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-        <div class="panel p-5 md:col-span-5 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold uppercase tracking-wider text-muted">Today's Schedule</span>
-            <span id="today-date-label" class="text-xs font-semibold text-sky-300"></span>
+      <!-- Daily Briefing Card -->
+      <div class="panel briefing-card p-5 sm:p-6">
+        <div id="briefing-scenery" class="briefing-scenery"></div>
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center shrink-0 briefing-icon-glow">
+            <i id="briefing-icon" data-lucide="moon" class="w-6 h-6 text-sky-300"></i>
           </div>
-          <div id="today-calendar-events" class="space-y-1.5 text-sm"></div>
-        </div>
+          <div class="flex-1 min-w-0 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-lg sm:text-xl font-bold tracking-tight">Daily Briefing</h2>
+                <p id="briefing-meta" class="text-xs sm:text-sm text-sky-200/90 font-medium">Sat, Dec 19 • Rest Day</p>
+              </div>
+              <span id="briefing-period-badge" class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-canvas/80 border border-line text-sky-300">Night</span>
+            </div>
 
-        <div class="panel p-5 md:col-span-7 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold uppercase tracking-wider text-muted">Today's Training</span>
-            <span id="today-training-session" class="text-xs font-semibold text-sky-300">Rest Day</span>
+            <div class="space-y-1.5 text-xs sm:text-sm">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-muted">Training</span>
+                <p id="briefing-training-text" class="text-ink font-medium">Rest Day</p>
+              </div>
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-muted">Calendar Events</span>
+                <div id="briefing-events-list" class="space-y-1 mt-0.5 text-ink"></div>
+              </div>
+            </div>
           </div>
-          <div id="today-training-exercises" class="space-y-1 text-sm text-muted"></div>
         </div>
       </div>
 
@@ -645,7 +677,6 @@
 
     <!-- TRAINING VIEW (Kinora-Inspired Active Workout) -->
     <section id="tab-training" class="tab-panel hidden space-y-5">
-      <!-- Top Row: Workout Card (Compact Dropdown Switcher) + Session Progress Card -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         <div class="panel p-5 sm:p-6 lg:col-span-8 flex flex-col justify-between gap-4">
           <div class="flex items-center justify-between gap-2">
@@ -678,7 +709,6 @@
         </div>
       </div>
 
-      <!-- Routine JSON Upload / Paste Drawer -->
       <div id="routine-json-panel" class="panel p-5 sm:p-6 space-y-3 hidden">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div>
@@ -706,7 +736,6 @@
         </div>
       </div>
 
-      <!-- Main Grid: Current Exercise Card + Workout Queue Card -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         <div class="panel p-4 sm:p-6 lg:col-span-8 space-y-4 sm:space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-line">
@@ -720,10 +749,8 @@
             </button>
           </div>
 
-          <!-- Mobile Set Cards (< 640px) -->
           <div id="current-exercise-sets-mobile" class="sm:hidden space-y-2.5"></div>
 
-          <!-- Desktop Set Table (>= 640px) -->
           <div class="hidden sm:block overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm min-w-[460px]">
               <thead>
@@ -749,7 +776,6 @@
         </div>
       </div>
 
-      <!-- PERMANENT SESSION HISTORY -->
       <div class="panel p-5 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 flex-wrap">
           <div>
@@ -770,7 +796,7 @@
       </div>
     </section>
 
-    <!-- HOME VIEW (Placeholder for upcoming maintenance & filter tracking) -->
+    <!-- HOME VIEW -->
     <section id="tab-home" class="tab-panel hidden space-y-5">
       <div class="panel p-6 space-y-2">
         <div class="flex items-center justify-between gap-2">
@@ -802,6 +828,12 @@
     const TIMELINE_START_HOUR = 5;
     const TIMELINE_END_HOUR = 23;
     const HOUR_ROW_HEIGHT = 48;
+
+    const BRIEFING_SCENERY = {
+      morning: './assets/briefing-morning.jpg',
+      afternoon: './assets/briefing-afternoon.jpg',
+      night: './assets/briefing-night.jpg'
+    };
 
     const app = initializeApp(firebaseConfig);
     try { getAnalytics(app); } catch (_) {}
@@ -913,6 +945,16 @@
 
     if (window.lucide) {
       window.lucide.createIcons();
+    }
+
+    function getTimeOfDayTheme(hour) {
+      if (hour >= 5 && hour < 12) {
+        return { key: 'morning', label: 'Morning', icon: 'sunrise', image: BRIEFING_SCENERY.morning };
+      }
+      if (hour >= 12 && hour < 17) {
+        return { key: 'afternoon', label: 'Afternoon', icon: 'sun', image: BRIEFING_SCENERY.afternoon };
+      }
+      return { key: 'night', label: 'Night', icon: 'moon', image: BRIEFING_SCENERY.night };
     }
 
     function normalizeTrainingProgram(raw) {
@@ -1612,52 +1654,64 @@
       const todayIso = toLocalIsoDate(now);
       const m = getMoneyData(getMonthKey(now));
 
-      // 1. Today's Schedule card
-      const dateEl = document.getElementById('today-date-label');
-      if (dateEl) {
-        dateEl.textContent = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      // Time-of-day scenery + icon for Daily Briefing
+      const theme = getTimeOfDayTheme(now.getHours());
+      const sceneryEl = document.getElementById('briefing-scenery');
+      if (sceneryEl) {
+        sceneryEl.style.backgroundImage = `url('${theme.image}')`;
       }
-      const eventsEl = document.getElementById('today-calendar-events');
+      const badgeEl = document.getElementById('briefing-period-badge');
+      if (badgeEl) badgeEl.textContent = theme.label;
+
+      const iconEl = document.getElementById('briefing-icon');
+      if (iconEl) {
+        iconEl.setAttribute('data-lucide', theme.icon);
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      // Training session for today (or Rest Day)
+      const tp = normalizeTrainingProgram(state.trainingProgram);
+      const matchingDay = Object.entries(tp.days || {}).find(([k, v]) => matchesTodayLabel(k, v, now));
+      const trainingLabel = matchingDay ? (matchingDay[1].title || 'Scheduled Session') : 'Rest Day';
+
+      const dateStr = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      const metaEl = document.getElementById('briefing-meta');
+      if (metaEl) metaEl.textContent = `${dateStr} • ${trainingLabel}`;
+
+      const trainingTextEl = document.getElementById('briefing-training-text');
+      if (trainingTextEl) {
+        if (!matchingDay) {
+          trainingTextEl.textContent = 'Rest Day — no training session scheduled today.';
+        } else {
+          const movs = (matchingDay[1].movements || []).map((mov) => mov.name).filter(Boolean);
+          trainingTextEl.textContent = movs.length
+            ? `${trainingLabel} (${movs.join(', ')})`
+            : trainingLabel;
+        }
+      }
+
+      // Calendar events for today
+      const eventsEl = document.getElementById('briefing-events-list');
       const todayEvents = gcalEvents.filter((ev) => eventOccursOnIsoDate(ev, todayIso));
       if (eventsEl) {
         if (!todayEvents.length) {
-          eventsEl.innerHTML = `<p class="text-muted text-xs py-1">${googleAccessToken ? 'No activities or appointments scheduled today.' : 'Reconnect Google Calendar to view today’s events.'}</p>`;
+          eventsEl.innerHTML = `<p class="text-muted text-xs">${googleAccessToken ? 'No calendar events scheduled today.' : 'Reconnect Google Calendar to view today’s events.'}</p>`;
         } else {
           eventsEl.innerHTML = todayEvents.map((ev) => {
             const timeLabel = ev.start?.dateTime
               ? formatShortTime(new Date(ev.start.dateTime))
               : 'All day';
             return `
-              <div class="flex items-center justify-between gap-2 py-1 border-b border-line/60 last:border-b-0 text-xs sm:text-sm">
+              <div class="flex items-center justify-between gap-2 py-0.5 border-b border-line/50 last:border-b-0">
                 <span class="font-medium text-ink truncate">${escapeHtml(ev.summary || '(No title)')}</span>
-                <span class="text-muted text-xs shrink-0">${escapeHtml(timeLabel)}</span>
+                <span class="text-sky-200/80 text-xs shrink-0">${escapeHtml(timeLabel)}</span>
               </div>
             `;
           }).join('');
         }
       }
 
-      // 2. Today's Training card (exercise names only, or Rest Day)
-      const tp = normalizeTrainingProgram(state.trainingProgram);
-      const matchingDay = Object.entries(tp.days || {}).find(([k, v]) => matchesTodayLabel(k, v, now));
-      const sessionLabelEl = document.getElementById('today-training-session');
-      const exercisesEl = document.getElementById('today-training-exercises');
-
-      if (!matchingDay) {
-        if (sessionLabelEl) sessionLabelEl.textContent = 'Rest Day';
-        if (exercisesEl) exercisesEl.innerHTML = `<p class="text-xs sm:text-sm text-muted">No training session scheduled for today.</p>`;
-      } else {
-        const [, dayObj] = matchingDay;
-        if (sessionLabelEl) sessionLabelEl.textContent = dayObj.title || 'Scheduled Session';
-        const movs = dayObj.movements || [];
-        if (exercisesEl) {
-          exercisesEl.innerHTML = movs.length
-            ? `<ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-xs sm:text-sm text-ink">${movs.map((mov) => `<li class="truncate">• ${escapeHtml(mov.name)}</li>`).join('')}</ul>`
-            : `<p class="text-xs sm:text-sm text-muted">Rest Day</p>`;
-        }
-      }
-
-      // 3. To-Do List
+      // To-Do List
       const todoList = document.getElementById('todo-list');
       todoList.innerHTML = (state.todos || []).map((t) => `
         <div class="flex items-center justify-between py-2.5 gap-3">
@@ -1682,7 +1736,7 @@
         });
       });
 
-      // 4. Bills Unpaid
+      // Bills Unpaid
       const unpaid = m.bills.filter((b) => !b.paid);
       document.getElementById('today-unpaid-bills').innerHTML = unpaid.length
         ? unpaid.map((b) => `<div class="flex justify-between"><span>${escapeHtml(b.name)}</span><span class="font-semibold">${fmtMoney(b.amount)}</span></div>`).join('')
