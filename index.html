@@ -269,28 +269,25 @@
       <!-- Daily Briefing Card -->
       <div class="panel briefing-card p-5 sm:p-6">
         <div id="briefing-scenery" class="briefing-scenery" data-period="night"></div>
-        <div class="relative z-10 flex flex-col sm:flex-row sm:items-start gap-4">
-          <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center shrink-0 briefing-icon-glow">
-            <i id="briefing-icon" data-lucide="moon" class="w-6 h-6 text-sky-300"></i>
-          </div>
-          <div class="flex-1 min-w-0 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 class="text-lg sm:text-xl font-bold tracking-tight">Daily Briefing</h2>
-                <p id="briefing-meta" class="text-xs sm:text-sm text-sky-200/90 font-medium">Sat, Dec 19 • Rest Day</p>
+        <div class="relative z-10 space-y-3.5">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center shrink-0 briefing-icon-glow">
+                <i id="briefing-icon" data-lucide="moon" class="w-6 h-6 text-sky-300"></i>
               </div>
-              <span id="briefing-period-badge" class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-canvas/80 border border-line text-sky-300">Night</span>
+              <div class="min-w-0">
+                <h2 class="text-lg sm:text-xl font-bold tracking-tight truncate">Daily Briefing</h2>
+                <p id="briefing-meta" class="text-xs sm:text-sm text-sky-200/90 font-medium truncate">Sat, Dec 19</p>
+              </div>
             </div>
+            <span id="briefing-period-badge" class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-canvas/80 border border-line text-sky-300 shrink-0">Night</span>
+          </div>
 
-            <div class="space-y-1.5 text-xs sm:text-sm">
-              <div>
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-muted">Training</span>
-                <p id="briefing-training-text" class="text-ink font-medium">Rest Day</p>
-              </div>
-              <div>
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-muted">Calendar Events</span>
-                <div id="briefing-events-list" class="space-y-1 mt-0.5 text-ink"></div>
-              </div>
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div id="briefing-events-list" class="space-y-1 text-ink"></div>
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-muted">Training</span>
+              <p id="briefing-training-text" class="text-ink font-medium mt-0.5">Rest Day</p>
             </div>
           </div>
         </div>
@@ -1658,6 +1655,18 @@
       return re.test(title);
     }
 
+    function formatTrainingBriefingLabel(tp, dayKey, dayObj) {
+      const sortedKeys = getSortedDayKeys(tp);
+      const sessionNum = sortedKeys.indexOf(dayKey) + 1;
+      const rawTitle = String(dayObj?.title || '').trim();
+      const cleanTitle = rawTitle
+        .replace(/^(session\s*\d+\s*[-–—:]\s*)/i, '')
+        .replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2}(?:,?\s*\d{4})?\s*[-–—:|•]?\s*/i, '')
+        .trim();
+      const titlePart = cleanTitle || rawTitle || dayKey;
+      return sessionNum > 0 ? `Session ${sessionNum} — ${titlePart}` : titlePart;
+    }
+
     function renderToday() {
       const now = new Date();
       const todayIso = toLocalIsoDate(now);
@@ -1679,33 +1688,17 @@
         if (window.lucide) window.lucide.createIcons();
       }
 
-      // Training session for today (or Rest Day)
-      const tp = normalizeTrainingProgram(state.trainingProgram);
-      const matchingDay = Object.entries(tp.days || {}).find(([k, v]) => matchesTodayLabel(k, v, now));
-      const trainingLabel = matchingDay ? (matchingDay[1].title || 'Scheduled Session') : 'Rest Day';
-
+      // Date next to Daily Briefing title
       const dateStr = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
       const metaEl = document.getElementById('briefing-meta');
-      if (metaEl) metaEl.textContent = `${dateStr} • ${trainingLabel}`;
+      if (metaEl) metaEl.textContent = dateStr;
 
-      const trainingTextEl = document.getElementById('briefing-training-text');
-      if (trainingTextEl) {
-        if (!matchingDay) {
-          trainingTextEl.textContent = 'Rest Day — no training session scheduled today.';
-        } else {
-          const movs = (matchingDay[1].movements || []).map((mov) => mov.name).filter(Boolean);
-          trainingTextEl.textContent = movs.length
-            ? `${trainingLabel} (${movs.join(', ')})`
-            : trainingLabel;
-        }
-      }
-
-      // Calendar events for today
+      // Calendar events for today (above Training, no heading label)
       const eventsEl = document.getElementById('briefing-events-list');
       const todayEvents = gcalEvents.filter((ev) => eventOccursOnIsoDate(ev, todayIso));
       if (eventsEl) {
         if (!todayEvents.length) {
-          eventsEl.innerHTML = `<p class="text-muted text-xs">${googleAccessToken ? 'No calendar events scheduled today.' : 'Reconnect Google Calendar to view today’s events.'}</p>`;
+          eventsEl.innerHTML = `<p class="text-muted text-xs">${googleAccessToken ? 'No events scheduled today.' : 'Reconnect Google Calendar to view today’s events.'}</p>`;
         } else {
           eventsEl.innerHTML = todayEvents.map((ev) => {
             const timeLabel = ev.start?.dateTime
@@ -1721,7 +1714,20 @@
         }
       }
 
-      // To-Do List
+      // Training session for today (Rest Day, or Session N — Title)
+      const tp = normalizeTrainingProgram(state.trainingProgram);
+      const matchingDay = Object.entries(tp.days || {}).find(([k, v]) => matchesTodayLabel(k, v, now));
+      const trainingTextEl = document.getElementById('briefing-training-text');
+      if (trainingTextEl) {
+        if (!matchingDay) {
+          trainingTextEl.textContent = 'Rest Day';
+        } else {
+          const [dayKey, dayObj] = matchingDay;
+          trainingTextEl.textContent = formatTrainingBriefingLabel(tp, dayKey, dayObj);
+        }
+      }
+
+      // To-Do List (Today-only state, × remove button)
       const todoList = document.getElementById('todo-list');
       todoList.innerHTML = (state.todos || []).map((t) => `
         <div class="flex items-center justify-between py-2.5 gap-3">
@@ -1729,7 +1735,7 @@
             <input type="checkbox" ${t.done ? 'checked' : ''} data-todo-toggle="${t.id}" class="rounded border-line" />
             <span class="${t.done ? 'line-through text-muted' : ''}">${escapeHtml(t.text)}</span>
           </label>
-          <button data-todo-del="${t.id}" class="text-xs text-muted hover:text-ink">Remove</button>
+          <button type="button" data-todo-del="${t.id}" class="w-7 h-7 rounded-full text-muted hover:text-ink hover:bg-subtle flex items-center justify-center text-base leading-none shrink-0" title="Delete task" aria-label="Delete task">×</button>
         </div>
       `).join('') || `<p class="text-sm text-muted py-3">No tasks yet.</p>`;
 
@@ -1762,7 +1768,6 @@
       state.todos.unshift({ id: String(Date.now()), text, done: false });
       input.value = '';
       await saveState();
-      await createGoogleCalendarEvent({ isoDate: toLocalIsoDate(new Date()), title: `Task: ${text}`, quiet: true });
     });
 
     function renderCalendar() {
