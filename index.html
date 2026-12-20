@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -52,14 +53,68 @@
       border-radius: 18px;
       box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.45);
     }
+
+    /* Desktop navigation pills */
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      border: 1px solid transparent;
+    }
     .pill-btn.active {
       background: linear-gradient(135deg, #0075FF 0%, #21D4FD 100%);
       color: #FFFFFF;
+      border-color: rgba(125, 211, 252, 0.45);
       box-shadow: 0 4px 14px rgba(0, 117, 255, 0.35);
     }
     .pill-btn:hover:not(.active) {
       background-color: rgba(255, 255, 255, 0.08);
     }
+
+    /* Mobile-only bottom navigation bar */
+    @media (max-width: 767px) {
+      #app-screen {
+        padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+      }
+      #main-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 40;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.25rem;
+        padding: 0.45rem 0.5rem calc(0.45rem + env(safe-area-inset-bottom));
+        border-radius: 18px 18px 0 0;
+        border-left: 0;
+        border-right: 0;
+        border-bottom: 0;
+        background: rgba(6, 11, 38, 0.92);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+        overflow-x: visible;
+      }
+      #main-nav .pill-btn {
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.2rem;
+        padding: 0.4rem 0.2rem;
+        border-radius: 12px;
+        font-size: 10px;
+        line-height: 1.1;
+        color: #A0AEC0;
+        box-shadow: none;
+      }
+      #main-nav .pill-btn.active {
+        background: rgba(0, 117, 255, 0.22);
+        border-color: rgba(56, 189, 248, 0.65);
+        color: #FFFFFF;
+        box-shadow: inset 0 0 0 1px rgba(0, 117, 255, 0.35), 0 0 12px rgba(0, 117, 255, 0.25);
+      }
+    }
+
     .cat-pill.active, .pay-pill.active {
       background-color: #0075FF;
       color: #FFFFFF;
@@ -144,27 +199,39 @@
   <!-- MAIN APP -->
   <div id="app-screen" class="hidden max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-6">
     <!-- Top Bar -->
-    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-line">
-      <div class="flex items-center justify-between">
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-line">
+      <div class="flex items-center justify-between gap-3">
         <div>
           <h1 class="text-xl sm:text-2xl font-bold tracking-tight">The Iron Forge</h1>
           <p id="sync-status" class="text-xs text-muted mt-0.5">Connected to Firestore</p>
         </div>
-        <div class="flex items-center gap-2 sm:hidden">
-          <button id="connect-gcal-btn-mobile" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-surface hover:bg-subtle">Reconnect</button>
-          <button id="logout-btn" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-surface hover:bg-subtle">Sign Out</button>
-        </div>
+        <button id="connect-gcal-btn-mobile" class="md:hidden text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-surface hover:bg-subtle">Reconnect</button>
       </div>
 
-      <div class="flex items-center justify-between sm:justify-end gap-2.5 flex-wrap">
-        <nav class="flex items-center gap-1.5 bg-subtle p-1 rounded-full overflow-x-auto border border-line">
-          <button class="pill-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="today">Today</button>
-          <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="calendar">Calendar</button>
-          <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="money">Money</button>
-          <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="training">Training</button>
+      <div class="flex items-center justify-between md:justify-end gap-2.5 flex-wrap">
+        <nav id="main-nav" aria-label="Primary Navigation" class="flex items-center gap-1.5 bg-subtle p-1 rounded-full overflow-x-auto border border-line">
+          <button class="pill-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="today" aria-current="page">
+            <i data-lucide="sun" class="w-3.5 h-3.5 md:w-3.5 md:h-3.5"></i>
+            <span>Today</span>
+          </button>
+          <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="calendar">
+            <i data-lucide="calendar" class="w-3.5 h-3.5 md:w-3.5 md:h-3.5"></i>
+            <span>Calendar</span>
+          </button>
+          <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="money">
+            <i data-lucide="wallet" class="w-3.5 h-3.5 md:w-3.5 md:h-3.5"></i>
+            <span>Money</span>
+          </button>
+          <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="training">
+            <i data-lucide="dumbbell" class="w-3.5 h-3.5 md:w-3.5 md:h-3.5"></i>
+            <span>Training</span>
+          </button>
+          <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="home">
+            <i data-lucide="home" class="w-3.5 h-3.5 md:w-3.5 md:h-3.5"></i>
+            <span>Home</span>
+          </button>
         </nav>
-        <button id="connect-gcal-btn" class="hidden sm:inline-block text-xs font-semibold px-3.5 py-2 rounded-full border border-line bg-surface hover:bg-subtle transition">Reconnect</button>
-        <button id="logout-btn-desktop" class="hidden sm:inline-block text-xs font-semibold px-3.5 py-2 rounded-full border border-line bg-surface hover:bg-subtle transition">Sign Out</button>
+        <button id="connect-gcal-btn" class="hidden md:inline-block text-xs font-semibold px-3.5 py-2 rounded-full border border-line bg-surface hover:bg-subtle transition">Reconnect</button>
       </div>
     </header>
 
@@ -702,12 +769,23 @@
         <div id="session-history-list" class="space-y-2.5"></div>
       </div>
     </section>
+
+    <!-- HOME VIEW (Placeholder for upcoming maintenance & filter tracking) -->
+    <section id="tab-home" class="tab-panel hidden space-y-5">
+      <div class="panel p-6 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-lg font-bold tracking-tight">Home Maintenance</h2>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-accent/20 text-sky-300 border border-accent/30">Coming Soon</span>
+        </div>
+        <p class="text-sm text-muted">Track recurring household projects, filter replacements, and due dates here—and surface upcoming needs in your Today briefing.</p>
+      </div>
+    </section>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js";
-    import { getAuth, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect, getRedirectResult, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { getAuth, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect, getRedirectResult, GoogleAuthProvider, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -832,6 +910,10 @@
     document.getElementById('exp-date').value = todayIsoStr;
     document.getElementById('inc-date').value = todayIsoStr;
     document.getElementById('tr-date').value = todayIsoStr;
+
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
 
     function normalizeTrainingProgram(raw) {
       const base = emptyTrainingProgram();
@@ -1280,14 +1362,6 @@
       }
     });
 
-    async function handleLogout() {
-      if (unsubscribeDoc) unsubscribeDoc();
-      clearGCalToken();
-      await signOut(auth);
-    }
-    document.getElementById('logout-btn').addEventListener('click', handleLogout);
-    document.getElementById('logout-btn-desktop').addEventListener('click', handleLogout);
-
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
       if (!user) {
@@ -1298,6 +1372,7 @@
       clearAuthError();
       authScreen.classList.add('hidden');
       appScreen.classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
 
       if (unsubscribeDoc) unsubscribeDoc();
       unsubscribeDoc = onSnapshot(userDocRef(user.uid), async (snap) => {
@@ -1502,9 +1577,13 @@
 
     document.querySelectorAll('.pill-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.pill-btn').forEach((b) => {
+          b.classList.remove('active');
+          b.removeAttribute('aria-current');
+        });
         document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
         btn.classList.add('active');
+        btn.setAttribute('aria-current', 'page');
         document.getElementById(`tab-${btn.dataset.tab}`).classList.remove('hidden');
       });
     });
