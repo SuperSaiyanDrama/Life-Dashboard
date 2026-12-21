@@ -3,27 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#060B26" />
+  <meta name="theme-color" content="#05060C" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>The Iron Forge</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Cinzel"', 'serif']
+          },
           colors: {
-            canvas: '#0F1535',
-            surface: '#0B1437',
-            subtle: 'rgba(26, 31, 55, 0.75)',
-            line: 'rgba(226, 232, 240, 0.14)',
+            canvas: '#0B0E1A',
+            surface: '#111526',
+            subtle: 'rgba(22, 25, 42, 0.85)',
+            line: 'rgba(245, 158, 11, 0.22)',
             ink: '#FFFFFF',
-            muted: '#A0AEC0',
-            accent: '#0075FF'
+            muted: '#B8B2A6',
+            accent: '#F59E0B'
           }
         }
       }
@@ -31,49 +34,107 @@
   </script>
   <style>
     html, body {
-      background-color: #060B26;
+      background-color: #05060C;
       overscroll-behavior: none;
       overscroll-behavior-y: none;
       min-height: 100%;
     }
     body {
       background:
-        radial-gradient(circle at 12% 10%, rgba(0, 117, 255, 0.28), transparent 40%),
-        radial-gradient(circle at 88% 85%, rgba(67, 24, 255, 0.24), transparent 45%),
-        linear-gradient(155deg, #060B26 0%, #0A1033 50%, #060B28 100%);
+        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 90%, rgba(180, 83, 9, 0.16), transparent 48%),
+        linear-gradient(180deg, #05060C 0%, #090C18 52%, #05060C 100%);
       background-attachment: fixed;
       color: #FFFFFF;
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
+
+    /* Warm amber/gold obsidian panels */
     .panel {
-      background: linear-gradient(127.09deg, rgba(6, 11, 40, 0.92) 19.41%, rgba(10, 14, 35, 0.62) 76.65%);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: linear-gradient(155deg, rgba(16, 19, 34, 0.94) 0%, rgba(7, 9, 17, 0.90) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(245, 158, 11, 0.34);
       border-radius: 18px;
       box-shadow:
-        0 0 0 1px rgba(0, 117, 255, 0.14),
-        0 0 22px -6px rgba(0, 117, 255, 0.28),
-        0 18px 32px -14px rgba(0, 0, 0, 0.55);
+        inset 0 1px 0 rgba(254, 243, 199, 0.12),
+        inset 0 0 24px rgba(0, 0, 0, 0.55),
+        0 0 22px -8px rgba(245, 158, 11, 0.28),
+        0 18px 32px -14px rgba(0, 0, 0, 0.72);
     }
     .stat-glow-card {
-      background: linear-gradient(145deg, rgba(11, 20, 55, 0.92) 0%, rgba(6, 11, 40, 0.85) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.30);
+      background: linear-gradient(160deg, rgba(20, 23, 39, 0.95) 0%, rgba(8, 10, 19, 0.92) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.35);
       border-radius: 16px;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.08),
-        0 0 16px -6px rgba(0, 117, 255, 0.35);
+        inset 0 1px 0 rgba(254, 243, 199, 0.10),
+        inset 0 0 16px rgba(0, 0, 0, 0.5),
+        0 0 16px -8px rgba(245, 158, 11, 0.32);
+    }
+
+    /* Shared header & footer artwork across all screens */
+    .hero-header-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      box-shadow:
+        inset 0 1px 0 rgba(254, 243, 199, 0.14),
+        inset 0 -28px 36px rgba(5, 6, 12, 0.88),
+        0 16px 34px -14px rgba(0, 0, 0, 0.85);
+      min-height: 150px;
+      background-color: #070912;
+    }
+    @media (min-width: 768px) {
+      .hero-header-banner {
+        min-height: 185px;
+      }
+    }
+    .hero-header-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 24%;
+      opacity: 0.82;
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 55%, rgba(0, 0, 0, 0.12) 100%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 55%, rgba(0, 0, 0, 0.12) 100%);
+    }
+    .hero-header-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(5, 6, 12, 0.88) 0%, rgba(5, 6, 12, 0.45) 52%, rgba(5, 6, 12, 0.25) 100%),
+        linear-gradient(180deg, rgba(5, 6, 12, 0.38) 0%, rgba(5, 6, 12, 0.86) 100%);
+    }
+    .hero-footer-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid rgba(245, 158, 11, 0.30);
+      box-shadow:
+        inset 0 24px 28px rgba(5, 6, 12, 0.92),
+        inset 0 0 24px rgba(0, 0, 0, 0.65),
+        0 12px 28px -12px rgba(0, 0, 0, 0.85);
+      height: 104px;
+      background-color: #05060C;
+    }
+    .hero-footer-art {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      opacity: 0.9;
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.72) 45%, rgba(0, 0, 0, 1) 100%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.72) 45%, rgba(0, 0, 0, 1) 100%);
     }
 
     /* Daily Briefing & Financial Overview cards with subtle time-of-day scenery */
     .briefing-card, .overview-card {
       position: relative;
       overflow: hidden;
-      border-color: rgba(56, 189, 248, 0.42);
-      box-shadow:
-        0 0 0 1px rgba(56, 189, 248, 0.18),
-        0 0 28px -6px rgba(56, 189, 248, 0.35),
-        0 18px 32px -14px rgba(0, 0, 0, 0.55);
+      border-color: rgba(245, 158, 11, 0.44);
     }
     .briefing-scenery, .overview-scenery {
       position: absolute;
@@ -83,22 +144,22 @@
       background-size: cover;
       background-position: right center;
       background-repeat: no-repeat;
-      opacity: 0.48;
+      opacity: 0.46;
       pointer-events: none;
-      -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0.35) 42%, rgba(0, 0, 0, 0.98) 100%);
-      mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0.35) 42%, rgba(0, 0, 0, 0.98) 100%);
+      -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.35) 42%, rgba(0, 0, 0, 0.98) 100%);
+      mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.35) 42%, rgba(0, 0, 0, 0.98) 100%);
     }
     .briefing-scenery[data-period="morning"], .overview-scenery[data-period="morning"] {
-      --briefing-fallback: radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.45), transparent 55%), linear-gradient(135deg, #0b1437 0%, #164e63 100%);
+      --briefing-fallback: radial-gradient(circle at 85% 30%, rgba(251, 191, 36, 0.35), transparent 55%), linear-gradient(135deg, #111322 0%, #451a03 100%);
     }
     .briefing-scenery[data-period="afternoon"], .overview-scenery[data-period="afternoon"] {
-      --briefing-fallback: radial-gradient(circle at 85% 25%, rgba(59, 130, 246, 0.5), transparent 55%), linear-gradient(135deg, #0b1437 0%, #1d4ed8 100%);
+      --briefing-fallback: radial-gradient(circle at 85% 25%, rgba(245, 158, 11, 0.38), transparent 55%), linear-gradient(135deg, #111322 0%, #78350f 100%);
     }
     .briefing-scenery[data-period="night"], .overview-scenery[data-period="night"] {
-      --briefing-fallback: radial-gradient(circle at 85% 25%, rgba(129, 140, 248, 0.35), transparent 55%), linear-gradient(135deg, #060b26 0%, #1e1b4b 100%);
+      --briefing-fallback: radial-gradient(circle at 85% 25%, rgba(217, 119, 6, 0.28), transparent 55%), linear-gradient(135deg, #070912 0%, #1e1b38 100%);
     }
     .briefing-icon-glow {
-      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.65));
+      filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.62));
     }
 
     /* Desktop navigation pills */
@@ -109,19 +170,19 @@
       border: 1px solid transparent;
     }
     .pill-btn.active {
-      background: linear-gradient(135deg, #0075FF 0%, #21D4FD 100%);
-      color: #FFFFFF;
-      border-color: rgba(125, 211, 252, 0.45);
-      box-shadow: 0 4px 14px rgba(0, 117, 255, 0.35);
+      background: linear-gradient(135deg, #D97706 0%, #F59E0B 55%, #FCD34D 100%);
+      color: #090A0F;
+      border-color: rgba(254, 243, 199, 0.65);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 16px rgba(245, 158, 11, 0.38);
     }
     .pill-btn:hover:not(.active) {
-      background-color: rgba(255, 255, 255, 0.08);
+      background-color: rgba(245, 158, 11, 0.12);
     }
 
     /* Mobile-only bottom navigation bar */
     @media (max-width: 767px) {
       #app-screen {
-        padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+        padding-bottom: calc(5.75rem + env(safe-area-inset-bottom));
       }
       #main-nav {
         position: fixed;
@@ -137,10 +198,10 @@
         border-left: 0;
         border-right: 0;
         border-bottom: 0;
-        background: rgba(6, 11, 38, 0.92);
+        background: rgba(7, 9, 16, 0.94);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
-        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+        box-shadow: inset 0 1px 0 rgba(245, 158, 11, 0.32), 0 -10px 30px rgba(0, 0, 0, 0.72);
         overflow-x: visible;
       }
       #main-nav .pill-btn {
@@ -151,24 +212,24 @@
         border-radius: 12px;
         font-size: 10px;
         line-height: 1.1;
-        color: #A0AEC0;
+        color: #B8B2A6;
         box-shadow: none;
       }
       #main-nav .pill-btn.active {
-        background: rgba(0, 117, 255, 0.22);
-        border-color: rgba(56, 189, 248, 0.65);
-        color: #FFFFFF;
-        box-shadow: inset 0 0 0 1px rgba(0, 117, 255, 0.35), 0 0 12px rgba(0, 117, 255, 0.25);
+        background: rgba(245, 158, 11, 0.20);
+        border-color: rgba(251, 191, 36, 0.72);
+        color: #FEF3C7;
+        box-shadow: inset 0 1px 0 rgba(254, 243, 199, 0.25), inset 0 0 12px rgba(245, 158, 11, 0.22), 0 0 14px rgba(245, 158, 11, 0.24);
       }
     }
 
     .cat-pill.active, .pay-pill.active {
-      background-color: #0075FF;
-      color: #FFFFFF;
-      border-color: #0075FF;
+      background-color: #D97706;
+      color: #090A0F;
+      border-color: #FBBF24;
     }
     input[type="checkbox"] {
-      accent-color: #0075FF;
+      accent-color: #F59E0B;
     }
     input, select, textarea {
       color: #FFFFFF;
@@ -182,22 +243,22 @@
       -webkit-appearance: none;
     }
     input::placeholder, textarea::placeholder {
-      color: #718096;
+      color: #7C786E;
     }
     button.bg-ink {
-      background-color: #0075FF !important;
-      color: #FFFFFF !important;
+      background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%) !important;
+      color: #090A0F !important;
     }
     button.bg-ink:hover {
-      background-color: #1A84FF !important;
+      background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%) !important;
     }
     .bg-ink.rounded-full {
-      background-color: #0075FF !important;
-      color: #FFFFFF !important;
+      background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%) !important;
+      color: #090A0F !important;
     }
     [data-open-day] {
       touch-action: manipulation;
-      -webkit-tap-highlight-color: rgba(0, 117, 255, 0.25);
+      -webkit-tap-highlight-color: rgba(245, 158, 11, 0.24);
       user-select: none;
     }
   </style>
@@ -207,8 +268,8 @@
   <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4">
     <div class="panel w-full max-w-md p-6 sm:p-8 space-y-6">
       <div>
-        <span class="inline-block text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-subtle text-muted">Cloud Sync</span>
-        <h1 class="text-2xl font-bold tracking-tight mt-3">The Iron Forge</h1>
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-subtle text-amber-300 border border-amber-400/30">Cloud Sync</span>
+        <h1 class="text-2xl font-display font-bold tracking-tight mt-3">The Iron Forge</h1>
         <p class="text-sm text-muted mt-1">Sign in with Google or email so your calendar, budget, and workouts sync across devices.</p>
       </div>
 
@@ -245,42 +306,55 @@
 
   <!-- MAIN APP -->
   <div id="app-screen" class="hidden max-w-7xl mx-auto px-3 sm:px-6 pt-3 sm:pt-5 pb-6 sm:pb-8 space-y-4 sm:space-y-5">
-    <!-- Top Bar -->
-    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 pb-3 border-b border-line">
-      <div class="flex items-center justify-between gap-3">
-        <div>
-          <h1 class="text-xl sm:text-2xl font-bold tracking-tight leading-tight">The Iron Forge</h1>
-          <p id="sync-status" class="text-xs text-muted leading-tight mt-0.5">Connected to Firestore</p>
-        </div>
-        <button id="connect-gcal-btn-mobile" class="md:hidden text-xs font-semibold px-3 py-1.5 rounded-full border border-sky-400/35 bg-surface hover:bg-subtle">Reconnect</button>
-      </div>
+    <!-- Persistent Mobile/Dashboard Header Banner -->
+    <div id="hero-header-banner" class="hero-header-banner p-4 sm:p-6 flex flex-col justify-between gap-4">
+      <img src="./assets/hero-header.jpeg" alt="The Iron Forge shadow hokage banner" class="hero-header-art" />
+      <div class="hero-header-scrim"></div>
 
-      <div class="flex items-center justify-between md:justify-end gap-2.5 flex-wrap">
-        <nav id="main-nav" aria-label="Primary Navigation" class="flex items-center gap-1.5 bg-subtle p-1 rounded-full overflow-x-auto border border-line">
-          <button class="pill-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="today" aria-current="page">
-            <i data-lucide="sun" class="w-3.5 h-3.5"></i>
-            <span>Today</span>
-          </button>
-          <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="calendar">
-            <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
-            <span>Calendar</span>
-          </button>
-          <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="money">
-            <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
-            <span>Money</span>
-          </button>
-          <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="training">
-            <i data-lucide="dumbbell" class="w-3.5 h-3.5"></i>
-            <span>Training</span>
-          </button>
-          <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="home">
-            <i data-lucide="home" class="w-3.5 h-3.5"></i>
-            <span>Home</span>
-          </button>
-        </nav>
-        <button id="connect-gcal-btn" class="hidden md:inline-block text-xs font-semibold px-3.5 py-2 rounded-full border border-sky-400/35 bg-surface hover:bg-subtle transition">Reconnect</button>
+      <header class="relative z-10 flex flex-col md:flex-row md:items-start md:justify-between gap-3">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-display font-bold tracking-wide text-amber-50 drop-shadow">The Iron Forge</h1>
+            <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-amber-300/90 mt-0.5">Train • Provide • Protect • Learn • Grow</p>
+            <p id="sync-status" class="text-xs text-amber-100/75 mt-1">Connected to Firestore</p>
+          </div>
+          <button id="connect-gcal-btn-mobile" class="md:hidden text-xs font-semibold px-3 py-1.5 rounded-full border border-amber-400/45 bg-black/60 text-amber-200 hover:bg-amber-500/20">Reconnect</button>
+        </div>
+
+        <div class="flex items-center justify-between md:justify-end gap-2.5 flex-wrap">
+          <nav id="main-nav" aria-label="Primary Navigation" class="flex items-center gap-1.5 bg-black/65 p-1 rounded-full overflow-x-auto border border-amber-400/35">
+            <button class="pill-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="today" aria-current="page">
+              <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+              <span>Today</span>
+            </button>
+            <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="calendar">
+              <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+              <span>Calendar</span>
+            </button>
+            <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="money">
+              <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
+              <span>Money</span>
+            </button>
+            <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="training">
+              <i data-lucide="dumbbell" class="w-3.5 h-3.5"></i>
+              <span>Training</span>
+            </button>
+            <button class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap" data-tab="home">
+              <i data-lucide="home" class="w-3.5 h-3.5"></i>
+              <span>Home</span>
+            </button>
+          </nav>
+          <button id="connect-gcal-btn" class="hidden md:inline-block text-xs font-semibold px-3.5 py-2 rounded-full border border-amber-400/45 bg-black/65 text-amber-200 hover:bg-amber-500/20 transition">Reconnect</button>
+        </div>
+      </header>
+
+      <div class="relative z-10 flex items-end justify-between gap-2 pt-4">
+        <div class="border-l-2 border-amber-400/80 pl-2.5">
+          <p class="text-[11px] font-display font-bold uppercase tracking-[0.2em] text-amber-300">Shadow Hokage</p>
+          <p class="text-[11px] italic text-amber-100/85 hidden sm:block">“The one who carries the weight so others can grow.”</p>
+        </div>
       </div>
-    </header>
+    </div>
 
     <!-- TODAY VIEW -->
     <section id="tab-today" class="tab-panel space-y-5">
@@ -290,15 +364,15 @@
         <div class="relative z-10 space-y-3.5">
           <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-3.5 min-w-0">
-              <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center shrink-0 briefing-icon-glow">
-                <i id="briefing-icon" data-lucide="moon" class="w-6 h-6 text-sky-300"></i>
+              <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center shrink-0 briefing-icon-glow">
+                <i id="briefing-icon" data-lucide="moon" class="w-6 h-6 text-amber-300"></i>
               </div>
               <div class="min-w-0">
                 <h2 class="text-lg sm:text-xl font-bold tracking-tight truncate">Daily Briefing</h2>
-                <p id="briefing-meta" class="text-xs sm:text-sm text-sky-200/90 font-medium truncate">Sat, Dec 19</p>
+                <p id="briefing-meta" class="text-xs sm:text-sm text-amber-200/90 font-medium truncate">Sat, Dec 19</p>
               </div>
             </div>
-            <span id="briefing-period-badge" class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-canvas/80 border border-line text-sky-300 shrink-0">Night</span>
+            <span id="briefing-period-badge" class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-canvas/85 border border-line text-amber-300 shrink-0">Night</span>
           </div>
 
           <div class="space-y-2.5 text-xs sm:text-sm">
@@ -314,7 +388,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <!-- To-Do Card -->
         <div class="panel p-5 sm:p-6 space-y-4">
-          <h2 class="text-sm font-bold uppercase tracking-wider text-muted">To-Do List</h2>
+          <h2 class="text-sm font-bold uppercase tracking-wider text-amber-300/90">To-Do List</h2>
           <form id="todo-form" class="flex gap-2">
             <input id="todo-input" type="text" placeholder="Add a task..." class="flex-1 rounded-xl border border-line bg-canvas px-3.5 py-2 text-sm focus:outline-none focus:border-accent" />
             <button type="submit" class="rounded-xl bg-ink text-white px-4 py-2 text-sm font-semibold hover:opacity-90">Add</button>
@@ -325,7 +399,7 @@
         <!-- Upcoming & Bills Snapshot -->
         <div class="panel p-5 sm:p-6 space-y-5">
           <div>
-            <h2 class="text-sm font-bold uppercase tracking-wider text-muted mb-2">Bills Unpaid</h2>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-amber-300/90 mb-2">Bills Unpaid</h2>
             <div id="today-unpaid-bills" class="space-y-2 text-sm max-h-60 overflow-y-auto"></div>
           </div>
         </div>
@@ -366,7 +440,7 @@
     </section>
 
     <!-- DAY TIMELINE POPUP MODAL -->
-    <div id="day-timeline-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-6">
+    <div id="day-timeline-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-6">
       <div class="panel w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
         <div class="flex items-center justify-between gap-2 sm:gap-3 px-3.5 sm:px-5 py-3.5 sm:py-4 border-b border-line shrink-0">
           <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
@@ -375,7 +449,7 @@
             <div class="min-w-0">
               <h3 id="timeline-date-heading" class="text-sm sm:text-lg font-bold tracking-tight truncate">Monday, December 7, 2026</h3>
               <p class="text-[10px] sm:text-[11px] text-muted flex items-center gap-2.5">
-                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-accent"></span>Mine</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Mine</span>
                 <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-purple-500"></span>Brianna</span>
               </p>
             </div>
@@ -398,7 +472,7 @@
     </div>
 
     <!-- ADD EVENT MODAL -->
-    <div id="event-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="event-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="panel w-full max-w-sm p-5 sm:p-6 space-y-4 overflow-hidden">
         <div class="flex items-center justify-between">
           <h3 class="text-base font-bold">New Calendar Event</h3>
@@ -442,35 +516,32 @@
 
     <!-- MONEY VIEW -->
     <section id="tab-money" class="tab-panel hidden space-y-4">
-      <!-- Financial Overview Card -->
       <div class="panel overview-card p-4 sm:p-5">
         <div class="overview-scenery time-scenery" data-period="night"></div>
         <div class="relative z-10 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3.5 min-w-0">
-            <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center shrink-0 briefing-icon-glow">
-              <i data-lucide="coins" class="w-6 h-6 text-sky-300"></i>
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center shrink-0 briefing-icon-glow">
+              <i data-lucide="coins" class="w-6 h-6 text-amber-300"></i>
             </div>
             <div class="min-w-0">
               <h2 class="text-lg sm:text-xl font-bold tracking-tight truncate">Financial Overview</h2>
-              <p id="overview-month-year" class="text-xs sm:text-sm text-sky-200/90 font-medium truncate">December 2026</p>
+              <p id="overview-month-year" class="text-xs sm:text-sm text-amber-200/90 font-medium truncate">December 2026</p>
             </div>
           </div>
-          <span class="time-period-badge text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-canvas/80 border border-line text-sky-300 shrink-0">Night</span>
+          <span class="time-period-badge text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-canvas/85 border border-line text-amber-300 shrink-0">Night</span>
         </div>
       </div>
 
-      <!-- Month Dropdown Selector (No arrows or "This month" button) -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div class="flex items-center justify-between sm:justify-start gap-3 w-full sm:w-auto">
           <h2 id="money-month-label" class="text-lg sm:text-2xl font-bold tracking-tight">December 2026</h2>
-          <select id="money-month-select" aria-label="Select month" class="rounded-full border border-sky-400/30 bg-surface px-3.5 py-1.5 text-xs font-semibold focus:outline-none focus:border-accent"></select>
+          <select id="money-month-select" aria-label="Select month" class="rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-semibold focus:outline-none focus:border-accent"></select>
         </div>
         <div class="flex items-center gap-2 text-xs text-muted">
-          <span id="money-card-summary" class="px-3 py-1.5 rounded-full bg-surface border border-sky-400/25 font-medium text-ink">Chase: $0.00 • Discover: $0.00 • Cash: $0.00</span>
+          <span id="money-card-summary" class="px-3 py-1.5 rounded-full bg-surface border border-line font-medium text-ink">Chase: $0.00 • Discover: $0.00 • Cash: $0.00</span>
         </div>
       </div>
 
-      <!-- Left This Month + 3 Individual Stat Cards + Category Bar -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <div class="panel px-5 py-3.5 sm:px-6 sm:py-4 lg:col-span-4 flex items-center justify-between gap-4">
           <div class="min-w-0">
@@ -480,8 +551,8 @@
           <svg class="w-16 h-11 shrink-0 briefing-icon-glow" viewBox="0 0 96 64" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="leftBarGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#38BDF8" />
-                <stop offset="100%" stop-color="#0075FF" stop-opacity="0.35" />
+                <stop offset="0%" stop-color="#FBBF24" />
+                <stop offset="100%" stop-color="#D97706" stop-opacity="0.35" />
               </linearGradient>
             </defs>
             <rect x="4" y="42" width="10" height="18" rx="3" fill="url(#leftBarGrad)" />
@@ -489,7 +560,7 @@
             <rect x="36" y="25" width="10" height="35" rx="3" fill="url(#leftBarGrad)" />
             <rect x="52" y="18" width="10" height="42" rx="3" fill="url(#leftBarGrad)" />
             <rect x="68" y="11" width="10" height="49" rx="3" fill="url(#leftBarGrad)" />
-            <rect x="84" y="4" width="8" height="56" rx="3" fill="#7DD3FC" />
+            <rect x="84" y="4" width="8" height="56" rx="3" fill="#FDE68A" />
           </svg>
         </div>
 
@@ -503,7 +574,7 @@
               <p id="money-summary-income" class="text-base sm:text-2xl font-bold tracking-tight truncate">$0.00</p>
             </div>
             <div class="stat-glow-card p-3 sm:p-4 space-y-1.5">
-              <div class="flex items-center gap-1.5 text-sky-300">
+              <div class="flex items-center gap-1.5 text-amber-300">
                 <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
                 <span class="text-xs font-medium text-muted truncate">Bills</span>
               </div>
@@ -745,7 +816,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         <div class="panel p-5 sm:p-6 lg:col-span-8 flex flex-col justify-between gap-4">
           <div class="flex items-center justify-between gap-2">
-            <span class="inline-block whitespace-nowrap text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-accent/20 text-sky-300 border border-accent/30">Active Workout</span>
+            <span class="inline-block whitespace-nowrap text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/35">Active Workout</span>
             <button type="button" id="toggle-routine-json-btn" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-surface hover:bg-subtle transition whitespace-nowrap">Import Routine</button>
           </div>
 
@@ -769,7 +840,7 @@
             <span id="workout-progress-pct" class="text-xs font-semibold text-muted">0% completed</span>
           </div>
           <div class="h-2.5 w-full rounded-full bg-subtle overflow-hidden">
-            <div id="workout-progress-bar" class="h-full bg-gradient-to-r from-accent to-sky-300 transition-all duration-300" style="width: 0%;"></div>
+            <div id="workout-progress-bar" class="h-full bg-gradient-to-r from-amber-500 to-amber-300 transition-all duration-300" style="width: 0%;"></div>
           </div>
         </div>
       </div>
@@ -785,7 +856,7 @@
 
         <div class="flex flex-wrap items-center gap-3">
           <input type="file" id="routine-json-file" accept=".json,application/json" class="hidden" />
-          <button type="button" id="trigger-routine-file-btn" class="rounded-xl border border-accent/50 bg-accent/15 hover:bg-accent/25 text-sky-200 px-3.5 py-2 text-xs font-semibold transition">
+          <button type="button" id="trigger-routine-file-btn" class="rounded-xl border border-amber-400/50 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 px-3.5 py-2 text-xs font-semibold transition">
             Upload .json File
           </button>
           <label class="inline-flex items-center gap-2 text-xs text-muted cursor-pointer select-none">
@@ -866,11 +937,16 @@
       <div class="panel p-6 space-y-2">
         <div class="flex items-center justify-between gap-2">
           <h2 class="text-lg font-bold tracking-tight">Home Maintenance</h2>
-          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-accent/20 text-sky-300 border border-accent/30">Coming Soon</span>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/35">Coming Soon</span>
         </div>
         <p class="text-sm text-muted">Track recurring household projects, filter replacements, and due dates here—and surface upcoming needs in your Today briefing.</p>
       </div>
     </section>
+
+    <!-- Persistent Mobile/Dashboard Footer Banner -->
+    <div id="hero-footer-banner" class="hero-footer-banner">
+      <img src="./assets/hero-footer.jpeg" alt="Mayan stone tablets and four-star sphere footer" class="hero-footer-art" />
+    </div>
   </div>
 
   <script type="module">
@@ -893,6 +969,11 @@
     const TIMELINE_START_HOUR = 5;
     const TIMELINE_END_HOUR = 23;
     const HOUR_ROW_HEIGHT = 48;
+
+    const HERO_ART = {
+      header: './assets/hero-header.jpeg',
+      footer: './assets/hero-footer.jpeg'
+    };
 
     const BRIEFING_SCENERY = {
       morning: './assets/briefing-morning.jpeg',
@@ -1007,6 +1088,11 @@
     document.getElementById('exp-date').value = todayIsoStr;
     document.getElementById('inc-date').value = todayIsoStr;
     document.getElementById('tr-date').value = todayIsoStr;
+
+    const headerArtEl = document.querySelector('.hero-header-art');
+    const footerArtEl = document.querySelector('.hero-footer-art');
+    if (headerArtEl) headerArtEl.src = HERO_ART.header;
+    if (footerArtEl) footerArtEl.src = HERO_ART.footer;
 
     if (window.lucide) {
       window.lucide.createIcons();
@@ -1289,7 +1375,7 @@
         const timeLabel = `${formatShortTime(rawStart)} – ${formatShortTime(rawEnd)}`;
         const blockClasses = isFiancee
           ? 'bg-purple-700/90 border-purple-300/50 text-white'
-          : 'bg-[#0075FF]/90 border-sky-300/50 text-white';
+          : 'bg-amber-600/90 border-amber-200/60 text-white';
         const leftInset = idx > 0 ? Math.min(20, idx * 8) : 0;
 
         html += `
@@ -1790,7 +1876,7 @@
             return `
               <div class="flex items-center justify-between gap-2 py-0.5 border-b border-line/50 last:border-b-0">
                 <span class="font-medium text-ink truncate">${escapeHtml(ev.summary || '(No title)')}</span>
-                <span class="text-sky-200/80 text-xs shrink-0">${escapeHtml(timeLabel)}</span>
+                <span class="text-amber-200/85 text-xs shrink-0">${escapeHtml(timeLabel)}</span>
               </div>
             `;
           }).join('');
@@ -1867,7 +1953,7 @@
         return `
           <div role="button" tabindex="0" data-open-day="${isoDate}" class="group cursor-pointer rounded-md sm:rounded-xl border border-line/70 sm:border-line ${inMonth ? 'bg-canvas hover:border-accent/60' : 'bg-subtle/40 opacity-50'} px-0.5 py-1 sm:p-2.5 min-h-[96px] sm:min-h-[115px] flex flex-col gap-0.5 sm:gap-1.5 transition overflow-hidden">
             <div class="flex items-center justify-center sm:justify-between">
-              <span class="inline-flex items-center justify-center text-[11px] sm:text-xs font-bold sm:font-semibold ${isToday ? 'w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-accent text-white' : 'text-ink'}">${date.getDate()}</span>
+              <span class="inline-flex items-center justify-center text-[11px] sm:text-xs font-bold sm:font-semibold ${isToday ? 'w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-amber-500 text-slate-950' : 'text-ink'}">${date.getDate()}</span>
               <button type="button" data-add-cal="${isoDate}" class="hidden sm:flex opacity-0 group-hover:opacity-100 focus:opacity-100 text-xs font-semibold w-5 h-5 rounded-full hover:bg-surface border border-transparent hover:border-line items-center justify-center transition" title="Add event">+</button>
             </div>
             <div class="space-y-0.5 sm:space-y-1 overflow-hidden pointer-events-none flex-1">
@@ -1878,7 +1964,7 @@
                   : '';
                 const pillStyle = isFiancee
                   ? 'bg-rose-500/25 border-rose-400/40 text-rose-100'
-                  : 'bg-[#0075FF]/25 sm:bg-surface border-[#0075FF]/40 sm:border-line text-ink';
+                  : 'bg-amber-500/20 sm:bg-surface border-amber-400/40 sm:border-line text-ink';
                 const mobileHideClass = i >= maxMobileVisible ? 'hidden sm:flex' : 'flex';
                 return `
                   <div class="${mobileHideClass} items-start justify-between gap-0.5 sm:gap-1 rounded border ${pillStyle} px-0.5 sm:px-1.5 py-0.5 sm:py-1 text-[9.5px] sm:text-[11px] leading-[1.15] sm:leading-tight">
@@ -2461,7 +2547,7 @@
             <div class="flex items-center gap-2">
               <span class="text-xs font-bold text-ink">${escapeHtml(entry.title || 'Workout')}</span>
               <button type="button" data-del-hist="${realIdx}" class="text-muted hover:text-red-400 text-xs font-bold leading-none px-1" title="Delete snapshot">×</button>
-              <button type="button" data-export-hist="${realIdx}" class="text-[10px] font-semibold px-2 py-0.5 rounded-full border border-line bg-surface hover:bg-subtle text-sky-300 transition" title="Download this session as JSON for ChatGPT">Export JSON</button>
+              <button type="button" data-export-hist="${realIdx}" class="text-[10px] font-semibold px-2 py-0.5 rounded-full border border-line bg-surface hover:bg-subtle text-amber-300 transition" title="Download this session as JSON for ChatGPT">Export JSON</button>
             </div>
             <div class="flex items-center gap-1.5">
               <button type="button" data-hist-nav="-1" ${atPrevEnd ? 'disabled' : ''} class="w-6 h-6 rounded-full border border-line bg-surface hover:bg-subtle disabled:opacity-35 disabled:cursor-not-allowed text-[11px] font-semibold flex items-center justify-center transition" title="Newer session">&lt;</button>
