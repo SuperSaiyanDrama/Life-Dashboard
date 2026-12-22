@@ -953,19 +953,19 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
-          <div class="panel px-4 py-3.5 sm:px-5 sm:py-4 lg:col-span-8 space-y-3.5">
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 pb-3 border-b border-line">
-              <div>
+          <div class="panel px-4 py-3.5 sm:px-5 sm:py-4 lg:col-span-8 space-y-3">
+            <div class="flex items-start justify-between gap-3 pb-2.5 border-b border-line">
+              <div class="min-w-0">
                 <span class="text-[10px] font-semibold uppercase tracking-wider text-muted">Current Exercise</span>
-                <h3 id="current-exercise-name" class="card-title-brush text-xl sm:text-2xl mt-0.5">No exercises loaded</h3>
-                <p id="current-exercise-muscle" class="text-xs text-muted">—</p>
+                <h3 id="current-exercise-name" class="card-title-brush text-xl sm:text-2xl mt-0.5 truncate">No exercises loaded</h3>
+                <p id="current-exercise-muscle" class="text-xs text-muted truncate">—</p>
               </div>
-              <button type="button" id="finish-workout-btn" class="w-full sm:w-auto rounded-xl bg-ink text-white px-4 py-2 text-xs sm:text-sm font-semibold hover:opacity-90 transition shrink-0 whitespace-nowrap">
+              <button type="button" id="finish-workout-btn" class="rounded-xl bg-ink text-white px-3.5 py-2 text-xs sm:text-sm font-semibold hover:opacity-90 transition shrink-0 whitespace-nowrap">
                 Complete Exercise
               </button>
             </div>
 
-            <div id="current-exercise-sets-mobile" class="sm:hidden space-y-2"></div>
+            <div id="current-exercise-sets-mobile" class="sm:hidden space-y-1.5"></div>
 
             <div class="hidden sm:block overflow-x-auto">
               <table class="w-full text-left border-collapse text-sm min-w-[460px]">
@@ -2586,33 +2586,28 @@
               <input type="number" value="${escapeHtml(s.reps ?? '')}" data-set-reps="${sIdx}" class="w-20 rounded-lg border border-line bg-canvas px-2.5 py-1 text-xs font-semibold focus:outline-none focus:border-accent" />
             </td>
             <td class="py-2 pl-2 text-center">
-              <input type="checkbox" ${s.done ? 'checked' : ''} data-set-done="${sIdx}" class="w-4 h-4 rounded border-line cursor-pointer" />
+              <input type="checkbox" ${s.done ? 'checked' : ''} data-set-done="${sIdx}" class="w-4 h-4 rounded border-line cursor-pointer" aria-label="Set ${sIdx + 1} completed" />
             </td>
           </tr>
         `).join('') || `<tr><td colspan="5" class="py-3 text-center text-muted">No sets listed for this exercise.</td></tr>`;
 
         setsMobile.innerHTML = sets.map((s, sIdx) => `
-          <div class="rounded-xl border ${s.done ? 'border-emerald-500/40 bg-emerald-950/20' : 'border-line bg-canvas'} p-3 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs font-bold text-ink">Set ${sIdx + 1}</span>
-                <p class="text-[11px] text-muted truncate">${escapeHtml(s.target || '—')}</p>
-              </div>
-              <label class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-semibold cursor-pointer shrink-0">
-                <input type="checkbox" ${s.done ? 'checked' : ''} data-set-done="${sIdx}" class="w-4 h-4 rounded border-line" />
-                <span>${s.done ? 'Done' : 'Mark Done'}</span>
+          <div class="rounded-xl border ${s.done ? 'border-emerald-500/40 bg-emerald-950/20' : 'border-line bg-canvas/85'} px-3 py-2 flex items-center justify-between gap-2">
+            <div class="min-w-0 shrink-0">
+              <div class="text-xs font-bold text-ink leading-tight">Set ${sIdx + 1}</div>
+              <div class="text-[10px] text-muted truncate max-w-[104px]">${escapeHtml(s.target || '—')}</div>
+            </div>
+            <div class="flex items-center gap-1.5 min-w-0">
+              <label class="space-y-0.5 w-20">
+                <span class="block text-[9px] font-medium text-muted text-center">Weight (lbs)</span>
+                <input type="number" step="0.5" value="${escapeHtml(s.weight ?? '')}" data-set-weight="${sIdx}" placeholder="BW" class="w-full rounded-lg border border-line bg-surface px-2 py-1 text-xs font-semibold text-center focus:outline-none focus:border-accent" />
+              </label>
+              <label class="space-y-0.5 w-16">
+                <span class="block text-[9px] font-medium text-muted text-center">Reps</span>
+                <input type="number" value="${escapeHtml(s.reps ?? '')}" data-set-reps="${sIdx}" placeholder="—" class="w-full rounded-lg border border-line bg-surface px-2 py-1 text-xs font-semibold text-center focus:outline-none focus:border-accent" />
               </label>
             </div>
-            <div class="grid grid-cols-2 gap-2">
-              <label class="space-y-1">
-                <span class="block text-[10px] font-semibold uppercase tracking-wider text-muted">Weight (lbs)</span>
-                <input type="number" step="0.5" value="${escapeHtml(s.weight ?? '')}" data-set-weight="${sIdx}" placeholder="BW" class="w-full rounded-lg border border-line bg-surface px-3 py-1.5 font-semibold focus:outline-none focus:border-accent" />
-              </label>
-              <label class="space-y-1">
-                <span class="block text-[10px] font-semibold uppercase tracking-wider text-muted">Reps</span>
-                <input type="number" value="${escapeHtml(s.reps ?? '')}" data-set-reps="${sIdx}" placeholder="—" class="w-full rounded-lg border border-line bg-surface px-3 py-1.5 font-semibold focus:outline-none focus:border-accent" />
-              </label>
-            </div>
+            <input type="checkbox" ${s.done ? 'checked' : ''} data-set-done="${sIdx}" class="w-5 h-5 rounded border-line cursor-pointer shrink-0" aria-label="Set ${sIdx + 1} completed" />
           </div>
         `).join('') || `<p class="text-xs text-muted py-3 text-center">No sets listed for this exercise.</p>`;
 
