@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>The Iron Forge</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -73,17 +74,22 @@
         0 0 14px -9px rgba(245, 158, 11, 0.32);
     }
 
-    /* Frameless top header artwork across all screens */
+    /* Frameless full-bleed top header artwork */
     .hero-header-banner {
       position: relative;
+      width: 100%;
       overflow: hidden;
-      min-height: 210px;
       background-color: #000000;
+      aspect-ratio: 2.35 / 1;
+      min-height: 152px;
+      margin-top: calc(env(safe-area-inset-top) * -0.35);
     }
     @media (min-width: 768px) {
       .hero-header-banner {
         border-radius: 18px;
+        aspect-ratio: auto;
         min-height: 240px;
+        margin-top: 0;
       }
     }
     .hero-header-art {
@@ -91,12 +97,18 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: 62% 22%;
+      object-fit: contain;
+      object-position: center center;
       opacity: 1;
       filter: none;
-      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 74%, rgba(0, 0, 0, 0.45) 92%, rgba(0, 0, 0, 0) 100%);
-      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 74%, rgba(0, 0, 0, 0.45) 92%, rgba(0, 0, 0, 0) 100%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 78%, rgba(0, 0, 0, 0.55) 93%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 78%, rgba(0, 0, 0, 0.55) 93%, rgba(0, 0, 0, 0) 100%);
+    }
+    @media (min-width: 768px) {
+      .hero-header-art {
+        object-fit: cover;
+        object-position: 62% 22%;
+      }
     }
     .forge-title-brush {
       font-family: "Permanent Marker", "Cinzel", serif;
@@ -108,27 +120,38 @@
         0 0 18px rgba(245, 158, 11, 0.28);
     }
 
-    /* Footer banner */
+    /* Frameless full-bleed bottom footer banner */
     .hero-footer-banner {
       position: relative;
+      width: 100%;
       overflow: hidden;
-      border-radius: 16px;
-      border: 1px solid rgba(245, 158, 11, 0.30);
-      box-shadow:
-        inset 0 22px 26px rgba(0, 0, 0, 0.95),
-        inset 0 0 22px rgba(0, 0, 0, 0.7),
-        0 10px 24px -12px rgba(0, 0, 0, 0.9);
-      height: 92px;
+      border-radius: 0;
+      border: 0;
+      box-shadow: inset 0 24px 28px rgba(0, 0, 0, 0.95);
+      aspect-ratio: 2.38 / 1;
+      min-height: 124px;
       background-color: #000000;
+    }
+    @media (min-width: 768px) {
+      .hero-footer-banner {
+        border-radius: 16px;
+        border: 1px solid rgba(245, 158, 11, 0.30);
+        aspect-ratio: auto;
+        height: 112px;
+        box-shadow:
+          inset 0 22px 26px rgba(0, 0, 0, 0.95),
+          inset 0 0 22px rgba(0, 0, 0, 0.7),
+          0 10px 24px -12px rgba(0, 0, 0, 0.9);
+      }
     }
     .hero-footer-art {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center bottom;
-      opacity: 0.92;
-      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.75) 45%, rgba(0, 0, 0, 1) 100%);
-      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.75) 45%, rgba(0, 0, 0, 1) 100%);
+      opacity: 0.96;
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.82) 38%, rgba(0, 0, 0, 1) 100%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.82) 38%, rgba(0, 0, 0, 1) 100%);
     }
 
     /* Daily Briefing & Financial Overview cards with subtle time-of-day scenery */
@@ -183,7 +206,7 @@
     /* Mobile-only bottom navigation bar */
     @media (max-width: 767px) {
       #app-screen {
-        padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+        padding-bottom: calc(4.25rem + env(safe-area-inset-bottom));
       }
       #main-nav {
         position: fixed;
@@ -306,9 +329,9 @@
   </div>
 
   <!-- MAIN APP -->
-  <div id="app-screen" class="hidden max-w-7xl mx-auto px-0 sm:px-6 pt-0 sm:pt-3 pb-4 sm:pb-6 space-y-3 sm:space-y-4">
+  <div id="app-screen" class="hidden max-w-7xl mx-auto px-0 sm:px-6 pt-0 sm:pt-3 pb-4 sm:pb-6 space-y-2.5 sm:space-y-4">
     <!-- Frameless Top Hero Header (Outside Any Card) -->
-    <div id="hero-header-banner" class="hero-header-banner px-3.5 sm:px-6 pt-3.5 sm:pt-4 pb-3.5 flex flex-col justify-between gap-2.5">
+    <div id="hero-header-banner" class="hero-header-banner px-3 sm:px-6 pt-2.5 sm:pt-4 pb-3 flex flex-col justify-between gap-2.5">
       <img src="./assets/hero-header.jpeg" alt="The Iron Forge shadow hokage banner" class="hero-header-art" />
 
       <header class="relative z-10 flex items-start justify-between gap-2.5">
@@ -335,8 +358,8 @@
               <span>Home</span>
             </button>
           </nav>
-          <button id="connect-gcal-btn-mobile" type="button" title="Reconnect Google Calendar" aria-label="Reconnect Google Calendar" class="md:hidden w-9 h-9 rounded-full border border-amber-400/55 bg-black/75 text-amber-200 hover:bg-amber-500/20 flex items-center justify-center shrink-0 transition">
-            <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+          <button id="connect-gcal-btn-mobile" type="button" title="Reconnect Google Calendar" aria-label="Reconnect Google Calendar" class="md:hidden w-8 h-8 rounded-full border border-amber-400/55 bg-black/75 text-amber-200 hover:bg-amber-500/20 flex items-center justify-center shrink-0 transition">
+            <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
           </button>
           <button id="connect-gcal-btn" type="button" title="Reconnect Google Calendar" aria-label="Reconnect Google Calendar" class="hidden md:flex w-9 h-9 rounded-full border border-amber-400/55 bg-black/75 text-amber-200 hover:bg-amber-500/20 items-center justify-center shrink-0 transition">
             <i data-lucide="rotate-cw" class="w-4 h-4"></i>
@@ -930,11 +953,11 @@
           <p class="text-xs sm:text-sm text-muted">Track recurring household projects, filter replacements, and due dates here—and surface upcoming needs in your Today briefing.</p>
         </div>
       </section>
+    </div>
 
-      <!-- Persistent Mobile/Dashboard Footer Banner -->
-      <div id="hero-footer-banner" class="hero-footer-banner">
-        <img src="./assets/hero-footer.jpeg" alt="Mayan stone tablets and four-star sphere footer" class="hero-footer-art" />
-      </div>
+    <!-- Frameless Full-Bleed Footer Banner (Outside Any Card) -->
+    <div id="hero-footer-banner" class="hero-footer-banner">
+      <img src="./assets/hero-footer.jpeg" alt="Mayan stone tablets and four-star sphere footer" class="hero-footer-art" />
     </div>
 
     <!-- Mobile Bottom Navigation -->
