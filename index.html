@@ -17,7 +17,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Permanent Marker"', '"Cinzel"', 'serif'],
             display: ['"Permanent Marker"', '"Cinzel"', 'serif'],
             crest: ['"Cinzel"', 'serif']
           },
@@ -45,13 +45,14 @@
     body {
       background: #000000;
       color: #FFFFFF;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: "Permanent Marker", "Cinzel", serif;
     }
 
     /* Dark smoky amber/gold cards with Mesoamerican stone texture */
     .panel {
       position: relative;
       overflow: hidden;
+      font-family: "Permanent Marker", "Cinzel", serif;
       background:
         linear-gradient(165deg, rgba(16, 17, 23, 0.78) 0%, rgba(9, 10, 14, 0.84) 58%, rgba(6, 7, 10, 0.90) 100%),
         url('./assets/stone-panel.png') center / cover no-repeat;
@@ -66,6 +67,7 @@
         0 12px 24px -14px rgba(0, 0, 0, 0.85);
     }
     .stat-glow-card {
+      font-family: "Permanent Marker", "Cinzel", serif;
       background:
         radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.06), transparent 65%),
         linear-gradient(170deg, rgba(28, 30, 42, 0.95) 0%, rgba(10, 11, 16, 0.97) 100%);
@@ -77,10 +79,10 @@
         0 0 14px -9px rgba(245, 158, 11, 0.32);
     }
 
-    /* Card titles matching the Shadow Hokage screenshot */
+    /* Card titles in crisp white */
     .card-title-brush {
       font-family: "Permanent Marker", "Cinzel", serif;
-      color: #F5EFE6;
+      color: #FFFFFF;
       letter-spacing: 0.045em;
       text-shadow:
         0 2px 8px rgba(0, 0, 0, 0.95),
@@ -127,7 +129,7 @@
       font-family: "Permanent Marker", "Cinzel", serif;
       letter-spacing: 0.04em;
       transform: rotate(-2deg);
-      color: #F4F1EA;
+      color: #FFFFFF;
       text-shadow:
         0 2px 10px rgba(0, 0, 0, 0.95),
         0 0 18px rgba(245, 158, 11, 0.28);
@@ -274,6 +276,7 @@
       color-scheme: dark;
       max-width: 100%;
       font-size: 16px;
+      font-family: "Permanent Marker", "Cinzel", serif;
     }
     @media (min-width: 768px) {
       input.compact-desktop-input, select.compact-desktop-input, textarea.compact-desktop-input {
@@ -312,7 +315,7 @@
   <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4">
     <div class="panel w-full max-w-md p-5 sm:p-7 space-y-5">
       <div>
-        <span class="inline-block text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-subtle text-amber-300 border border-amber-400/30">Cloud Sync</span>
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-subtle text-white border border-amber-400/30">Cloud Sync</span>
         <h1 class="text-3xl forge-title-brush mt-3">THE IRON FORGE</h1>
         <p class="text-sm text-muted mt-1">Sign in with Google or email so your calendar, budget, and workouts sync across devices.</p>
       </div>
@@ -378,10 +381,10 @@
               <span>Home</span>
             </button>
           </nav>
-          <button id="connect-gcal-btn-mobile" type="button" title="Reconnect Google Calendar" aria-label="Reconnect Google Calendar" class="md:hidden w-8 h-8 rounded-full border border-amber-400/55 bg-black/75 text-amber-200 hover:bg-amber-500/20 flex items-center justify-center shrink-0 transition">
+          <button id="connect-gcal-btn-mobile" type="button" title="Reconnect Google Calendar" aria-label="Reconnect Google Calendar" class="md:hidden w-8 h-8 rounded-full border border-amber-400/55 bg-black/75 text-white hover:bg-amber-500/20 flex items-center justify-center shrink-0 transition">
             <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
           </button>
-          <button id="connect-gcal-btn" type="button" title="Reconnect Google Calendar" aria-label="Reconnect Google Calendar" class="hidden md:flex w-9 h-9 rounded-full border border-amber-400/55 bg-black/75 text-amber-200 hover:bg-amber-500/20 items-center justify-center shrink-0 transition">
+          <button id="connect-gcal-btn" type="button" title="Reconnect Google Calendar" aria-label="Reconnect Google Calendar" class="hidden md:flex w-9 h-9 rounded-full border border-amber-400/55 bg-black/75 text-white hover:bg-amber-500/20 items-center justify-center shrink-0 transition">
             <i data-lucide="rotate-cw" class="w-4 h-4"></i>
           </button>
         </div>
@@ -398,14 +401,14 @@
             <div class="flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center shrink-0 briefing-icon-glow">
-                  <i id="briefing-icon" data-lucide="moon" class="w-5 h-5 text-amber-300"></i>
+                  <i id="briefing-icon" data-lucide="moon" class="w-5 h-5 text-white"></i>
                 </div>
                 <div class="min-w-0 leading-tight">
                   <h2 class="card-title-brush text-lg sm:text-xl tracking-wide truncate">Daily Briefing</h2>
-                  <p id="briefing-meta" class="text-xs text-amber-200/90 font-medium truncate">Mon, Dec 21</p>
+                  <p id="briefing-meta" class="text-xs text-white/90 font-medium truncate">Mon, Dec 21</p>
                 </div>
               </div>
-              <span id="briefing-period-badge" class="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-canvas/85 border border-line text-amber-300 shrink-0">Night</span>
+              <span id="briefing-period-badge" class="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-canvas/85 border border-line text-white shrink-0">Night</span>
             </div>
 
             <div class="space-y-1.5 text-xs sm:text-sm">
@@ -427,11 +430,11 @@
             </div>
 
             <div class="pt-2.5 border-t border-line flex items-center justify-between gap-2 text-left select-none">
-              <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#F5EFE6]">
-                <i data-lucide="dumbbell" class="w-4 h-4 text-amber-300 shrink-0"></i>
+              <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-white">
+                <i data-lucide="dumbbell" class="w-4 h-4 text-white shrink-0"></i>
                 <span>Next Training Session</span>
               </span>
-              <span id="next-training-session-date" class="text-xs sm:text-sm font-semibold text-amber-300 shrink-0">—</span>
+              <span id="next-training-session-date" class="text-xs sm:text-sm font-semibold text-white shrink-0">—</span>
             </div>
           </div>
 
@@ -442,25 +445,25 @@
           </div>
         </div>
 
-        <!-- Quick Actions Card -->
-        <div class="panel px-4 py-3.5 sm:px-5 sm:py-4 space-y-2.5">
+        <!-- Quick Actions Card (Horizontal Row) -->
+        <div class="panel px-3 py-3 sm:px-5 sm:py-4 space-y-2.5">
           <h2 class="card-title-brush text-lg sm:text-xl tracking-wide">Quick Actions</h2>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <button type="button" id="qa-add-task-btn" class="stat-glow-card px-3 py-3 flex flex-col items-center justify-center gap-1.5 hover:border-amber-300/70 transition">
-              <i data-lucide="list-plus" class="w-5 h-5 text-amber-300"></i>
-              <span class="text-xs font-semibold text-[#F5EFE6]">Add Task</span>
+          <div class="grid grid-cols-4 gap-1.5 sm:gap-2.5">
+            <button type="button" id="qa-add-task-btn" class="stat-glow-card px-1.5 py-2.5 sm:px-3 sm:py-3 flex flex-col items-center justify-center gap-1 hover:border-amber-300/70 transition min-w-0">
+              <i data-lucide="list-plus" class="w-4 h-4 sm:w-5 sm:h-5 text-white shrink-0"></i>
+              <span class="text-[10px] sm:text-xs font-semibold text-white truncate w-full text-center">Add Task</span>
             </button>
-            <button type="button" id="qa-add-event-btn" class="stat-glow-card px-3 py-3 flex flex-col items-center justify-center gap-1.5 hover:border-amber-300/70 transition">
-              <i data-lucide="calendar-plus" class="w-5 h-5 text-amber-300"></i>
-              <span class="text-xs font-semibold text-[#F5EFE6]">Add Event</span>
+            <button type="button" id="qa-add-event-btn" class="stat-glow-card px-1.5 py-2.5 sm:px-3 sm:py-3 flex flex-col items-center justify-center gap-1 hover:border-amber-300/70 transition min-w-0">
+              <i data-lucide="calendar-plus" class="w-4 h-4 sm:w-5 sm:h-5 text-white shrink-0"></i>
+              <span class="text-[10px] sm:text-xs font-semibold text-white truncate w-full text-center">Add Event</span>
             </button>
-            <button type="button" id="qa-log-expense-btn" class="stat-glow-card px-3 py-3 flex flex-col items-center justify-center gap-1.5 hover:border-amber-300/70 transition">
-              <i data-lucide="receipt" class="w-5 h-5 text-amber-300"></i>
-              <span class="text-xs font-semibold text-[#F5EFE6]">Log Expense</span>
+            <button type="button" id="qa-log-expense-btn" class="stat-glow-card px-1.5 py-2.5 sm:px-3 sm:py-3 flex flex-col items-center justify-center gap-1 hover:border-amber-300/70 transition min-w-0">
+              <i data-lucide="receipt" class="w-4 h-4 sm:w-5 sm:h-5 text-white shrink-0"></i>
+              <span class="text-[10px] sm:text-xs font-semibold text-white truncate w-full text-center">Log Expense</span>
             </button>
-            <button type="button" id="qa-home-placeholder-btn" class="stat-glow-card px-3 py-3 flex flex-col items-center justify-center gap-1.5 opacity-75 hover:opacity-100 transition" title="Future Home tab">
-              <i data-lucide="home" class="w-5 h-5 text-muted"></i>
-              <span class="text-xs font-semibold text-muted">Home</span>
+            <button type="button" id="qa-home-placeholder-btn" class="stat-glow-card px-1.5 py-2.5 sm:px-3 sm:py-3 flex flex-col items-center justify-center gap-1 opacity-75 hover:opacity-100 transition min-w-0" title="Future Home tab">
+              <i data-lucide="home" class="w-4 h-4 sm:w-5 sm:h-5 text-muted shrink-0"></i>
+              <span class="text-[10px] sm:text-xs font-semibold text-muted truncate w-full text-center">Home</span>
             </button>
           </div>
         </div>
@@ -601,14 +604,14 @@
           <div class="relative z-10 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center shrink-0 briefing-icon-glow">
-                <i data-lucide="coins" class="w-5 h-5 text-amber-300"></i>
+                <i data-lucide="coins" class="w-5 h-5 text-white"></i>
               </div>
               <div class="min-w-0 leading-tight">
                 <h2 class="card-title-brush text-lg sm:text-xl truncate">Financial Overview</h2>
-                <p id="overview-month-year" class="text-xs text-amber-200/90 font-medium truncate">December 2026</p>
+                <p id="overview-month-year" class="text-xs text-white/90 font-medium truncate">December 2026</p>
               </div>
             </div>
-            <span class="time-period-badge text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-canvas/85 border border-line text-amber-300 shrink-0">Night</span>
+            <span class="time-period-badge text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-canvas/85 border border-line text-white shrink-0">Night</span>
           </div>
         </div>
 
@@ -654,7 +657,7 @@
                 <p id="money-summary-income" class="text-sm sm:text-xl font-bold tracking-tight truncate">$0.00</p>
               </div>
               <div class="stat-glow-card px-3 py-2.5 space-y-1">
-                <div class="flex items-center gap-1.5 text-amber-300">
+                <div class="flex items-center gap-1.5 text-white">
                   <i data-lucide="file-text" class="w-3.5 h-3.5 shrink-0"></i>
                   <span class="text-[11px] font-medium text-muted truncate">Bills</span>
                 </div>
@@ -781,13 +784,17 @@
               </div>
             </div>
 
+            <!-- Collapsible Spending Card -->
             <div class="panel px-4 py-3.5 space-y-3">
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between gap-2">
                 <h3 class="card-title-brush text-base">Spending</h3>
-                <span id="spending-card-total" class="text-xs font-semibold text-muted">$0.00</span>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span id="spending-card-total" class="text-sm font-bold text-white">$0.00</span>
+                  <button type="button" id="toggle-spending-card" aria-expanded="false" aria-controls="money-expense-form" class="w-7 h-7 rounded-full bg-ink text-white flex items-center justify-center text-sm font-semibold hover:opacity-90 transition" title="Expand spending form">+</button>
+                </div>
               </div>
 
-              <form id="money-expense-form" class="space-y-2.5">
+              <form id="money-expense-form" class="hidden space-y-2.5">
                 <div class="grid grid-cols-2 gap-2">
                   <input id="exp-amount" type="number" step="0.01" min="0.01" required placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-1.5 font-semibold focus:outline-none focus:border-accent" />
                   <input id="exp-desc" type="text" placeholder="Note (optional)" class="w-full rounded-xl border border-line bg-canvas px-3 py-1.5 focus:outline-none focus:border-accent" />
@@ -899,33 +906,33 @@
           <div class="relative z-10 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center shrink-0 briefing-icon-glow">
-                <i data-lucide="dumbbell" class="w-5 h-5 text-amber-300"></i>
+                <i data-lucide="dumbbell" class="w-5 h-5 text-white"></i>
               </div>
               <div class="min-w-0 leading-tight">
                 <h2 class="card-title-brush text-lg sm:text-xl tracking-wide truncate">Training</h2>
-                <p class="text-xs text-amber-200/90 font-medium truncate">Strength • Performance • Longevity</p>
+                <p class="text-xs text-white/90 font-medium truncate">Strength • Performance • Longevity</p>
               </div>
             </div>
-            <span class="time-period-badge text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-canvas/85 border border-line text-amber-300 shrink-0">Night</span>
+            <span class="time-period-badge text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-canvas/85 border border-line text-white shrink-0">Night</span>
           </div>
         </div>
 
         <!-- Combined Compact Active Workout & Session Progress Card -->
         <div class="panel px-4 py-3.5 sm:px-5 sm:py-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <span class="inline-block whitespace-nowrap text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/35 shrink-0">Active Workout</span>
-            <select id="workout-day-select" aria-label="Select training session" class="rounded-full border border-line bg-surface px-3 py-1 text-xs font-semibold focus:outline-none focus:border-accent min-w-0 flex-1 max-w-[220px] sm:max-w-[280px] truncate"></select>
-            <button type="button" id="toggle-routine-json-btn" class="text-xs font-semibold px-3 py-1 rounded-full border border-line bg-surface hover:bg-subtle transition whitespace-nowrap shrink-0">Import Routine</button>
+            <span class="inline-block whitespace-nowrap text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/20 text-white border border-amber-400/35 shrink-0">Active Workout</span>
+            <select id="workout-day-select" aria-label="Select training session" class="rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] sm:text-xs font-semibold focus:outline-none focus:border-accent min-w-0 flex-1 max-w-[200px] sm:max-w-[260px] truncate"></select>
+            <button type="button" id="toggle-routine-json-btn" class="text-[11px] sm:text-xs font-semibold px-2.5 sm:px-3 py-1 rounded-full border border-line bg-surface hover:bg-subtle transition whitespace-nowrap shrink-0">Import Routine</button>
           </div>
 
           <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <div class="min-w-0">
-              <h3 id="workout-card-title" class="card-title-brush text-2xl sm:text-3xl truncate">Push Day</h3>
-              <p id="workout-card-meta" class="text-xs sm:text-sm text-muted">0 movements • 0/0 sets done</p>
+            <div class="min-w-0 flex-1">
+              <h3 id="workout-card-title" class="card-title-brush text-lg sm:text-xl leading-snug break-words">Push Day</h3>
+              <p id="workout-card-meta" class="text-[11px] sm:text-xs text-muted">0 movements • 0/0 sets done</p>
             </div>
             <div class="flex items-baseline gap-2 shrink-0">
-              <span id="workout-progress-count" class="text-sm sm:text-base font-bold text-ink">0 / 0</span>
-              <span id="workout-progress-pct" class="text-xs font-semibold text-amber-300">0% completed</span>
+              <span id="workout-progress-count" class="text-xs sm:text-sm font-bold text-ink">0 / 0</span>
+              <span id="workout-progress-pct" class="text-[11px] sm:text-xs font-semibold text-white">0% completed</span>
             </div>
           </div>
 
@@ -945,7 +952,7 @@
 
           <div class="flex flex-wrap items-center gap-3">
             <input type="file" id="routine-json-file" accept=".json,application/json" class="hidden" />
-            <button type="button" id="trigger-routine-file-btn" class="rounded-xl border border-amber-400/50 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 px-3 py-1.5 text-xs font-semibold transition">
+            <button type="button" id="trigger-routine-file-btn" class="rounded-xl border border-amber-400/50 bg-amber-500/15 hover:bg-amber-500/25 text-white px-3 py-1.5 text-xs font-semibold transition">
               Upload .json File
             </button>
             <label class="inline-flex items-center gap-2 text-xs text-muted cursor-pointer select-none">
@@ -1026,7 +1033,7 @@
         <div class="panel px-4 py-4 sm:px-5 space-y-1.5">
           <div class="flex items-center justify-between gap-2">
             <h2 class="card-title-brush text-xl">Home Maintenance</h2>
-            <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/35">Coming Soon</span>
+            <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-white border border-amber-400/35">Coming Soon</span>
           </div>
           <p class="text-xs sm:text-sm text-muted">Track recurring household projects, filter replacements, and due dates here—and surface upcoming needs in your Today briefing.</p>
         </div>
@@ -1262,6 +1269,15 @@
 
     document.getElementById('qa-log-expense-btn').addEventListener('click', () => {
       switchTab('money');
+      const expForm = document.getElementById('money-expense-form');
+      const toggleBtn = document.getElementById('toggle-spending-card');
+      if (expForm && expForm.classList.contains('hidden')) {
+        expForm.classList.remove('hidden');
+        if (toggleBtn) {
+          toggleBtn.textContent = '−';
+          toggleBtn.setAttribute('aria-expanded', 'true');
+        }
+      }
       const expAmount = document.getElementById('exp-amount');
       if (expAmount) {
         expAmount.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -2073,7 +2089,7 @@
             return `
               <div class="flex items-center justify-between gap-2 py-0.5 border-b border-line/50 last:border-b-0">
                 <span class="font-medium text-ink truncate">${escapeHtml(ev.summary || '(No title)')}</span>
-                <span class="text-amber-200/85 text-xs shrink-0">${escapeHtml(timeLabel)}</span>
+                <span class="text-white/85 text-xs shrink-0">${escapeHtml(timeLabel)}</span>
               </div>
             `;
           }).join('');
@@ -2227,6 +2243,13 @@
     document.getElementById('toggle-add-bill').addEventListener('click', () => document.getElementById('money-bill-form').classList.toggle('hidden'));
     document.getElementById('toggle-add-income').addEventListener('click', () => document.getElementById('money-income-form').classList.toggle('hidden'));
     document.getElementById('toggle-add-transfer').addEventListener('click', () => document.getElementById('money-transfer-form').classList.toggle('hidden'));
+    document.getElementById('toggle-spending-card').addEventListener('click', (e) => {
+      const form = document.getElementById('money-expense-form');
+      const expanded = form.classList.toggle('hidden') === false;
+      e.currentTarget.textContent = expanded ? '−' : '+';
+      e.currentTarget.setAttribute('aria-expanded', String(expanded));
+      e.currentTarget.title = expanded ? 'Collapse spending form' : 'Expand spending form';
+    });
 
     function renderMoneyPills() {
       const catWrap = document.getElementById('category-pills');
@@ -2744,7 +2767,7 @@
             <div class="flex items-center gap-2">
               <span class="text-xs font-bold text-ink">${escapeHtml(entry.title || 'Workout')}</span>
               <button type="button" data-del-hist="${realIdx}" class="text-muted hover:text-red-400 text-xs font-bold leading-none px-1" title="Delete snapshot">×</button>
-              <button type="button" data-export-hist="${realIdx}" class="text-[10px] font-semibold px-2 py-0.5 rounded-full border border-line bg-surface hover:bg-subtle text-amber-300 transition" title="Download this session as JSON for ChatGPT">Export JSON</button>
+              <button type="button" data-export-hist="${realIdx}" class="text-[10px] font-semibold px-2 py-0.5 rounded-full border border-line bg-surface hover:bg-subtle text-white transition" title="Download this session as JSON for ChatGPT">Export JSON</button>
             </div>
             <div class="flex items-center gap-1.5">
               <button type="button" data-hist-nav="-1" ${atPrevEnd ? 'disabled' : ''} class="w-6 h-6 rounded-full border border-line bg-surface hover:bg-subtle disabled:opacity-35 disabled:cursor-not-allowed text-[11px] font-semibold flex items-center justify-center transition" title="Newer session">&lt;</button>
