@@ -419,7 +419,7 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
-          <!-- Upcoming Obligations Card (Info-only Next Training Session, no add form) -->
+          <!-- Upcoming Obligations Card -->
           <div class="panel px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col justify-between gap-3">
             <div class="space-y-2">
               <h2 class="card-title-brush text-lg sm:text-xl tracking-wide">Upcoming Obligations</h2>
@@ -919,8 +919,36 @@
               <p id="workout-progress-count" class="text-2xl font-bold">0 / 0</p>
               <span id="workout-progress-pct" class="text-xs font-semibold text-muted">0% completed</span>
             </div>
-            <div class="h-2 w-full rounded-full bg-subtle overflow-hidden">
-              <div id="workout-progress-bar" class="h-full bg-gradient-to-r from-amber-500 to-amber-300 transition-all duration-300" style="width: 0%;"></div>
+
+            <!-- Mini Goku Kamehameha Session Progress Track -->
+            <div id="kamehameha-progress-track" class="relative h-9 w-full rounded-xl bg-canvas/90 border border-line overflow-hidden">
+              <div
+                id="kamehameha-beam"
+                class="absolute left-8 top-1/2 -translate-y-1/2 h-4 rounded-r-full transition-all duration-300 ease-out opacity-0"
+                style="width: 0px; background: linear-gradient(90deg, #E0F2FE 0%, #38BDF8 28%, #0284C7 78%, rgba(56, 189, 248, 0.18) 100%); box-shadow: 0 0 14px rgba(56, 189, 248, 0.85), inset 0 0 6px #FFFFFF;"
+              >
+                <span class="block h-1.5 mt-[5px] rounded-r-full bg-white/90 blur-[0.5px]"></span>
+              </div>
+
+              <div
+                id="kamehameha-impact"
+                class="pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full opacity-0 scale-50 transition-all duration-300"
+                style="background: radial-gradient(circle, #FFFFFF 0%, #7DD3FC 45%, transparent 75%);"
+              ></div>
+
+              <svg
+                id="mini-goku-sprite"
+                viewBox="0 0 48 48"
+                class="relative z-10 top-0.5 left-1 w-8 h-8 shrink-0 drop-shadow-[0_0_8px_rgba(56,189,248,0.75)]"
+                aria-hidden="true"
+              >
+                <path d="M12 17 L7 12 L14 13 L13 6 L19 11 L23 5 L25 11 L31 8 L28 15 L34 15 L28 19 Z" fill="#111827" />
+                <circle cx="21" cy="19" r="7" fill="#FDBA74" />
+                <path d="M13 27 L29 27 L31 38 L11 38 Z" fill="#EA580C" />
+                <path d="M18 27 L21 33 L24 27" fill="#1D4ED8" />
+                <path d="M28 30 L41 29 L41 34 L28 34 Z" fill="#FDBA74" />
+                <circle id="kamehameha-orb" cx="43" cy="31.5" r="3.5" fill="#7DD3FC" />
+              </svg>
             </div>
           </div>
         </div>
@@ -2083,7 +2111,6 @@
         }
       }
 
-      // Upcoming Obligations: only user-added tasks (state.todos), with info-only Next Training Session at bottom
       const todoList = document.getElementById('todo-list');
       const userTasks = Array.isArray(state.todos) ? state.todos : [];
       todoList.innerHTML = userTasks.map((t) => `
@@ -2501,6 +2528,28 @@
       });
     }
 
+    function updateKamehamehaProgress(pct) {
+      const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
+      const beam = document.getElementById('kamehameha-beam');
+      const orb = document.getElementById('kamehameha-orb');
+      const impact = document.getElementById('kamehameha-impact');
+      if (!beam) return;
+
+      beam.style.width = clamped === 0 ? '0px' : `calc((100% - 44px) * ${clamped / 100})`;
+      beam.style.opacity = clamped === 0 ? '0' : '1';
+
+      if (orb) {
+        const r = clamped === 0 ? 4.2 : 2.6 + (clamped / 100) * 2.2;
+        orb.setAttribute('r', r.toFixed(1));
+      }
+
+      if (impact) {
+        const done = clamped >= 100;
+        impact.style.opacity = done ? '1' : '0';
+        impact.style.transform = done ? 'translateY(-50%) scale(1.25)' : 'translateY(-50%) scale(0.5)';
+      }
+    }
+
     function bindSetInputs(container, curMov) {
       container.querySelectorAll('[data-set-weight]').forEach((inp) => {
         inp.addEventListener('change', () => {
@@ -2546,7 +2595,7 @@
       document.getElementById('workout-card-meta').textContent = `${movements.length} movements • ${doneSets}/${totalSets} sets done`;
       document.getElementById('workout-progress-count').textContent = `${completedCount} / ${movements.length}`;
       document.getElementById('workout-progress-pct').textContent = `${pct}% completed`;
-      document.getElementById('workout-progress-bar').style.width = `${pct}%`;
+      updateKamehamehaProgress(pct);
 
       const daySelect = document.getElementById('workout-day-select');
       daySelect.innerHTML = dayKeys.map((k) => `
