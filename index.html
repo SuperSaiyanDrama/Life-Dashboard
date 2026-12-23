@@ -313,10 +313,10 @@
 <body class="min-h-screen antialiased">
   <!-- AUTH SCREEN -->
   <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4">
-    <div class="panel w-full max-w-md p-5 sm:p-7 space-y-5">
+    <div class="panel w-full max-w-md p-4 sm:p-6 space-y-4">
       <div>
         <span class="inline-block text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-subtle text-white border border-amber-400/30">Cloud Sync</span>
-        <h1 class="text-3xl forge-title-brush mt-3">THE IRON FORGE</h1>
+        <h1 class="text-3xl forge-title-brush mt-2.5">THE IRON FORGE</h1>
         <p class="text-sm text-muted mt-1">Sign in with Google or email so your calendar, budget, and workouts sync across devices.</p>
       </div>
 
@@ -336,7 +336,7 @@
         <div class="flex-grow border-t border-line"></div>
       </div>
 
-      <form id="login-form" class="space-y-3.5">
+      <form id="login-form" class="space-y-3">
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Email</label>
           <input id="login-email" type="email" required placeholder="you@example.com" class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2 text-sm focus:outline-none focus:border-accent" />
@@ -352,9 +352,9 @@
   </div>
 
   <!-- MAIN APP -->
-  <div id="app-screen" class="hidden max-w-7xl mx-auto px-0 sm:px-6 pt-0 sm:pt-3 pb-4 sm:pb-6 space-y-2.5 sm:space-y-4">
+  <div id="app-screen" class="hidden max-w-7xl mx-auto px-0 sm:px-6 pt-0 sm:pt-2.5 pb-3.5 sm:pb-5 space-y-2 sm:space-y-3">
     <!-- Frameless Top Hero Header (Outside Any Card) -->
-    <div id="hero-header-banner" class="hero-header-banner px-3 sm:px-6 pt-2.5 sm:pt-4 pb-3 flex flex-col justify-between gap-2.5">
+    <div id="hero-header-banner" class="hero-header-banner px-3 sm:px-6 pt-2.5 sm:pt-3.5 pb-2.5 flex flex-col justify-between gap-2">
       <img src="./assets/hero-header.jpeg" alt="The Iron Forge shadow hokage banner" class="hero-header-art" />
 
       <header class="relative z-10 flex items-start justify-between gap-2.5">
@@ -391,17 +391,17 @@
       </header>
     </div>
 
-    <div class="px-2.5 sm:px-0 space-y-3 sm:space-y-4">
+    <div class="px-2.5 sm:px-0 space-y-2.5 sm:space-y-3">
       <!-- TODAY VIEW -->
-      <section id="tab-today" class="tab-panel space-y-3.5">
+      <section id="tab-today" class="tab-panel space-y-2.5 sm:space-y-3">
         <!-- Daily Briefing Card -->
-        <div class="panel briefing-card px-4 py-3.5 sm:px-5 sm:py-4">
+        <div class="panel briefing-card px-3.5 py-2.5 sm:px-4 sm:py-3">
           <div id="briefing-scenery" class="briefing-scenery time-scenery" data-period="night"></div>
-          <div class="relative z-10 space-y-2">
+          <div class="relative z-10 space-y-1.5">
             <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center shrink-0 briefing-icon-glow">
-                  <i id="briefing-icon" data-lucide="moon" class="w-5 h-5 text-white"></i>
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center shrink-0 briefing-icon-glow">
+                  <i id="briefing-icon" data-lucide="moon" class="w-4 h-4 text-white"></i>
                 </div>
                 <div class="min-w-0 leading-tight">
                   <h2 class="card-title-brush text-lg sm:text-xl tracking-wide truncate">Daily Briefing</h2>
@@ -411,7 +411,7 @@
               <span id="briefing-period-badge" class="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-canvas/85 border border-line text-white shrink-0">Night</span>
             </div>
 
-            <div class="space-y-1.5 text-xs sm:text-sm">
+            <div class="space-y-1 text-xs sm:text-sm">
               <div id="briefing-events-list" class="space-y-0.5 text-ink"></div>
               <div class="pt-0.5">
                 <span class="text-[10px] font-semibold uppercase tracking-wider text-muted">Training</span>
@@ -421,15 +421,15 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-2.5 sm:gap-3">
           <!-- Upcoming Obligations Card (Info-only Next Training Session, no add form) -->
-          <div class="panel px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col justify-between gap-3">
-            <div class="space-y-2">
+          <div class="panel px-3.5 py-2.5 sm:px-4 sm:py-3 flex flex-col justify-between gap-2">
+            <div class="space-y-1.5">
               <h2 class="card-title-brush text-lg sm:text-xl tracking-wide">Upcoming Obligations</h2>
               <div id="todo-list" class="divide-y divide-line"></div>
             </div>
 
-            <div class="pt-2.5 border-t border-line flex items-center justify-between gap-2 text-left select-none">
+            <div class="pt-2 border-t border-line flex items-center justify-between gap-2 text-left select-none">
               <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-white">
                 <i data-lucide="dumbbell" class="w-4 h-4 text-white shrink-0"></i>
                 <span>Next Training Session</span>
@@ -438,30 +438,59 @@
             </div>
           </div>
 
-          <!-- Bills Unpaid Snapshot -->
-          <div class="panel px-4 py-3.5 sm:px-5 sm:py-4 space-y-2">
-            <h2 class="card-title-brush text-lg sm:text-xl tracking-wide">Bills Unpaid</h2>
-            <div id="today-unpaid-bills" class="space-y-1.5 text-xs sm:text-sm max-h-56 overflow-y-auto"></div>
+          <!-- Finance Snapshot Card -->
+          <div class="panel px-3.5 py-2.5 sm:px-4 sm:py-3 space-y-2 flex flex-col justify-between">
+            <div class="flex items-baseline justify-between gap-2">
+              <h2 class="card-title-brush text-lg sm:text-xl tracking-wide">Finance</h2>
+              <div class="text-right leading-tight shrink-0">
+                <span class="block text-[10px] uppercase tracking-wider text-muted">Left this month</span>
+                <span id="today-money-left" class="text-base sm:text-lg font-bold text-white">$0.00</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div class="stat-glow-card px-2.5 py-2 space-y-0.5">
+                <div class="flex items-center gap-1 text-emerald-300">
+                  <i data-lucide="wallet" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span class="text-[10px] font-medium text-muted truncate">Income</span>
+                </div>
+                <p id="today-summary-income" class="text-xs sm:text-base font-bold tracking-tight truncate">$0.00</p>
+              </div>
+              <div class="stat-glow-card px-2.5 py-2 space-y-0.5">
+                <div class="flex items-center gap-1 text-white">
+                  <i data-lucide="file-text" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span class="text-[10px] font-medium text-muted truncate">Bills</span>
+                </div>
+                <p id="today-summary-bills" class="text-xs sm:text-base font-bold tracking-tight truncate">$0.00</p>
+              </div>
+              <div class="stat-glow-card px-2.5 py-2 space-y-0.5">
+                <div class="flex items-center gap-1 text-pink-400">
+                  <i data-lucide="shopping-cart" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span class="text-[10px] font-medium text-muted truncate">Spending</span>
+                </div>
+                <p id="today-summary-spending" class="text-xs sm:text-base font-bold tracking-tight truncate">$0.00</p>
+              </div>
+            </div>
           </div>
         </div>
 
         <!-- Quick Actions Card (Horizontal Row) -->
-        <div class="panel px-3 py-3 sm:px-5 sm:py-4 space-y-2.5">
+        <div class="panel px-3 py-2.5 sm:px-4 sm:py-3 space-y-2">
           <h2 class="card-title-brush text-lg sm:text-xl tracking-wide">Quick Actions</h2>
-          <div class="grid grid-cols-4 gap-1.5 sm:gap-2.5">
-            <button type="button" id="qa-add-task-btn" class="stat-glow-card px-1.5 py-2.5 sm:px-3 sm:py-3 flex flex-col items-center justify-center gap-1 hover:border-amber-300/70 transition min-w-0">
+          <div class="grid grid-cols-4 gap-1.5 sm:gap-2">
+            <button type="button" id="qa-add-task-btn" class="stat-glow-card px-1.5 py-2 sm:px-2.5 sm:py-2.5 flex flex-col items-center justify-center gap-1 hover:border-amber-300/70 transition min-w-0">
               <i data-lucide="list-plus" class="w-4 h-4 sm:w-5 sm:h-5 text-white shrink-0"></i>
               <span class="text-[10px] sm:text-xs font-semibold text-white truncate w-full text-center">Add Task</span>
             </button>
-            <button type="button" id="qa-add-event-btn" class="stat-glow-card px-1.5 py-2.5 sm:px-3 sm:py-3 flex flex-col items-center justify-center gap-1 hover:border-amber-300/70 transition min-w-0">
+            <button type="button" id="qa-add-event-btn" class="stat-glow-card px-1.5 py-2 sm:px-2.5 sm:py-2.5 flex flex-col items-center justify-center gap-1 hover:border-amber-300/70 transition min-w-0">
               <i data-lucide="calendar-plus" class="w-4 h-4 sm:w-5 sm:h-5 text-white shrink-0"></i>
               <span class="text-[10px] sm:text-xs font-semibold text-white truncate w-full text-center">Add Event</span>
             </button>
-            <button type="button" id="qa-log-expense-btn" class="stat-glow-card px-1.5 py-2.5 sm:px-3 sm:py-3 flex flex-col items-center justify-center gap-1 hover:border-amber-300/70 transition min-w-0">
+            <button type="button" id="qa-log-expense-btn" class="stat-glow-card px-1.5 py-2 sm:px-2.5 sm:py-2.5 flex flex-col items-center justify-center gap-1 hover:border-amber-300/70 transition min-w-0">
               <i data-lucide="receipt" class="w-4 h-4 sm:w-5 sm:h-5 text-white shrink-0"></i>
               <span class="text-[10px] sm:text-xs font-semibold text-white truncate w-full text-center">Log Expense</span>
             </button>
-            <button type="button" id="qa-home-placeholder-btn" class="stat-glow-card px-1.5 py-2.5 sm:px-3 sm:py-3 flex flex-col items-center justify-center gap-1 opacity-75 hover:opacity-100 transition min-w-0" title="Future Home tab">
+            <button type="button" id="qa-home-placeholder-btn" class="stat-glow-card px-1.5 py-2 sm:px-2.5 sm:py-2.5 flex flex-col items-center justify-center gap-1 opacity-75 hover:opacity-100 transition min-w-0" title="Future Home tab">
               <i data-lucide="home" class="w-4 h-4 sm:w-5 sm:h-5 text-muted shrink-0"></i>
               <span class="text-[10px] sm:text-xs font-semibold text-muted truncate w-full text-center">Home</span>
             </button>
@@ -471,12 +500,12 @@
 
       <!-- ADD TASK MODAL -->
       <div id="task-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="panel w-full max-w-sm p-5 space-y-3.5 overflow-hidden">
+        <div class="panel w-full max-w-sm p-4 space-y-3 overflow-hidden">
           <div class="flex items-center justify-between">
             <h3 class="card-title-brush text-lg">Add Task</h3>
             <button type="button" id="close-task-modal" class="w-8 h-8 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-subtle text-lg leading-none">×</button>
           </div>
-          <form id="task-modal-form" class="space-y-3">
+          <form id="task-modal-form" class="space-y-2.5">
             <div>
               <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Obligation / Task</label>
               <input id="todo-input" type="text" required placeholder="e.g. Plate registration due January 1" class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2 focus:outline-none focus:border-accent" />
@@ -490,8 +519,8 @@
       </div>
 
       <!-- CALENDAR VIEW -->
-      <section id="tab-calendar" class="tab-panel hidden space-y-3">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+      <section id="tab-calendar" class="tab-panel hidden space-y-2.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div class="flex items-center gap-2 flex-wrap">
             <button id="prev-month-btn" class="w-8 h-8 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-sm font-semibold transition" title="Previous month">&lt;</button>
             <h2 id="calendar-month-label" class="card-title-brush text-xl sm:text-2xl min-w-[140px] sm:min-w-[160px] text-center">December 2026</h2>
@@ -506,9 +535,9 @@
           </div>
         </div>
 
-        <div class="panel p-1 sm:p-4 -mx-1 sm:mx-0">
+        <div class="panel p-1 sm:p-3 -mx-1 sm:mx-0">
           <div class="w-full sm:min-w-[700px]">
-            <div class="grid grid-cols-7 gap-px sm:gap-2 mb-1 sm:mb-1.5 px-0.5 sm:px-1">
+            <div class="grid grid-cols-7 gap-px sm:gap-1.5 mb-1 px-0.5 sm:px-1">
               <div class="text-[11px] sm:text-xs font-semibold text-muted text-center"><span class="sm:hidden">M</span><span class="hidden sm:inline">Mon</span></div>
               <div class="text-[11px] sm:text-xs font-semibold text-muted text-center"><span class="sm:hidden">T</span><span class="hidden sm:inline">Tue</span></div>
               <div class="text-[11px] sm:text-xs font-semibold text-muted text-center"><span class="sm:hidden">W</span><span class="hidden sm:inline">Wed</span></div>
@@ -517,7 +546,7 @@
               <div class="text-[11px] sm:text-xs font-semibold text-muted text-center"><span class="sm:hidden">S</span><span class="hidden sm:inline">Sat</span></div>
               <div class="text-[11px] sm:text-xs font-semibold text-muted text-center"><span class="sm:hidden">S</span><span class="hidden sm:inline">Sun</span></div>
             </div>
-            <div id="calendar-grid" class="grid grid-cols-7 gap-px sm:gap-2"></div>
+            <div id="calendar-grid" class="grid grid-cols-7 gap-px sm:gap-1.5"></div>
           </div>
         </div>
       </section>
@@ -525,7 +554,7 @@
       <!-- DAY TIMELINE POPUP MODAL -->
       <div id="day-timeline-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-6">
         <div class="panel w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
-          <div class="flex items-center justify-between gap-2 sm:gap-3 px-3.5 sm:px-5 py-3 border-b border-line shrink-0">
+          <div class="flex items-center justify-between gap-2 sm:gap-3 px-3.5 sm:px-5 py-2.5 border-b border-line shrink-0">
             <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
               <button type="button" id="timeline-prev-day" class="w-7 h-7 sm:w-8 sm:h-8 shrink-0 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-xs font-semibold" title="Previous day">&lt;</button>
               <button type="button" id="timeline-next-day" class="w-7 h-7 sm:w-8 sm:h-8 shrink-0 rounded-full border border-line bg-surface hover:bg-subtle flex items-center justify-center text-xs font-semibold" title="Next day">&gt;</button>
@@ -556,12 +585,12 @@
 
       <!-- ADD EVENT MODAL -->
       <div id="event-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="panel w-full max-w-sm p-5 space-y-3.5 overflow-hidden">
+        <div class="panel w-full max-w-sm p-4 space-y-3 overflow-hidden">
           <div class="flex items-center justify-between">
             <h3 class="card-title-brush text-lg">New Calendar Event</h3>
             <button type="button" id="close-event-modal" class="w-8 h-8 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-subtle text-lg leading-none">×</button>
           </div>
-          <form id="event-modal-form" class="space-y-3 w-full min-w-0">
+          <form id="event-modal-form" class="space-y-2.5 w-full min-w-0">
             <div class="w-full min-w-0">
               <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Title</label>
               <input id="event-title-input" type="text" required placeholder="e.g. Gym, Dentist, Dinner" class="w-full min-w-0 rounded-xl border border-line bg-canvas px-3.5 py-2 focus:outline-none focus:border-accent" />
@@ -570,7 +599,7 @@
               <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Date</label>
               <input id="event-date-input" type="date" required class="w-full min-w-0 rounded-xl border border-line bg-canvas px-3.5 py-2 focus:outline-none focus:border-accent" />
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full min-w-0">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full min-w-0">
               <div class="w-full min-w-0">
                 <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Start Time</label>
                 <input id="event-start-time-input" type="time" class="w-full min-w-0 rounded-xl border border-line bg-canvas px-3.5 py-2 focus:outline-none focus:border-accent" />
@@ -589,7 +618,7 @@
                 <option value="yearly">Yearly</option>
               </select>
             </div>
-            <div class="flex justify-end gap-2 pt-1.5">
+            <div class="flex justify-end gap-2 pt-1">
               <button type="button" id="cancel-event-modal" class="px-4 py-2 rounded-xl border border-line text-xs font-semibold hover:bg-subtle">Cancel</button>
               <button type="submit" id="save-event-modal-btn" class="px-5 py-2 rounded-xl bg-ink text-white text-xs font-semibold hover:opacity-90">Save Event</button>
             </div>
@@ -598,13 +627,13 @@
       </div>
 
       <!-- MONEY VIEW -->
-      <section id="tab-money" class="tab-panel hidden space-y-3.5">
-        <div class="panel overview-card px-4 py-3 sm:px-5 sm:py-3.5">
+      <section id="tab-money" class="tab-panel hidden space-y-2.5 sm:space-y-3">
+        <div class="panel overview-card px-3.5 py-2.5 sm:px-4 sm:py-3">
           <div class="overview-scenery time-scenery" data-period="night"></div>
           <div class="relative z-10 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center shrink-0 briefing-icon-glow">
-                <i data-lucide="coins" class="w-5 h-5 text-white"></i>
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center shrink-0 briefing-icon-glow">
+                <i data-lucide="coins" class="w-4 h-4 text-white"></i>
               </div>
               <div class="min-w-0 leading-tight">
                 <h2 class="card-title-brush text-lg sm:text-xl truncate">Financial Overview</h2>
@@ -625,8 +654,8 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
-          <div class="panel px-4 py-3 sm:px-5 sm:py-3.5 lg:col-span-4 flex items-center justify-between gap-3">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-3">
+          <div class="panel px-3.5 py-2.5 sm:px-4 sm:py-3 lg:col-span-4 flex items-center justify-between gap-3">
             <div class="min-w-0">
               <span class="card-title-brush text-sm sm:text-base block">Left this month</span>
               <p id="money-left" class="text-2xl sm:text-3xl font-bold tracking-tight mt-0.5">$0.00</p>
@@ -647,23 +676,23 @@
             </svg>
           </div>
 
-          <div class="panel px-4 py-3.5 sm:px-5 sm:py-4 lg:col-span-8 flex flex-col justify-between gap-3">
-            <div class="grid grid-cols-3 gap-2 sm:gap-3">
-              <div class="stat-glow-card px-3 py-2.5 space-y-1">
+          <div class="panel px-3.5 py-2.5 sm:px-4 sm:py-3 lg:col-span-8 flex flex-col justify-between gap-2.5">
+            <div class="grid grid-cols-3 gap-2 sm:gap-2.5">
+              <div class="stat-glow-card px-3 py-2 space-y-0.5">
                 <div class="flex items-center gap-1.5 text-emerald-300">
                   <i data-lucide="wallet" class="w-3.5 h-3.5 shrink-0"></i>
                   <span class="text-[11px] font-medium text-muted truncate">Income</span>
                 </div>
                 <p id="money-summary-income" class="text-sm sm:text-xl font-bold tracking-tight truncate">$0.00</p>
               </div>
-              <div class="stat-glow-card px-3 py-2.5 space-y-1">
+              <div class="stat-glow-card px-3 py-2 space-y-0.5">
                 <div class="flex items-center gap-1.5 text-white">
                   <i data-lucide="file-text" class="w-3.5 h-3.5 shrink-0"></i>
                   <span class="text-[11px] font-medium text-muted truncate">Bills</span>
                 </div>
                 <p id="money-summary-bills" class="text-sm sm:text-xl font-bold tracking-tight truncate">$0.00</p>
               </div>
-              <div class="stat-glow-card px-3 py-2.5 space-y-1">
+              <div class="stat-glow-card px-3 py-2 space-y-0.5">
                 <div class="flex items-center gap-1.5 text-pink-400">
                   <i data-lucide="shopping-cart" class="w-3.5 h-3.5 shrink-0"></i>
                   <span class="text-[11px] font-medium text-muted truncate">Spending</span>
@@ -672,15 +701,15 @@
               </div>
             </div>
 
-            <div class="space-y-2">
+            <div class="space-y-1.5">
               <div id="money-stacked-bar" class="h-3 w-full rounded-full bg-subtle overflow-hidden flex"></div>
               <div id="money-stacked-legend" class="grid grid-cols-2 gap-x-4 gap-y-1 text-[11px] text-muted"></div>
             </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
-          <div class="panel px-4 py-3.5 lg:col-span-4 space-y-2.5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-3 items-start">
+          <div class="panel px-3.5 py-2.5 lg:col-span-4 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <div>
                 <h3 class="card-title-brush text-base leading-tight">Monthly bills</h3>
@@ -689,7 +718,7 @@
               <button id="toggle-add-bill" class="w-7 h-7 rounded-full bg-ink text-white flex items-center justify-center text-sm font-semibold hover:opacity-90" title="Add bill">+</button>
             </div>
 
-            <form id="money-bill-form" class="hidden space-y-2 p-2.5 rounded-xl bg-canvas border border-line">
+            <form id="money-bill-form" class="hidden space-y-2 p-2 rounded-xl bg-canvas border border-line">
               <div class="grid grid-cols-2 gap-2">
                 <input id="bill-name" type="text" required placeholder="Bill name" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-accent" />
                 <input id="bill-amount" type="number" step="0.01" min="0" required placeholder="Amount ($)" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-accent" />
@@ -708,14 +737,14 @@
             <div id="money-bills-list" class="divide-y divide-line"></div>
           </div>
 
-          <div class="lg:col-span-4 space-y-3.5">
-            <div class="panel px-4 py-3.5 space-y-2.5">
+          <div class="lg:col-span-4 space-y-2.5 sm:space-y-3">
+            <div class="panel px-3.5 py-2.5 space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <h3 class="card-title-brush text-base">Savings &amp; Card Debt</h3>
                 <button id="toggle-add-transfer" class="w-7 h-7 rounded-full bg-ink text-white flex items-center justify-center text-sm font-semibold hover:opacity-90" title="Add savings or card payment">+</button>
               </div>
 
-              <form id="money-transfer-form" class="hidden space-y-2 p-2.5 rounded-xl bg-canvas border border-line">
+              <form id="money-transfer-form" class="hidden space-y-2 p-2 rounded-xl bg-canvas border border-line">
                 <div class="grid grid-cols-2 gap-2">
                   <select id="tr-type" class="rounded-lg border border-line bg-surface px-2 py-1.5 text-xs font-semibold focus:outline-none focus:border-accent">
                     <option value="Savings">Savings</option>
@@ -731,7 +760,7 @@
                 <button type="submit" class="w-full rounded-lg bg-ink text-white py-1.5 text-xs font-semibold">Save entry</button>
               </form>
 
-              <div class="space-y-1.5 text-xs sm:text-sm">
+              <div class="space-y-1 text-xs sm:text-sm">
                 <div class="flex items-center justify-between py-1 border-b border-line">
                   <span class="text-muted font-medium">Sent to Savings</span>
                   <span id="summary-savings-total" class="font-bold text-ink">$0.00</span>
@@ -747,13 +776,13 @@
               </div>
             </div>
 
-            <div class="panel px-4 py-3.5 space-y-2.5">
+            <div class="panel px-3.5 py-2.5 space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <h3 class="card-title-brush text-base">Income</h3>
                 <button id="toggle-add-income" class="w-7 h-7 rounded-full bg-ink text-white flex items-center justify-center text-sm font-semibold hover:opacity-90" title="Add income">+</button>
               </div>
 
-              <form id="money-income-form" class="hidden space-y-2 p-2.5 rounded-xl bg-canvas border border-line">
+              <form id="money-income-form" class="hidden space-y-2 p-2 rounded-xl bg-canvas border border-line">
                 <input id="inc-label" type="text" required placeholder="Source (e.g. Paycheck, Extra)" class="w-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-accent" />
                 <div class="grid grid-cols-2 gap-2">
                   <input id="inc-amount" type="number" step="0.01" min="0.01" required placeholder="Amount ($)" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs focus:outline-none focus:border-accent" />
@@ -766,13 +795,13 @@
             </div>
           </div>
 
-          <div class="lg:col-span-4 space-y-3.5">
-            <div class="panel px-4 py-3.5 space-y-2.5">
+          <div class="lg:col-span-4 space-y-2.5 sm:space-y-3">
+            <div class="panel px-3.5 py-2.5 space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <h3 class="card-title-brush text-base">Debt Left Over</h3>
                 <span id="debt-carryover-total" class="text-xs font-bold text-ink">$0.00</span>
               </div>
-              <div class="grid grid-cols-2 gap-2.5 text-sm">
+              <div class="grid grid-cols-2 gap-2 text-sm">
                 <label class="space-y-1">
                   <span class="text-[10px] font-semibold text-muted">Chase Carryover</span>
                   <input id="debt-chase" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-accent" />
@@ -785,7 +814,7 @@
             </div>
 
             <!-- Collapsible Spending Card -->
-            <div class="panel px-4 py-3.5 space-y-3">
+            <div class="panel px-3.5 py-2.5 space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <h3 class="card-title-brush text-base">Spending</h3>
                 <div class="flex items-center gap-2 shrink-0">
@@ -794,7 +823,7 @@
                 </div>
               </div>
 
-              <form id="money-expense-form" class="hidden space-y-2.5">
+              <form id="money-expense-form" class="hidden space-y-2">
                 <div class="grid grid-cols-2 gap-2">
                   <input id="exp-amount" type="number" step="0.01" min="0.01" required placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-1.5 font-semibold focus:outline-none focus:border-accent" />
                   <input id="exp-desc" type="text" placeholder="Note (optional)" class="w-full rounded-xl border border-line bg-canvas px-3 py-1.5 focus:outline-none focus:border-accent" />
@@ -817,7 +846,7 @@
           </div>
         </div>
 
-        <div class="panel px-4 py-3.5 sm:px-5 sm:py-4 space-y-3">
+        <div class="panel px-3.5 py-2.5 sm:px-4 sm:py-3 space-y-2.5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <h3 class="card-title-brush text-base">Account Balances</h3>
             <div class="text-xs sm:text-sm font-bold shrink-0">
@@ -825,7 +854,7 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 text-sm">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 text-sm">
             <label class="space-y-1">
               <span class="text-[10px] font-semibold text-muted">CCU Checking</span>
               <input id="acc-ccu-checking" type="text" inputmode="decimal" placeholder="$0.00" class="w-full rounded-xl border border-line bg-canvas px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-accent" />
@@ -873,8 +902,8 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
-          <div class="panel px-4 py-3.5 lg:col-span-6 space-y-2.5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-3 items-start">
+          <div class="panel px-3.5 py-2.5 lg:col-span-6 space-y-2">
             <div class="flex items-center justify-between">
               <div>
                 <h3 class="card-title-brush text-base">Savings &amp; Card Payments</h3>
@@ -885,7 +914,7 @@
             <div id="money-transfers-list" class="divide-y divide-line max-h-80 overflow-y-auto"></div>
           </div>
 
-          <div class="panel px-4 py-3.5 lg:col-span-6 space-y-2.5">
+          <div class="panel px-3.5 py-2.5 lg:col-span-6 space-y-2">
             <div class="flex items-center justify-between">
               <div>
                 <h3 class="card-title-brush text-base">Expenses This Month</h3>
@@ -899,14 +928,14 @@
       </section>
 
       <!-- TRAINING VIEW -->
-      <section id="tab-training" class="tab-panel hidden space-y-3.5">
+      <section id="tab-training" class="tab-panel hidden space-y-2.5 sm:space-y-3">
         <!-- Training Header Card (Matches Daily Briefing Time-of-Day Scenery) -->
-        <div class="panel briefing-card px-4 py-3 sm:px-5 sm:py-3.5">
+        <div class="panel briefing-card px-3.5 py-2.5 sm:px-4 sm:py-3">
           <div class="briefing-scenery time-scenery" data-period="night"></div>
           <div class="relative z-10 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center shrink-0 briefing-icon-glow">
-                <i data-lucide="dumbbell" class="w-5 h-5 text-white"></i>
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center shrink-0 briefing-icon-glow">
+                <i data-lucide="dumbbell" class="w-4 h-4 text-white"></i>
               </div>
               <div class="min-w-0 leading-tight">
                 <h2 class="card-title-brush text-lg sm:text-xl tracking-wide truncate">Training</h2>
@@ -918,7 +947,7 @@
         </div>
 
         <!-- Combined Compact Active Workout & Session Progress Card -->
-        <div class="panel px-4 py-3.5 sm:px-5 sm:py-4 space-y-3">
+        <div class="panel px-3.5 py-2.5 sm:px-4 sm:py-3 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span class="inline-block whitespace-nowrap text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/20 text-white border border-amber-400/35 shrink-0">Active Workout</span>
             <select id="workout-day-select" aria-label="Select training session" class="rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] sm:text-xs font-semibold focus:outline-none focus:border-accent min-w-0 flex-1 max-w-[200px] sm:max-w-[260px] truncate"></select>
@@ -941,7 +970,7 @@
           </div>
         </div>
 
-        <div id="routine-json-panel" class="panel px-4 py-3.5 sm:px-5 sm:py-4 space-y-2.5 hidden">
+        <div id="routine-json-panel" class="panel px-3.5 py-2.5 sm:px-4 sm:py-3 space-y-2 hidden">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div>
               <h3 class="card-title-brush text-base">Import Training Routine</h3>
@@ -968,9 +997,9 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
-          <div class="panel px-4 py-3.5 sm:px-5 sm:py-4 lg:col-span-8 space-y-3">
-            <div class="flex items-start justify-between gap-3 pb-2.5 border-b border-line">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-3 items-start">
+          <div class="panel px-3.5 py-2.5 sm:px-4 sm:py-3 lg:col-span-8 space-y-2.5">
+            <div class="flex items-start justify-between gap-3 pb-2 border-b border-line">
               <div class="min-w-0">
                 <span class="text-[10px] font-semibold uppercase tracking-wider text-muted">Current Exercise</span>
                 <h3 id="current-exercise-name" class="card-title-brush text-xl sm:text-2xl mt-0.5 truncate">No exercises loaded</h3>
@@ -999,7 +1028,7 @@
             </div>
           </div>
 
-          <div class="panel px-4 py-3.5 sm:px-5 sm:py-4 lg:col-span-4 space-y-3">
+          <div class="panel px-3.5 py-2.5 sm:px-4 sm:py-3 lg:col-span-4 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <h3 class="card-title-brush text-base">Workout Queue</h3>
               <span id="queue-completed-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-surface border border-line whitespace-nowrap">0 completed</span>
@@ -1008,8 +1037,8 @@
           </div>
         </div>
 
-        <div class="panel px-4 py-3.5 sm:px-5 sm:py-4 space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 flex-wrap">
+        <div class="panel px-3.5 py-2.5 sm:px-4 sm:py-3 space-y-2.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 flex-wrap">
             <div>
               <h3 class="card-title-brush text-base">Session History</h3>
               <p class="text-[11px] text-muted">Permanent archive of finished workouts.</p>
@@ -1029,8 +1058,8 @@
       </section>
 
       <!-- HOME VIEW -->
-      <section id="tab-home" class="tab-panel hidden space-y-3.5">
-        <div class="panel px-4 py-4 sm:px-5 space-y-1.5">
+      <section id="tab-home" class="tab-panel hidden space-y-2.5 sm:space-y-3">
+        <div class="panel px-3.5 py-3 sm:px-4 space-y-1">
           <div class="flex items-center justify-between gap-2">
             <h2 class="card-title-brush text-xl">Home Maintenance</h2>
             <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-white border border-amber-400/35">Coming Soon</span>
@@ -2112,14 +2141,14 @@
       const todoList = document.getElementById('todo-list');
       const userTasks = Array.isArray(state.todos) ? state.todos : [];
       todoList.innerHTML = userTasks.map((t) => `
-        <div class="flex items-center justify-between py-2 gap-3">
+        <div class="flex items-center justify-between py-1.5 gap-3">
           <label class="flex items-center gap-2.5 text-sm cursor-pointer flex-1 min-w-0">
             <input type="checkbox" ${t.done ? 'checked' : ''} data-todo-toggle="${t.id}" class="rounded border-line shrink-0" />
             <span class="truncate ${t.done ? 'line-through text-muted' : ''}">${escapeHtml(t.text)}</span>
           </label>
           <button type="button" data-todo-del="${t.id}" class="w-7 h-7 rounded-full text-muted hover:text-ink hover:bg-subtle flex items-center justify-center text-base leading-none shrink-0" title="Delete obligation" aria-label="Delete obligation">×</button>
         </div>
-      `).join('') || `<p class="text-sm text-muted py-2">No obligations added yet.</p>`;
+      `).join('') || `<p class="text-sm text-muted py-1.5">No obligations added yet.</p>`;
 
       todoList.querySelectorAll('[data-todo-toggle]').forEach((el) => {
         el.addEventListener('change', () => {
@@ -2146,10 +2175,22 @@
         }
       }
 
-      const unpaid = m.bills.filter((b) => !b.paid);
-      document.getElementById('today-unpaid-bills').innerHTML = unpaid.length
-        ? unpaid.map((b) => `<div class="flex justify-between"><span>${escapeHtml(b.name)}</span><span class="font-semibold">${fmtMoney(b.amount)}</span></div>`).join('')
-        : `<p class="text-muted">No unpaid bills for this month.</p>`;
+      const dc = m.debtCarryover || { chase: 0, discover: 0 };
+      const debtCarryoverTotal = Number(dc.chase || 0) + Number(dc.discover || 0);
+      const incomeTotal = m.income.reduce((s, i) => s + Number(i.amount || 0), 0);
+      const billsTotal = m.bills.reduce((s, b) => s + Number(b.amount || 0), 0);
+      const spendingTotal = m.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+      const savingsTotal = m.transfers.filter((t) => t.type === 'Savings').reduce((s, t) => s + Number(t.amount || 0), 0);
+      const left = incomeTotal - (billsTotal + spendingTotal + savingsTotal + debtCarryoverTotal);
+
+      const leftEl = document.getElementById('today-money-left');
+      if (leftEl) leftEl.textContent = fmtMoney(left);
+      const incEl = document.getElementById('today-summary-income');
+      if (incEl) incEl.textContent = fmtMoney(incomeTotal);
+      const billsEl = document.getElementById('today-summary-bills');
+      if (billsEl) billsEl.textContent = fmtMoney(billsTotal);
+      const spendEl = document.getElementById('today-summary-spending');
+      if (spendEl) spendEl.textContent = fmtMoney(spendingTotal);
 
       if (window.lucide) window.lucide.createIcons();
     }
@@ -2364,14 +2405,14 @@
             <button data-bill-del="${b.id}" class="text-muted hover:text-ink text-sm leading-none px-0.5" title="Delete bill">×</button>
           </div>
         </div>
-      `).join('') || `<p class="text-xs text-muted py-2.5 text-center">Click + to add recurring monthly bills</p>`;
+      `).join('') || `<p class="text-xs text-muted py-2 text-center">Click + to add recurring monthly bills</p>`;
       billsList.querySelectorAll('[data-bill-toggle]').forEach((el) => el.addEventListener('change', () => { const bill = m.bills.find((x) => x.id === el.dataset.billToggle); if (bill) { bill.paid = el.checked; saveState(); } }));
       billsList.querySelectorAll('[data-bill-del]').forEach((el) => el.addEventListener('click', () => { m.bills = m.bills.filter((x) => x.id !== el.dataset.billDel); saveState(); }));
 
       const sortedIncome = [...m.income].sort((a, b) => (a.date || '9999-12-31').localeCompare(b.date || '9999-12-31'));
       const incList = document.getElementById('money-income-list');
       incList.innerHTML = sortedIncome.map((i) => `
-        <div class="py-1.5 flex items-center justify-between gap-2 text-xs">
+        <div class="py-1 flex items-center justify-between gap-2 text-xs">
           <div>
             <p class="font-semibold text-ink">${escapeHtml(i.label || 'Income')}</p>
             <p class="text-[11px] text-muted">${escapeHtml(i.date || '')}</p>
@@ -2381,7 +2422,7 @@
             <button data-inc-del="${i.id}" class="text-muted hover:text-ink text-sm leading-none" title="Delete income">×</button>
           </div>
         </div>
-      `).join('') || `<p class="text-xs text-muted py-2.5 text-center">Click + to add paychecks or extra income</p>`;
+      `).join('') || `<p class="text-xs text-muted py-2 text-center">Click + to add paychecks or extra income</p>`;
       incList.querySelectorAll('[data-inc-del]').forEach((btn) => btn.addEventListener('click', () => { m.income = m.income.filter((x) => x.id !== btn.dataset.incDel); saveState(); }));
 
       const acc = m.accounts;
@@ -2420,7 +2461,7 @@
             </div>
           </div>
         `;
-      }).join('') || `<p class="text-xs text-muted py-3 text-center">No expenses logged this month yet.</p>`;
+      }).join('') || `<p class="text-xs text-muted py-2.5 text-center">No expenses logged this month yet.</p>`;
       expList.querySelectorAll('[data-del-exp]').forEach((btn) => btn.addEventListener('click', () => { m.expenses = m.expenses.filter((x) => x.id !== btn.dataset.delExp); saveState(); }));
 
       document.getElementById('transfers-table-total').textContent = fmtMoney(transfersAllTotal);
@@ -2438,7 +2479,7 @@
             <button data-del-tr="${t.id}" class="text-muted hover:text-ink text-sm leading-none" title="Delete entry">×</button>
           </div>
         </div>
-      `).join('') || `<p class="text-xs text-muted py-3 text-center">No savings or card payments logged this month yet.</p>`;
+      `).join('') || `<p class="text-xs text-muted py-2.5 text-center">No savings or card payments logged this month yet.</p>`;
       trList.querySelectorAll('[data-del-tr]').forEach((btn) => btn.addEventListener('click', () => { m.transfers = m.transfers.filter((x) => x.id !== btn.dataset.delTr); saveState(); }));
 
       if (window.lucide) window.lucide.createIcons();
@@ -2595,8 +2636,8 @@
       if (!curMov) {
         document.getElementById('current-exercise-name').textContent = 'No exercises loaded';
         document.getElementById('current-exercise-muscle').textContent = 'Use Import Routine to load today’s programmed movements.';
-        setsBody.innerHTML = `<tr><td colspan="5" class="py-3 text-center text-muted">No sets available.</td></tr>`;
-        setsMobile.innerHTML = `<p class="text-xs text-muted py-3 text-center">No sets available.</p>`;
+        setsBody.innerHTML = `<tr><td colspan="5" class="py-2.5 text-center text-muted">No sets available.</td></tr>`;
+        setsMobile.innerHTML = `<p class="text-xs text-muted py-2.5 text-center">No sets available.</p>`;
       } else {
         document.getElementById('current-exercise-name').textContent = curMov.name;
         document.getElementById('current-exercise-muscle').textContent = curMov.muscle || activeDay.focus || '';
@@ -2604,22 +2645,22 @@
         const sets = curMov.sets || [];
         setsBody.innerHTML = sets.map((s, sIdx) => `
           <tr class="${s.done ? 'opacity-75' : ''}">
-            <td class="py-2 pr-2 font-semibold text-muted">${sIdx + 1}</td>
-            <td class="py-2 px-2 text-xs text-muted">${escapeHtml(s.target || '—')}</td>
-            <td class="py-2 px-2">
+            <td class="py-1.5 pr-2 font-semibold text-muted">${sIdx + 1}</td>
+            <td class="py-1.5 px-2 text-xs text-muted">${escapeHtml(s.target || '—')}</td>
+            <td class="py-1.5 px-2">
               <input type="number" step="0.5" value="${escapeHtml(s.weight ?? '')}" data-set-weight="${sIdx}" class="w-24 rounded-lg border border-line bg-canvas px-2.5 py-1 text-xs font-semibold focus:outline-none focus:border-accent" />
             </td>
-            <td class="py-2 px-2">
+            <td class="py-1.5 px-2">
               <input type="number" value="${escapeHtml(s.reps ?? '')}" data-set-reps="${sIdx}" class="w-20 rounded-lg border border-line bg-canvas px-2.5 py-1 text-xs font-semibold focus:outline-none focus:border-accent" />
             </td>
-            <td class="py-2 pl-2 text-center">
+            <td class="py-1.5 pl-2 text-center">
               <input type="checkbox" ${s.done ? 'checked' : ''} data-set-done="${sIdx}" class="w-4 h-4 rounded border-line cursor-pointer" aria-label="Set ${sIdx + 1} completed" />
             </td>
           </tr>
-        `).join('') || `<tr><td colspan="5" class="py-3 text-center text-muted">No sets listed for this exercise.</td></tr>`;
+        `).join('') || `<tr><td colspan="5" class="py-2.5 text-center text-muted">No sets listed for this exercise.</td></tr>`;
 
         setsMobile.innerHTML = sets.map((s, sIdx) => `
-          <div class="rounded-xl border ${s.done ? 'border-emerald-500/40 bg-emerald-950/20' : 'border-line bg-canvas/85'} px-3 py-2 flex items-center justify-between gap-2">
+          <div class="rounded-xl border ${s.done ? 'border-emerald-500/40 bg-emerald-950/20' : 'border-line bg-canvas/85'} px-3 py-1.5 flex items-center justify-between gap-2">
             <div class="min-w-0 shrink-0">
               <div class="text-xs font-bold text-ink leading-tight">Set ${sIdx + 1}</div>
               <div class="text-[10px] text-muted truncate max-w-[104px]">${escapeHtml(s.target || '—')}</div>
@@ -2636,7 +2677,7 @@
             </div>
             <input type="checkbox" ${s.done ? 'checked' : ''} data-set-done="${sIdx}" class="w-5 h-5 rounded border-line cursor-pointer shrink-0" aria-label="Set ${sIdx + 1} completed" />
           </div>
-        `).join('') || `<p class="text-xs text-muted py-3 text-center">No sets listed for this exercise.</p>`;
+        `).join('') || `<p class="text-xs text-muted py-2.5 text-center">No sets listed for this exercise.</p>`;
 
         bindSetInputs(setsBody, curMov);
         bindSetInputs(setsMobile, curMov);
@@ -2649,7 +2690,7 @@
         const isCurrent = i === safeIdx;
         const done = isMovementComplete(m);
         return `
-          <button type="button" data-queue-idx="${i}" class="w-full text-left rounded-xl border px-3 py-2 transition flex items-center justify-between gap-2 ${isCurrent ? 'bg-accent/20 border-accent text-ink' : 'bg-canvas border-line text-ink hover:bg-subtle'}">
+          <button type="button" data-queue-idx="${i}" class="w-full text-left rounded-xl border px-3 py-1.5 transition flex items-center justify-between gap-2 ${isCurrent ? 'bg-accent/20 border-accent text-ink' : 'bg-canvas border-line text-ink hover:bg-subtle'}">
             <div class="min-w-0">
               <p class="text-xs sm:text-sm font-semibold truncate">${i + 1}. ${escapeHtml(m.name)}</p>
               <p class="text-[11px] text-muted">${(m.sets || []).filter((s) => s.done).length}/${(m.sets || []).length} sets${isCurrent ? ' • Current' : ''}</p>
@@ -2657,7 +2698,7 @@
             <span class="text-xs font-semibold shrink-0 ${done ? 'text-emerald-400' : 'text-muted'}">${done ? 'Done' : 'Queued'}</span>
           </button>
         `;
-      }).join('') || `<p class="text-xs text-muted py-2.5 text-center">No movements in queue.</p>`;
+      }).join('') || `<p class="text-xs text-muted py-2 text-center">No movements in queue.</p>`;
 
       queueList.querySelectorAll('[data-queue-idx]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -2743,7 +2784,7 @@
 
       if (!filtered.length) {
         historySelectedIdx = 0;
-        listEl.innerHTML = `<p class="text-xs text-muted py-2.5 text-center">No sessions archived for ${HISTORY_MONTH_NAMES[selMonth]} ${selYear}.</p>`;
+        listEl.innerHTML = `<p class="text-xs text-muted py-2 text-center">No sessions archived for ${HISTORY_MONTH_NAMES[selMonth]} ${selYear}.</p>`;
         return;
       }
 
@@ -2761,7 +2802,7 @@
       const atNextEnd = historySelectedIdx >= filtered.length - 1;
 
       listEl.innerHTML = `
-        <div class="rounded-xl border border-line bg-canvas p-3 space-y-2">
+        <div class="rounded-xl border border-line bg-canvas p-2.5 space-y-1.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="flex items-center gap-2">
               <span class="text-xs font-bold text-ink">${escapeHtml(entry.title || 'Workout')}</span>
@@ -2774,7 +2815,7 @@
               <button type="button" data-hist-nav="1" ${atNextEnd ? 'disabled' : ''} class="w-6 h-6 rounded-full border border-line bg-surface hover:bg-subtle disabled:opacity-35 disabled:cursor-not-allowed text-[11px] font-semibold flex items-center justify-center transition" title="Older session">&gt;</button>
             </div>
           </div>
-          <div class="space-y-1 border-t border-line/60 pt-2">${movSummary}</div>
+          <div class="space-y-1 border-t border-line/60 pt-1.5">${movSummary}</div>
         </div>
       `;
 
