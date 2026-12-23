@@ -2455,7 +2455,6 @@
       document.getElementById('exp-amount').value = '';
       document.getElementById('exp-desc').value = '';
       await saveState();
-      await createGoogleCalendarEvent({ isoDate: date || toLocalIsoDate(new Date()), title: `Expense: ${desc || selectedCategory} (${fmtMoney(amount)})`, quiet: true });
     });
 
     document.getElementById('money-bill-form').addEventListener('submit', async (e) => {
@@ -2887,11 +2886,6 @@
       await saveState();
       renderTraining();
       renderSessionHistory();
-      await createGoogleCalendarEvent({
-        isoDate: toLocalIsoDate(new Date()),
-        title: `Completed: ${isFinishingSession ? (activeDay.title || 'Session') : (curMov?.name || activeDay.title)}`,
-        quiet: true
-      });
     });
 
     // --- ROUTINE IMPORT (FILE UPLOAD + PASTE + SMART MERGE) ---
